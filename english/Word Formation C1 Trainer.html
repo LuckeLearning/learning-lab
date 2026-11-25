@@ -1,0 +1,1444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Formation C1 – Trainer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<!--
+  ============================================================
+  WORD FORMATION C1 – Trainer (Cambridge C1 Advanced, Part 3)
+  ------------------------------------------------------------
+  Inhalte anpassen (unten im <script>-Teil):
+  - FAMS   = alle Wortfamilien (Formen, Deutsch, Stolperfalle, Unit)
+  - ITEMS_U1 = Übungssätze Unit 1. Eine Zeile pro Satz:
+      ["ABLE","s","The software will {enable} teachers to ...","verb"]
+      Familie | Level (s=Scout, r=Ranger, m=Master, c=Legend-Collocation)
+      | Satz mit {Lösung|weitere richtige Lösung} | Wortart
+  - TEXTS_U1 = Legend-Prüfungstexte: {lösung:GRUNDWORT}
+  Fortschritt wird nur im Browser gespeichert (localStorage).
+  Britische und amerikanische Schreibung (-ise / -ize) zählen beide.
+  ============================================================
+-->
+<style>
+:root{
+  --bg:#0b0926;
+  --ink:#15113a;
+  --violet:#b69cff;
+  --violet2:#7c5cff;
+  --blue:#6d8bff;
+  --sky:#93c5ff;
+  --green:#3ddc97;
+  --red:#ff6b8a;
+  --yellow:#ffd166;
+  --gold:#f7c948;
+  --text:#f3f1ff;
+  --muted:#aca8d8;
+  --line:rgba(222,215,255,.18);
+  --c-noun:#93c5ff;
+  --c-verb:#c9b0ff;
+  --c-adj:#ff9fd6;
+  --c-adv:#7fe6d3;
+  --silver-border:linear-gradient(135deg, rgba(255,255,255,.75), rgba(255,255,255,.08) 42%, rgba(255,255,255,.04) 60%, rgba(255,255,255,.45));
+  --glass-fill:linear-gradient(160deg, rgba(255,255,255,.12), rgba(255,255,255,.03) 55%, rgba(255,255,255,.06));
+  --panel:linear-gradient(rgba(16,12,46,.9),rgba(16,12,46,.9));
+  --display:"Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  min-height:100vh;color:var(--text);font:16px/1.55 var(--body);
+  background:
+    radial-gradient(900px 640px at 6% 4%, rgba(124,92,255,.34), transparent 60%),
+    radial-gradient(860px 640px at 98% 96%, rgba(109,139,255,.26), transparent 60%),
+    radial-gradient(700px 420px at 60% -8%, rgba(230,220,255,.10), transparent 60%),
+    linear-gradient(160deg, #1a1350 0%, #0d0a2c 55%, #06051a 100%);
+  background-attachment:fixed;background-color:var(--bg);
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.14;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 50% 40%, transparent 55%, rgba(0,0,0,.45) 100%)}
+.wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:clamp(14px,3vh,30px) 16px 60px}
+button{font:inherit;color:inherit}
+a{color:var(--sky)}
+
+/* Header */
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:14px 18px;flex-wrap:wrap}
+.kicker{font:600 12px var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--violet)}
+h1{font:700 clamp(32px,6vw,60px)/.95 var(--display);margin:6px 0 0;letter-spacing:-.03em;cursor:pointer}
+.chrome{
+  background:linear-gradient(100deg,#b8a9e0 0%,#ffffff 22%,#d6cdf5 40%,#faf8ff 55%,#a79bd6 75%,#ffffff 100%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 16px rgba(200,185,255,.35));animation:shine 7s ease-in-out infinite;
+}
+.accent{color:var(--violet);filter:drop-shadow(0 0 18px rgba(182,156,255,.45))}
+@keyframes shine{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.chip{
+  background:var(--glass-fill) padding-box, var(--panel) padding-box, var(--silver-border) border-box;
+  border:1px solid transparent;border-radius:16px;padding:8px 14px;min-width:92px;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3), 0 0 40px rgba(170,150,255,.14);
+}
+.chip b{display:block;font:700 22px/1.1 var(--display)}
+.chip small{color:var(--muted);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+nav.top{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}
+.tab{background:rgba(10,8,34,.5);border:1px solid var(--line);border-radius:12px;padding:8px 16px;cursor:pointer;font-weight:600;font-size:15px;transition:border-color .2s, box-shadow .2s, background .2s}
+.tab:hover{border-color:rgba(255,255,255,.6);box-shadow:0 0 14px rgba(200,185,255,.25)}
+.tab.on{background:linear-gradient(180deg,#faf8ff,#cfc5ee);color:var(--ink);border-color:#fff;box-shadow:0 0 18px rgba(210,200,255,.45)}
+.progress{height:5px;background:rgba(255,255,255,.1);border-radius:5px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#efeaff,var(--violet) 40%,var(--blue));box-shadow:0 0 12px rgba(190,170,255,.8);transition:width .6s ease}
+
+/* Cards / panels */
+.card{
+  position:relative;margin-top:18px;
+  background:var(--glass-fill) padding-box, var(--panel) padding-box, var(--silver-border) border-box;
+  border:1px solid transparent;border-radius:26px;padding:clamp(18px,3vw,32px);
+  backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  box-shadow:0 30px 80px rgba(0,0,0,.4), 0 0 50px rgba(170,150,255,.12), inset 0 1px 0 rgba(255,255,255,.35);
+}
+.card h2{font:700 clamp(24px,3.4vw,34px)/1.1 var(--display);margin:4px 0 6px;letter-spacing:-.02em}
+.card h3{font:700 20px/1.2 var(--display);margin:22px 0 8px}
+.label{font:600 12px var(--body);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.lead{color:#dcd8ff;max-width:70ch}
+.muted{color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.tile{
+  text-align:left;cursor:pointer;background:rgba(10,8,34,.5);border:1px solid var(--line);border-radius:18px;
+  padding:16px 18px;transition:border-color .2s, box-shadow .2s, transform .15s;display:block;width:100%;
+}
+.tile:hover{border-color:rgba(255,255,255,.6);box-shadow:0 0 18px rgba(200,185,255,.22);transform:translateY(-1px)}
+.tile .t-title{font:700 19px var(--display);display:flex;align-items:center;gap:10px}
+.tile .t-sub{color:var(--muted);font-size:14px;margin-top:4px}
+.tile .progress{margin-top:12px;height:4px}
+.tile.locked{opacity:.55}
+.tile.big{padding:20px 22px}
+.tile .ico{width:38px;height:38px;flex:none}
+
+/* Buttons */
+.btn{font:600 15px var(--body);border-radius:14px;padding:11px 20px;border:0;cursor:pointer;transition:transform .12s, filter .2s}
+.btn:hover{filter:brightness(1.1)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:linear-gradient(180deg,#c6b3ff 0%,#8f6dff 50%,#6a4ce6 100%);color:#fff;
+  box-shadow:0 0 22px rgba(143,109,255,.45), inset 0 1px 0 rgba(255,255,255,.5), inset 0 -2px 0 rgba(0,0,0,.18);text-shadow:0 1px 1px rgba(0,0,0,.25)}
+.btn.ghost{background:rgba(255,255,255,.05);border:1px solid rgba(225,220,255,.3)}
+.btn.small{padding:7px 13px;font-size:14px;border-radius:11px}
+.btn:disabled{opacity:.45;cursor:default;filter:none}
+.btn:focus-visible,.tab:focus-visible,.tile:focus-visible,.gap:focus-visible,.wchip:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.back{background:none;border:0;color:var(--muted);cursor:pointer;font-weight:600;padding:0;margin-bottom:6px}
+.back:hover{color:var(--text)}
+
+/* Word class pills */
+.wc{display:inline-block;font:700 11px var(--body);letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:2px 9px;border:1px solid currentColor;white-space:nowrap}
+.wc.noun{color:var(--c-noun)} .wc.verb{color:var(--c-verb)} .wc.adjective{color:var(--c-adj)} .wc.adverb{color:var(--c-adv)}
+
+/* Level ladder */
+.ladder{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:16px}
+@media (max-width:760px){.ladder{grid-template-columns:1fr 1fr}}
+.step{position:relative;text-align:center;cursor:pointer;background:rgba(10,8,34,.5);border:1px solid var(--line);border-radius:18px;padding:14px 10px 12px;transition:border-color .2s, box-shadow .2s}
+.step:hover{border-color:rgba(255,255,255,.6);box-shadow:0 0 16px rgba(200,185,255,.22)}
+.step.on{border-color:#fff;box-shadow:0 0 22px rgba(200,185,255,.4);background:rgba(124,92,255,.18)}
+.step .ico{width:46px;height:46px;margin:0 auto 4px;display:block}
+.step b{display:block;font:700 18px var(--display)}
+.step small{display:block;color:var(--muted);font-size:12px;line-height:1.35}
+.step.locked{opacity:.5}
+.step.earned::after{content:"✓";position:absolute;top:8px;right:10px;width:22px;height:22px;border-radius:50%;background:var(--green);color:#052a1a;font:800 13px/22px var(--body)}
+.step.legend b{color:var(--gold)}
+.sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:12px}
+.set{text-align:left;cursor:pointer;background:rgba(10,8,34,.5);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.set:hover{border-color:rgba(255,255,255,.6)}
+.set b{font:700 17px var(--display)}
+.set .fams{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.4}
+.set .score{float:right;font:700 14px var(--display)}
+.score.good{color:var(--green)} .score.mid{color:var(--yellow)} .score.none{color:var(--muted)}
+.set.locked{opacity:.5;cursor:default}
+.lockmsg{margin-top:12px;padding:12px 14px;border-radius:14px;border:1px dashed var(--line);color:var(--muted);font-size:14px}
+.linkbtn{background:none;border:0;color:var(--sky);text-decoration:underline;cursor:pointer;padding:0;font-size:14px}
+
+/* Exercise */
+.box{display:flex;flex-wrap:wrap;gap:8px;padding:14px;border-radius:18px;background:rgba(124,92,255,.10);border:1px solid rgba(182,156,255,.35);margin:14px 0 6px}
+@media (min-width:800px){.box.sticky{position:sticky;top:8px;z-index:5;background:rgba(30,22,80,.94);backdrop-filter:blur(10px)}}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:30;max-height:50vh;overflow:auto;display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px 18px;background:rgba(26,19,70,.97);border-top:1px solid rgba(225,220,255,.4);box-shadow:0 -10px 40px rgba(0,0,0,.5);backdrop-filter:blur(12px)}
+.sheet .sh-head{flex:1 0 100%;display:flex;justify-content:space-between;align-items:center;font:600 13px var(--body);color:var(--muted)}
+.wchip{cursor:pointer;background:rgba(255,255,255,.07);border:1px solid rgba(225,220,255,.35);border-radius:10px;padding:6px 12px;font:600 15px var(--display);transition:background .15s,opacity .15s}
+.wchip:hover{background:rgba(255,255,255,.16)}
+.wchip.used{opacity:.3;text-decoration:line-through}
+.wchip.base{letter-spacing:.06em;cursor:default}
+.wchip.base.used{text-decoration:none;opacity:.6}
+ol.sents{padding-left:0;list-style:none;counter-reset:s;margin:12px 0 0}
+ol.sents>li{counter-increment:s;position:relative;padding:12px 12px 12px 44px;border-bottom:1px solid rgba(255,255,255,.07);font-size:17px;line-height:2}
+ol.sents>li::before{content:counter(s);position:absolute;left:8px;top:14px;width:26px;height:26px;border-radius:50%;background:rgba(182,156,255,.18);color:var(--violet);font:700 13px/26px var(--display);text-align:center}
+.gap{display:inline-block;min-width:120px;padding:0 10px;border:0;border-bottom:2px dashed var(--violet);background:rgba(182,156,255,.08);border-radius:8px 8px 0 0;cursor:pointer;font:600 17px var(--display);line-height:1.7;vertical-align:baseline;color:var(--text)}
+.gap.active{background:rgba(182,156,255,.25);border-bottom-style:solid;box-shadow:0 0 0 2px rgba(182,156,255,.4)}
+.gapin{font:600 17px var(--display);color:var(--text);background:rgba(8,6,28,.6);border:1.5px solid rgba(225,220,255,.3);border-radius:10px;padding:3px 10px;width:12em;max-width:100%;outline:none;vertical-align:baseline}
+.gapin:focus{border-color:#efeaff;box-shadow:0 0 0 3px rgba(182,156,255,.25)}
+.ok{border-color:var(--green)!important;background:rgba(61,220,151,.14)!important}
+.bad{border-color:var(--red)!important;background:rgba(255,107,138,.14)!important}
+.basew{font:700 14px var(--display);letter-spacing:.08em;color:var(--violet);margin-left:8px;white-space:nowrap}
+.hint{margin-left:6px;vertical-align:middle}
+.fb{margin-top:6px;font-size:14.5px;line-height:1.5;padding:8px 12px;border-radius:12px;background:rgba(8,6,28,.55);border-left:4px solid var(--green)}
+.fb.badfb{border-left-color:var(--red)}
+.fb b{font-family:var(--display);font-size:15.5px}
+.fb .de{color:var(--sky)}
+.fb .warn{color:var(--yellow)}
+.result{margin-top:18px;padding:18px 20px;border-radius:20px;background:rgba(8,6,28,.55);border:1px solid var(--line);border-left:5px solid var(--green)}
+.result.mid{border-left-color:var(--yellow)} .result.low{border-left-color:var(--red)}
+.result .big{font:700 40px/1 var(--display)}
+.textex{font-size:17.5px;line-height:2.25;margin-top:14px}
+.textex .num{font:700 13px var(--display);color:var(--violet);margin-right:3px}
+.baselist{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px 14px;margin-top:10px;font:700 14px var(--display);letter-spacing:.06em;color:var(--violet)}
+.baselist span{color:var(--muted);margin-right:6px}
+
+/* Learn */
+.famcard{background:rgba(10,8,34,.5);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.famcard.done{border-color:rgba(61,220,151,.6);box-shadow:0 0 14px rgba(61,220,151,.15)}
+.famhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.famhead b{font:700 19px var(--display);letter-spacing:.04em}
+.forms{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:15px;align-items:baseline}
+.dl{margin-top:8px;font-size:14px;color:#d6e6ff;white-space:pre-line;border-top:1px solid rgba(255,255,255,.08);padding-top:8px}
+.note{margin-top:6px;font-size:13.5px;color:var(--yellow)}
+.tick{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;color:var(--muted);user-select:none}
+.tick input{width:18px;height:18px;accent-color:var(--green);cursor:pointer}
+.flash{margin:16px auto 0;max-width:560px;min-height:250px;border-radius:24px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:26px;
+  background:radial-gradient(circle at 30% 20%, rgba(182,156,255,.25), transparent 60%), rgba(10,8,34,.65);border:1px solid rgba(225,220,255,.35);box-shadow:0 0 30px rgba(150,120,255,.2);user-select:none}
+.flash .w{font:700 clamp(30px,6vw,48px)/1.1 var(--display);letter-spacing:-.02em}
+.flash .d{font-size:22px;color:var(--sky);margin-top:10px;font-weight:600}
+.flash .fam{margin-top:12px;font-size:13px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+
+/* Word list */
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+select,.search{font:600 15px var(--body);color:var(--text);background:rgba(8,6,28,.6);border:1px solid var(--line);border-radius:11px;padding:8px 12px}
+select option{background:#15113a}
+.search{min-width:180px;flex:1 1 180px}
+.tablewrap{overflow-x:auto;margin-top:12px;border-radius:16px;border:1px solid var(--line)}
+table.wl{border-collapse:collapse;width:100%;font-size:14.5px;min-width:820px}
+table.wl th{text-align:left;font:700 12px var(--body);letter-spacing:.1em;text-transform:uppercase;padding:10px;background:rgba(124,92,255,.18);position:sticky;top:0}
+table.wl td{padding:9px 10px;border-top:1px solid rgba(255,255,255,.07);vertical-align:top}
+table.wl td.fam{font:700 15px var(--display);letter-spacing:.04em;white-space:nowrap}
+table.wl tr.done td{background:rgba(61,220,151,.06)}
+table.wl td.de{white-space:pre-line;color:#d6e6ff;font-size:13.5px}
+table.wl td.nt{color:var(--yellow);font-size:13px}
+.th-noun{color:var(--c-noun)} .th-verb{color:var(--c-verb)} .th-adj{color:var(--c-adj)} .th-adv{color:var(--c-adv)}
+textarea{width:100%;min-height:70px;font:13px/1.4 ui-monospace,Menlo,monospace;color:var(--text);background:rgba(8,6,28,.6);border:1px solid var(--line);border-radius:12px;padding:10px}
+
+/* Theory */
+.th-table{border-collapse:collapse;width:100%;font-size:15px;margin-top:8px}
+.th-table th,.th-table td{padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left;vertical-align:top}
+.th-table th{font:700 12px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.th-table td:first-child{font:700 16px var(--display);color:var(--violet);white-space:nowrap}
+.tip{margin-top:12px;padding:12px 16px;border-radius:14px;background:rgba(147,197,255,.08);border:1px solid rgba(147,197,255,.3)}
+.qopts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+
+/* Battle */
+.arena{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch;margin-top:14px}
+.team{border-radius:20px;padding:14px 16px;background:rgba(10,8,34,.55);border:2px solid var(--line);transition:box-shadow .3s,border-color .3s,transform .3s}
+.team.on{transform:translateY(-2px)}
+.team.t0.on{border-color:var(--violet);box-shadow:0 0 28px rgba(182,156,255,.45)}
+.team.t1.on{border-color:var(--sky);box-shadow:0 0 28px rgba(147,197,255,.45)}
+.team .tn{font:700 clamp(18px,2.4vw,26px) var(--display);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.team.t0 .tn{color:var(--violet)} .team.t1 .tn{color:var(--sky)}
+.hp{height:16px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:8px}
+.hp i{display:block;height:100%;border-radius:9px;transition:width .6s cubic-bezier(.3,1.4,.5,1),background .6s}
+.team small{color:var(--muted);font-size:13px}
+.vs{align-self:center;font:700 26px var(--display);color:var(--muted)}
+.team.hit{animation:hit .5s}
+@keyframes hit{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.bq{margin-top:16px;padding:clamp(16px,3vw,28px);border-radius:22px;background:rgba(8,6,28,.6);border:1px solid rgba(225,220,255,.25)}
+.bq .who{font:700 15px var(--body);letter-spacing:.12em;text-transform:uppercase}
+.bq .sent{font:500 clamp(20px,3vw,30px)/1.55 var(--body);margin:12px 0 14px}
+.bq .sent .gapline{display:inline-block;min-width:150px;border-bottom:3px dashed var(--violet);margin:0 4px}
+.bq .basebig{font:700 clamp(18px,2.4vw,24px) var(--display);letter-spacing:.1em;color:var(--violet)}
+.bq .gapin{font-size:clamp(18px,2.4vw,24px);width:16em;padding:8px 14px}
+.timer{font:700 22px var(--display);min-width:64px;text-align:center;padding:4px 10px;border-radius:12px;background:rgba(255,255,255,.08)}
+.timer.low{color:var(--red)}
+.opt{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.opt .tab{font-size:14px;padding:7px 13px}
+.teamin{font:700 18px var(--display);color:var(--text);background:rgba(8,6,28,.6);border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;width:100%}
+.dmg{font:800 22px var(--display);color:var(--gold)}
+@media (max-width:640px){.arena{grid-template-columns:1fr 1fr}.vs{display:none}}
+footer{margin-top:28px;color:var(--muted);font-size:13px;text-align:center}
+#print-area{display:none}
+
+@media print{
+  @page{size:A4 landscape;margin:12mm}
+  body{background:#fff!important;color:#000}
+  body::before,body::after,.wrap{display:none!important}
+  #print-area{display:block;font:10.5pt/1.35 Arial,Helvetica,sans-serif;color:#000}
+  #print-area h1{font:700 16pt Arial;margin:0 0 2mm;cursor:default}
+  #print-area p{margin:0 0 4mm;font-size:9.5pt;color:#444}
+  #print-area table{border-collapse:collapse;width:100%}
+  #print-area th{font:700 8.5pt Arial;text-transform:uppercase;letter-spacing:.04em;text-align:left;border-bottom:1.5pt solid #000;padding:2mm 1.5mm}
+  #print-area td{border-bottom:.5pt solid #bbb;padding:1.8mm 1.5mm;vertical-align:top}
+  #print-area td.fam{font-weight:700}
+  #print-area td.de{white-space:pre-line;font-size:9pt;width:30%}
+  #print-area td.fam{width:11%}
+  #print-area td.box{width:6mm}
+  #print-area td.box span{display:inline-block;width:3.5mm;height:3.5mm;border:.8pt solid #000}
+  #print-area tr{break-inside:avoid}
+  #print-area table{font-size:9.5pt}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="kicker">Cambridge C1 Advanced · Use of English Part 3</div>
+      <h1 id="logo" title="Home"><span class="chrome">Word</span> <span class="accent">Formation</span></h1>
+    </div>
+    <div class="stats">
+      <div class="chip"><b id="st-mast">0</b><small>Families mastered</small></div>
+      <div class="chip"><b id="st-badge">0</b><small>Badges</small></div>
+    </div>
+  </header>
+  <nav class="top" id="nav">
+    <button class="tab" data-go="home">Home</button>
+    <button class="tab" data-go="theory">Theory</button>
+    <button class="tab" data-go="list">Word list</button>
+    <button class="tab" data-go="battle">⚔️ Battle</button>
+  </nav>
+  <div class="progress" style="margin-top:8px"><i id="ov-bar"></i></div>
+  <main id="app"></main>
+  <footer>LuckeLearningHub · Word Formation C1 · your progress is saved in this browser only</footer>
+</div>
+<div id="print-area"></div>
+
+<script>
+const FAMS = [{"k":"ABLE","u":1,"n":"ability, inability, disability","v":"enable, disable","a":"able, unable, disabled","adv":"ably","note":"inability (noun) vs. unable (adjective)","de":[["ability","Fähigkeit"],["inability","Unfähigkeit"],["enable","ermöglichen"],["unable","nicht in der Lage"]]},{"k":"ACCEPT","u":2,"n":"acceptance","v":"accept","a":"acceptable, unacceptable","adv":"acceptably","note":"","de":[["acceptance","Akzeptanz, Annahme"],["acceptable","annehmbar"],["unacceptable","inakzeptabel"]]},{"k":"ACCESS","u":3,"n":"access, accessibility","v":"access","a":"accessible, inaccessible","adv":"","note":"","de":[["access","Zugang"],["accessible","zugänglich"],["inaccessible","unzugänglich"]]},{"k":"ACCURATE","u":4,"n":"accuracy, inaccuracy","v":"","a":"accurate, inaccurate","adv":"accurately, inaccurately","note":"after «lack of» → accuracy","de":[["accurate","genau, zutreffend"],["accuracy","Genauigkeit"],["inaccurate","ungenau"]]},{"k":"ACHIEVE","u":1,"n":"achievement, achiever, underachiever","v":"achieve","a":"achievable, unachievable","adv":"","note":"","de":[["achieve","erreichen"],["achievement","Leistung, Errungenschaft"],["achievable","erreichbar"]]},{"k":"ACT","u":2,"n":"action, activity, activist, interaction","v":"activate, interact, react, overreact","a":"active, inactive, interactive, proactive","adv":"actively","note":"","de":[["action","Handlung"],["activity","Tätigkeit"],["interact","interagieren"],["proactive","vorausschauend handelnd"]]},{"k":"ADD","u":3,"n":"addition","v":"add","a":"additional","adv":"additionally","note":"","de":[["addition","Ergänzung, Zusatz"],["additional","zusätzlich"],["additionally","ausserdem"]]},{"k":"ADMIRE","u":4,"n":"admiration, admirer","v":"admire","a":"admirable","adv":"admirably","note":"","de":[["admiration","Bewunderung"],["admirable","bewundernswert"],["admirer","Bewunderer"]]},{"k":"ADMIT","u":1,"n":"admission, admittance","v":"admit","a":"","adv":"admittedly","note":"admittedly = it must be admitted that…","de":[["admission","Eintritt, Zulassung, Eingeständnis"],["admittance","Zutritt"],["admittedly","zugegebenermassen"]]},{"k":"ADVANTAGE","u":2,"n":"advantage, disadvantage","v":"","a":"advantageous, disadvantaged","adv":"advantageously","note":"disadvantaged = in a worse social or economic situation","de":[["advantage","Vorteil"],["advantageous","vorteilhaft"],["disadvantaged","benachteiligt"]]},{"k":"ADVISE","u":3,"n":"advice, adviser","v":"advise","a":"advisable, inadvisable, advisory","adv":"","note":"advice (noun, uncountable) vs. advise (verb)","de":[["advise","raten, beraten"],["advice","Rat(schlag)"],["advisable","ratsam"],["adviser","Berater/in"]]},{"k":"ANALYSE","u":4,"n":"analysis, analyst","v":"analyse","a":"analytical","adv":"analytically","note":"plural: analyses","de":[["analyse","analysieren"],["analysis","Analyse"],["analyst","Analytiker/in"],["analytical","analytisch"]]},{"k":"ANXIOUS","u":1,"n":"anxiety","v":"","a":"anxious","adv":"anxiously","note":"anxious → anxiety (stem change)","de":[["anxious","ängstlich, besorgt"],["anxiety","Angst, Sorge"],["anxiously","besorgt (Adv.)"]]},{"k":"APPEAR","u":2,"n":"appearance, disappearance","v":"appear, disappear","a":"apparent","adv":"apparently","note":"appear → apparent (stem change)","de":[["appear","erscheinen, scheinen"],["appearance","Erscheinen, Aussehen"],["apparent","offensichtlich"],["apparently","anscheinend"]]},{"k":"APPLY","u":3,"n":"application, applicant","v":"apply","a":"applicable, inapplicable","adv":"","note":"person: applicant(s)","de":[["apply","sich bewerben, anwenden"],["application","Bewerbung, Anwendung"],["applicant","Bewerber/in"],["applicable","anwendbar"]]},{"k":"APPRECIATE","u":5,"n":"appreciation","v":"appreciate","a":"appreciative, unappreciative, appreciable","adv":"appreciably","note":"","de":[["appreciate","schätzen"],["appreciation","Wertschätzung"],["appreciative","dankbar, anerkennend"],["appreciably","merklich"]]},{"k":"APPROVE","u":4,"n":"approval, disapproval","v":"approve, disapprove","a":"approving, disapproving","adv":"disapprovingly","note":"","de":[["approve","billigen, genehmigen"],["approval","Zustimmung"],["disapproval","Missbilligung"]]},{"k":"ARGUE","u":1,"n":"argument","v":"argue","a":"arguable, argumentative","adv":"arguably","note":"argue → argument (no e)","de":[["argue","argumentieren, streiten"],["argument","Argument, Streit"],["arguably","wohl, man kann sagen"],["argumentative","streitlustig"]]},{"k":"ASSUME","u":2,"n":"assumption","v":"assume","a":"assumed","adv":"","note":"","de":[["assume","annehmen, vermuten"],["assumption","Annahme"]]},{"k":"ATTEND","u":3,"n":"attendance, attention, attendant","v":"attend","a":"attentive, inattentive","adv":"attentively","note":"attendance (being present) vs. attention (concentration)","de":[["attend","besuchen, teilnehmen"],["attendance","Anwesenheit"],["attention","Aufmerksamkeit"],["attentive","aufmerksam"]]},{"k":"ATTRACT","u":4,"n":"attraction","v":"attract","a":"attractive, unattractive","adv":"attractively","note":"","de":[["attract","anziehen"],["attraction","Anziehung, Attraktion"],["attractive","attraktiv"]]},{"k":"AUTHORITY","u":6,"n":"authority, authorisation","v":"authorise","a":"authoritative, authoritarian, unauthorised","adv":"","note":"authoritative (reliable, respected) vs. authoritarian (strict, controlling)","de":[["authority","Autorität, Behörde"],["authoritative","massgeblich"],["authoritarian","autoritär"],["unauthorised","unbefugt"]]},{"k":"AVAILABLE","u":1,"n":"availability","v":"","a":"available, unavailable","adv":"","note":"","de":[["available","verfügbar"],["availability","Verfügbarkeit"],["unavailable","nicht verfügbar"]]},{"k":"AVOID","u":2,"n":"avoidance","v":"avoid","a":"avoidable, unavoidable","adv":"unavoidably","note":"","de":[["avoid","vermeiden"],["avoidance","Vermeidung"],["unavoidable","unvermeidlich"]]},{"k":"AWARE","u":3,"n":"awareness","v":"","a":"aware, unaware","adv":"","note":"","de":[["aware","bewusst"],["awareness","Bewusstsein"],["unaware","nicht bewusst, ahnungslos"]]},{"k":"BASE","u":5,"n":"basis, base","v":"base","a":"basic, baseless","adv":"basically","note":"","de":[["basis","Grundlage"],["basic","grundlegend"],["basically","im Grunde"],["baseless","unbegründet"]]},{"k":"BEAR","u":6,"n":"","v":"bear","a":"bearable, unbearable","adv":"unbearably","note":"","de":[["bear","ertragen"],["bearable","erträglich"],["unbearable","unerträglich"]]},{"k":"BEHAVE","u":4,"n":"behaviour, misbehaviour","v":"behave, misbehave","a":"behavioural","adv":"","note":"","de":[["behave","sich verhalten"],["behaviour","Verhalten"],["misbehave","sich schlecht benehmen"],["behavioural","Verhaltens-"]]},{"k":"BELIEVE","u":1,"n":"belief, disbelief, believer","v":"believe","a":"believable, unbelievable","adv":"unbelievably","note":"believe (verb) → belief (noun)","de":[["believe","glauben"],["belief","Glaube, Überzeugung"],["disbelief","Unglaube"],["unbelievable","unglaublich"]]},{"k":"BENEFIT","u":2,"n":"benefit, beneficiary","v":"benefit","a":"beneficial","adv":"","note":"","de":[["benefit","Nutzen"],["beneficial","nützlich, vorteilhaft"],["beneficiary","Begünstigte/r"]]},{"k":"BREAK","u":3,"n":"breakthrough, outbreak, breakage","v":"break","a":"unbreakable","adv":"","note":"compounds: breakthrough, outbreak","de":[["breakthrough","Durchbruch"],["outbreak","Ausbruch"],["unbreakable","unzerbrechlich"]]},{"k":"BREATHE","u":5,"n":"breath","v":"breathe","a":"breathless, breathtaking","adv":"breathlessly","note":"breath (noun) vs. breathe (verb)","de":[["breathe","atmen"],["breath","Atem"],["breathless","atemlos"],["breathtaking","atemberaubend"]]},{"k":"BROAD","u":4,"n":"breadth","v":"broaden","a":"broad","adv":"broadly","note":"broad → breadth (stem change)","de":[["broad","breit"],["breadth","Breite"],["broaden","erweitern"],["broadly","im Grossen und Ganzen"]]},{"k":"CALCULATE","u":6,"n":"calculation","v":"calculate","a":"calculated, incalculable","adv":"","note":"","de":[["calculate","berechnen"],["calculation","Berechnung"],["calculated","kalkuliert"],["incalculable","unermesslich"]]},{"k":"CERTAIN","u":1,"n":"certainty, uncertainty","v":"ascertain","a":"certain, uncertain","adv":"certainly","note":"","de":[["certain","sicher, gewiss"],["certainty","Gewissheit"],["uncertainty","Ungewissheit"],["ascertain","feststellen"]]},{"k":"CHALLENGE","u":2,"n":"challenge, challenger","v":"challenge","a":"challenging, unchallenged","adv":"","note":"","de":[["challenge","Herausforderung"],["challenging","anspruchsvoll"],["unchallenged","unangefochten"]]},{"k":"CHARACTER","u":3,"n":"character, characteristic, characterisation","v":"characterise","a":"characteristic, uncharacteristic","adv":"characteristically, uncharacteristically","note":"","de":[["characteristic","Merkmal, typisch"],["characterise","kennzeichnen"],["uncharacteristically","untypischerweise"]]},{"k":"CHOOSE","u":5,"n":"choice","v":"choose","a":"choosy","adv":"","note":"choose → choice","de":[["choose","wählen"],["choice","Wahl, Auswahl"],["choosy","wählerisch"]]},{"k":"CLEAR","u":4,"n":"clarity, clarification","v":"clarify","a":"clear, unclear","adv":"clearly","note":"clear → clarity (stem change)","de":[["clarity","Klarheit"],["clarify","klären"],["clarification","Klarstellung"],["unclear","unklar"]]},{"k":"COINCIDE","u":6,"n":"coincidence","v":"coincide","a":"coincidental","adv":"coincidentally","note":"","de":[["coincide","zusammenfallen"],["coincidence","Zufall"],["coincidental","zufällig"]]},{"k":"COME","u":1,"n":"outcome, income, newcomer","v":"overcome","a":"forthcoming, upcoming, oncoming","adv":"","note":"compounds with come: outcome, overcome, upcoming","de":[["outcome","Ergebnis"],["income","Einkommen"],["overcome","überwinden"],["upcoming","bevorstehend"]]},{"k":"COMFORT","u":5,"n":"comfort, discomfort","v":"comfort","a":"comfortable, uncomfortable","adv":"comfortably","note":"","de":[["comfort","Trost, Komfort"],["discomfort","Unbehagen"],["comfortable","bequem"],["uncomfortable","unbequem"]]},{"k":"COMMIT","u":2,"n":"commitment, commission, committee","v":"commit","a":"committed, uncommitted","adv":"","note":"double t: committed, but commitment","de":[["commit","begehen, sich verpflichten"],["commitment","Verpflichtung, Engagement"],["committed","engagiert"],["committee","Ausschuss"]]},{"k":"COMMUNICATE","u":6,"n":"communication","v":"communicate","a":"communicative, uncommunicative","adv":"","note":"","de":[["communicate","kommunizieren"],["communication","Kommunikation"],["communicative","gesprächig"],["uncommunicative","verschlossen"]]},{"k":"COMPARE","u":3,"n":"comparison","v":"compare","a":"comparable, incomparable, comparative","adv":"comparatively","note":"compare → comparison (stem change)","de":[["compare","vergleichen"],["comparison","Vergleich"],["comparable","vergleichbar"],["comparatively","vergleichsweise"]]},{"k":"COMPETE","u":4,"n":"competition, competitor, competitiveness","v":"compete","a":"competitive, uncompetitive","adv":"competitively","note":"competent is NOT part of this family","de":[["compete","konkurrieren"],["competition","Wettbewerb"],["competitor","Konkurrent/in"],["competitive","wettbewerbsfähig, ehrgeizig"]]},{"k":"COMPLICATE","u":5,"n":"complication","v":"complicate","a":"complicated, uncomplicated","adv":"","note":"","de":[["complicate","erschweren"],["complication","Komplikation"],["complicated","kompliziert"]]},{"k":"COMPREHEND","u":1,"n":"comprehension","v":"comprehend","a":"comprehensible, incomprehensible, comprehensive","adv":"comprehensively","note":"comprehensible (easy to understand) vs. comprehensive (complete, covering everything)","de":[["comprehend","begreifen"],["comprehension","Verständnis"],["comprehensible","verständlich"],["comprehensive","umfassend"]]},{"k":"CONCEIVE","u":2,"n":"concept, conception, misconception","v":"conceive","a":"conceivable, inconceivable, conceptual","adv":"conceivably","note":"","de":[["concept","Konzept"],["misconception","Fehlvorstellung"],["conceivable","denkbar"],["inconceivable","undenkbar"]]},{"k":"CONCLUDE","u":3,"n":"conclusion","v":"conclude","a":"conclusive, inconclusive","adv":"conclusively","note":"","de":[["conclude","schliessen, folgern"],["conclusion","Schluss(folgerung)"],["conclusive","schlüssig"],["inconclusive","ergebnislos"]]},{"k":"CONFIDE","u":4,"n":"confidence, confidentiality","v":"confide","a":"confident, confidential","adv":"confidently, confidentially","note":"confident (sure of yourself) vs. confidential (secret, private)","de":[["confidence","Selbstvertrauen, Vertrauen"],["confident","selbstsicher"],["confidential","vertraulich"]]},{"k":"CONFUSE","u":6,"n":"confusion","v":"confuse","a":"confused, confusing","adv":"confusingly","note":"","de":[["confuse","verwirren"],["confusion","Verwirrung"],["confused","verwirrt"],["confusing","verwirrend"]]},{"k":"CONSCIOUS","u":1,"n":"consciousness","v":"","a":"conscious, unconscious, subconscious, self-conscious","adv":"consciously, subconsciously","note":"self-conscious = worried about what others think of you (false friend! «confident» = sure of yourself)","de":[["conscious","bewusst"],["consciousness","Bewusstsein"],["unconscious","bewusstlos, unbewusst"],["self-conscious","unsicher, gehemmt"]]},{"k":"CONSERVE","u":5,"n":"conservation, conservationist","v":"conserve","a":"conservative","adv":"","note":"","de":[["conserve","bewahren, sparen"],["conservation","Schutz, Erhaltung"],["conservationist","Naturschützer/in"],["conservative","konservativ"]]},{"k":"CONSIDER","u":2,"n":"consideration","v":"consider, reconsider","a":"considerable, considerate, inconsiderate","adv":"considerably","note":"considerable (large) vs. considerate (thinking of others)","de":[["consider","erwägen, betrachten"],["consideration","Überlegung, Rücksicht"],["considerable","beträchtlich"],["considerate","rücksichtsvoll"]]},{"k":"CONSISTENT","u":3,"n":"consistency, inconsistency","v":"","a":"consistent, inconsistent","adv":"consistently","note":"","de":[["consistent","beständig, stimmig"],["consistency","Beständigkeit"],["inconsistent","widersprüchlich"]]},{"k":"CONTINUE","u":4,"n":"continuation, continuity","v":"continue, discontinue","a":"continuous, continual","adv":"continuously, continually","note":"continual (again and again) vs. continuous (without a break)","de":[["continuous","ununterbrochen"],["continual","ständig (wiederkehrend)"],["continuity","Kontinuität"],["discontinue","einstellen"]]},{"k":"CONTRIBUTE","u":1,"n":"contribution, contributor","v":"contribute","a":"contributory","adv":"","note":"","de":[["contribute","beitragen"],["contribution","Beitrag"],["contributor","Mitwirkende/r"]]},{"k":"CONTROVERSY","u":2,"n":"controversy","v":"","a":"controversial, uncontroversial","adv":"controversially","note":"","de":[["controversy","Kontroverse"],["controversial","umstritten"],["uncontroversial","unumstritten"]]},{"k":"CONVINCE","u":3,"n":"conviction","v":"convince","a":"convinced, unconvinced, convincing, unconvincing","adv":"convincingly","note":"","de":[["convince","überzeugen"],["conviction","Überzeugung"],["convincing","überzeugend"],["unconvinced","nicht überzeugt"]]},{"k":"CREATE","u":4,"n":"creation, creativity, creator","v":"create, recreate","a":"creative, uncreative","adv":"creatively","note":"","de":[["create","erschaffen"],["creation","Schöpfung"],["creativity","Kreativität"],["creative","kreativ"]]},{"k":"CRITIC","u":1,"n":"criticism, critic, critique","v":"criticise","a":"critical, uncritical","adv":"critically","note":"critic (person) vs. criticism (what is said)","de":[["criticise","kritisieren"],["criticism","Kritik"],["critic","Kritiker/in"],["critical","kritisch, entscheidend"]]},{"k":"CURE","u":6,"n":"cure","v":"cure","a":"curable, incurable","adv":"","note":"","de":[["cure","heilen, Heilmittel"],["curable","heilbar"],["incurable","unheilbar"]]},{"k":"CURIOUS","u":2,"n":"curiosity","v":"","a":"curious","adv":"curiously","note":"curious → curiosity (no u)","de":[["curious","neugierig, seltsam"],["curiosity","Neugier"],["curiously","seltsamerweise"]]},{"k":"DANGER","u":3,"n":"danger","v":"endanger","a":"dangerous, endangered","adv":"dangerously","note":"endangered species","de":[["danger","Gefahr"],["endanger","gefährden"],["endangered","gefährdet"],["dangerously","gefährlich (Adv.)"]]},{"k":"DECEIVE","u":4,"n":"deception, deceit","v":"deceive","a":"deceptive, deceitful","adv":"deceptively","note":"spelling: e before i after c","de":[["deceive","täuschen"],["deception","Täuschung"],["deceptive","trügerisch"],["deceitful","betrügerisch"]]},{"k":"DECIDE","u":1,"n":"decision, indecision","v":"decide","a":"decisive, indecisive","adv":"decisively","note":"","de":[["decide","entscheiden"],["decision","Entscheidung"],["decisive","entscheidend, entschlossen"],["indecisive","unentschlossen"]]},{"k":"DEEP","u":2,"n":"depth","v":"deepen","a":"deep","adv":"deeply","note":"deep → depth (stem change)","de":[["depth","Tiefe"],["deepen","vertiefen"],["deeply","zutiefst"]]},{"k":"DEFEND","u":5,"n":"defence, defender, defendant","v":"defend","a":"defensive, defenceless, indefensible","adv":"defensively","note":"","de":[["defend","verteidigen"],["defence","Verteidigung"],["defensive","defensiv"],["defendant","Angeklagte/r"]]},{"k":"DEFINE","u":3,"n":"definition","v":"define","a":"definite, indefinite, definitive","adv":"definitely, indefinitely","note":"spelling: definite (not -ate)","de":[["define","definieren"],["definition","Definition"],["definite","eindeutig"],["definitely","definitiv"],["indefinitely","auf unbestimmte Zeit"]]},{"k":"DEMAND","u":4,"n":"demand","v":"demand","a":"demanding, undemanding","adv":"","note":"","de":[["demand","Nachfrage, Forderung, fordern"],["demanding","anspruchsvoll"],["undemanding","anspruchslos"]]},{"k":"DEMONSTRATE","u":6,"n":"demonstration, demonstrator","v":"demonstrate","a":"demonstrable, demonstrative","adv":"demonstrably","note":"","de":[["demonstrate","zeigen, beweisen"],["demonstration","Vorführung, Demonstration"],["demonstrator","Demonstrant/in"],["demonstrably","nachweislich"]]},{"k":"DENY","u":1,"n":"denial","v":"deny","a":"undeniable","adv":"undeniably","note":"","de":[["deny","leugnen, verweigern"],["denial","Leugnung, Verweigerung"],["undeniable","unbestreitbar"]]},{"k":"DEPEND","u":2,"n":"dependence, independence, dependant","v":"depend","a":"dependent, independent, dependable","adv":"independently","note":"dependable = reliable","de":[["depend","abhängen"],["dependence","Abhängigkeit"],["independent","unabhängig"],["dependable","zuverlässig"]]},{"k":"DESCRIBE","u":3,"n":"description","v":"describe","a":"descriptive, indescribable","adv":"indescribably","note":"describe → description (b → p)","de":[["describe","beschreiben"],["description","Beschreibung"],["descriptive","beschreibend"],["indescribable","unbeschreiblich"]]},{"k":"DESIRE","u":4,"n":"desire","v":"desire","a":"desirable, undesirable","adv":"","note":"","de":[["desire","Wunsch, Verlangen, wünschen"],["desirable","wünschenswert"],["undesirable","unerwünscht"]]},{"k":"DESTROY","u":1,"n":"destruction","v":"destroy","a":"destructive, indestructible","adv":"destructively","note":"destroy → destruction","de":[["destroy","zerstören"],["destruction","Zerstörung"],["destructive","zerstörerisch"],["indestructible","unzerstörbar"]]},{"k":"DETERMINE","u":2,"n":"determination","v":"determine","a":"determined","adv":"determinedly","note":"","de":[["determine","bestimmen, feststellen"],["determination","Entschlossenheit"],["determined","entschlossen"]]},{"k":"DEVELOP","u":3,"n":"development, developer","v":"develop, redevelop","a":"developing, developed, underdeveloped","adv":"","note":"","de":[["develop","entwickeln"],["development","Entwicklung"],["developer","Entwickler/in"],["underdeveloped","unterentwickelt"]]},{"k":"DIFFER","u":4,"n":"difference, differentiation","v":"differ, differentiate","a":"different, indifferent","adv":"differently","note":"indifferent = not interested, not caring","de":[["differ","sich unterscheiden"],["difference","Unterschied"],["differentiate","unterscheiden"],["indifferent","gleichgültig"]]},{"k":"DISASTER","u":1,"n":"disaster","v":"","a":"disastrous","adv":"disastrously","note":"disastrous (no e)","de":[["disaster","Katastrophe"],["disastrous","katastrophal"]]},{"k":"DISTINGUISH","u":2,"n":"distinction","v":"distinguish","a":"distinct, distinctive, distinguished, indistinguishable","adv":"distinctly","note":"distinct (clear, separate) vs. distinctive (typical, easy to recognise)","de":[["distinguish","unterscheiden"],["distinction","Unterscheidung, Auszeichnung"],["distinct","deutlich"],["distinctive","unverwechselbar"]]},{"k":"DOMINATE","u":5,"n":"dominance","v":"dominate","a":"dominant","adv":"","note":"","de":[["dominate","beherrschen"],["dominance","Vorherrschaft"],["dominant","dominant, vorherrschend"]]},{"k":"DOUBT","u":3,"n":"doubt","v":"doubt","a":"doubtful, undoubted","adv":"undoubtedly, doubtless","note":"","de":[["doubt","Zweifel, zweifeln"],["doubtful","zweifelhaft"],["undoubtedly","zweifellos"]]},{"k":"EASE","u":6,"n":"ease, unease","v":"ease","a":"easy, uneasy","adv":"easily, uneasily","note":"","de":[["ease","Leichtigkeit, lindern"],["uneasy","unbehaglich"],["easily","leicht, mühelos"]]},{"k":"ECONOMY","u":4,"n":"economy, economist, economics","v":"economise","a":"economic, economical, uneconomical","adv":"economically","note":"economic (about the economy) vs. economical (saving money)","de":[["economy","Wirtschaft"],["economic","wirtschaftlich"],["economical","sparsam"],["economist","Ökonom/in"]]},{"k":"EFFECT","u":1,"n":"effect, effectiveness","v":"effect","a":"effective, ineffective","adv":"effectively","note":"","de":[["effect","Wirkung"],["effective","wirksam"],["ineffective","unwirksam"],["effectively","wirkungsvoll, faktisch"]]},{"k":"EFFICIENT","u":2,"n":"efficiency, inefficiency","v":"","a":"efficient, inefficient","adv":"efficiently","note":"efficient (no waste of time or energy) vs. effective (it works)","de":[["efficient","effizient"],["efficiency","Effizienz"],["inefficient","ineffizient"]]},{"k":"EFFORT","u":5,"n":"effort","v":"","a":"effortless","adv":"effortlessly","note":"","de":[["effort","Anstrengung, Mühe"],["effortless","mühelos"],["effortlessly","mühelos (Adv.)"]]},{"k":"EMPHASIS","u":3,"n":"emphasis","v":"emphasise","a":"emphatic","adv":"emphatically","note":"","de":[["emphasis","Betonung"],["emphasise","betonen"],["emphatic","nachdrücklich"]]},{"k":"EMPLOY","u":4,"n":"employment, unemployment, employer, employee","v":"employ","a":"employable, unemployed","adv":"","note":"employer (gives the job) vs. employee (does the job)","de":[["employ","beschäftigen"],["employment","Beschäftigung"],["unemployment","Arbeitslosigkeit"],["employer","Arbeitgeber/in"],["employee","Angestellte/r"]]},{"k":"ENCOURAGE","u":1,"n":"encouragement, discouragement","v":"encourage, discourage","a":"encouraging, discouraging","adv":"encouragingly","note":"","de":[["encourage","ermutigen"],["encouragement","Ermutigung"],["discourage","entmutigen, abhalten"],["encouraging","ermutigend"]]},{"k":"ENDURE","u":6,"n":"endurance","v":"endure","a":"enduring, unendurable","adv":"","note":"","de":[["endure","ertragen"],["endurance","Ausdauer"],["enduring","dauerhaft"]]},{"k":"ENTHUSIASM","u":2,"n":"enthusiasm, enthusiast","v":"enthuse","a":"enthusiastic, unenthusiastic","adv":"enthusiastically","note":"","de":[["enthusiasm","Begeisterung"],["enthusiastic","begeistert"],["unenthusiastic","lustlos"],["enthusiast","Fan, Liebhaber/in"]]},{"k":"ENVIRONMENT","u":3,"n":"environment, environmentalist","v":"","a":"environmental","adv":"environmentally","note":"environmentally friendly","de":[["environment","Umwelt, Umgebung"],["environmental","Umwelt-"],["environmentally","umwelt- (z. B. umweltfreundlich)"]]},{"k":"EQUAL","u":4,"n":"equality, inequality","v":"equalise","a":"equal, unequal","adv":"equally","note":"","de":[["equal","gleich"],["equality","Gleichheit"],["inequality","Ungleichheit"],["equally","gleichermassen"]]},{"k":"ESSENCE","u":1,"n":"essence","v":"","a":"essential","adv":"essentially","note":"","de":[["essence","Wesen, Kern"],["essential","wesentlich, unerlässlich"],["essentially","im Wesentlichen"]]},{"k":"EVENT","u":2,"n":"event","v":"","a":"eventful, uneventful, eventual","adv":"eventually","note":"eventually = in the end (false friend!)","de":[["event","Ereignis"],["eventful","ereignisreich"],["eventual","schliesslich, letztendlich"],["eventually","schliesslich"]]},{"k":"EVIDENT","u":5,"n":"evidence","v":"","a":"evident","adv":"evidently","note":"","de":[["evidence","Beweis(e)"],["evident","offensichtlich"],["evidently","offensichtlich (Adv.)"]]},{"k":"EXCEED","u":3,"n":"excess","v":"exceed","a":"excessive","adv":"excessively, exceedingly","note":"","de":[["exceed","übersteigen"],["excess","Übermass"],["excessive","übermässig"],["exceedingly","äusserst"]]},{"k":"EXCEPT","u":4,"n":"exception","v":"","a":"exceptional","adv":"exceptionally","note":"","de":[["exception","Ausnahme"],["exceptional","aussergewöhnlich"],["exceptionally","ausnahmsweise, aussergewöhnlich"]]},{"k":"EXIST","u":1,"n":"existence","v":"exist, coexist","a":"existing, non-existent","adv":"","note":"spelling: existence (-ence)","de":[["exist","existieren"],["existence","Existenz, Dasein"],["existing","bestehend"],["non-existent","nicht vorhanden"]]},{"k":"EXPECT","u":2,"n":"expectation","v":"expect","a":"expected, unexpected, expectant","adv":"unexpectedly","note":"","de":[["expect","erwarten"],["expectation","Erwartung"],["unexpected","unerwartet"],["expectant","erwartungsvoll"]]},{"k":"EXPERIENCE","u":3,"n":"experience","v":"experience","a":"experienced, inexperienced","adv":"","note":"","de":[["experience","Erfahrung, Erlebnis"],["experienced","erfahren"],["inexperienced","unerfahren"]]},{"k":"EXPLAIN","u":4,"n":"explanation","v":"explain","a":"explanatory, unexplained, inexplicable","adv":"inexplicably","note":"explain → explanation (no i)","de":[["explain","erklären"],["explanation","Erklärung"],["unexplained","ungeklärt"],["inexplicable","unerklärlich"]]},{"k":"EXPLODE","u":6,"n":"explosion","v":"explode","a":"explosive","adv":"","note":"","de":[["explode","explodieren"],["explosion","Explosion"],["explosive","explosiv, Sprengstoff"]]},{"k":"EXPRESS","u":5,"n":"expression","v":"express","a":"expressive, expressionless","adv":"expressively","note":"","de":[["express","ausdrücken"],["expression","Ausdruck"],["expressive","ausdrucksstark"],["expressionless","ausdruckslos"]]},{"k":"EXTEND","u":1,"n":"extension, extent","v":"extend","a":"extensive","adv":"extensively","note":"extent (size, degree) vs. extension (making longer)","de":[["extend","verlängern, ausweiten"],["extension","Verlängerung, Erweiterung"],["extent","Ausmass"],["extensive","umfangreich"]]},{"k":"EXTINCT","u":6,"n":"extinction","v":"extinguish","a":"extinct","adv":"","note":"","de":[["extinct","ausgestorben"],["extinction","Aussterben"],["extinguish","löschen"]]},{"k":"FAIL","u":2,"n":"failure","v":"fail","a":"unfailing","adv":"unfailingly","note":"fail → failure","de":[["fail","scheitern, versagen"],["failure","Misserfolg, Versagen"],["unfailing","unerschöpflich, stets"]]},{"k":"FAME","u":5,"n":"fame","v":"","a":"famous, infamous","adv":"","note":"infamous = famous for something bad","de":[["fame","Ruhm"],["famous","berühmt"],["infamous","berüchtigt"]]},{"k":"FAMILIAR","u":3,"n":"familiarity","v":"familiarise","a":"familiar, unfamiliar","adv":"","note":"","de":[["familiar","vertraut"],["familiarity","Vertrautheit"],["familiarise","vertraut machen"],["unfamiliar","unbekannt"]]},{"k":"FEAR","u":6,"n":"fear","v":"fear","a":"fearful, fearless, fearsome","adv":"fearlessly","note":"","de":[["fear","Angst"],["fearful","ängstlich"],["fearless","furchtlos"],["fearsome","furchterregend"]]},{"k":"FLATTER","u":5,"n":"flattery","v":"flatter","a":"flattering, unflattering","adv":"","note":"","de":[["flatter","schmeicheln"],["flattery","Schmeichelei"],["flattering","schmeichelhaft"],["unflattering","unvorteilhaft"]]},{"k":"FLEXIBLE","u":4,"n":"flexibility, inflexibility","v":"","a":"flexible, inflexible","adv":"flexibly","note":"","de":[["flexible","flexibel"],["flexibility","Flexibilität"],["inflexible","unflexibel"]]},{"k":"FORCE","u":6,"n":"force","v":"force, enforce","a":"forceful, forcible","adv":"forcefully, forcibly","note":"","de":[["force","Kraft, Gewalt, zwingen"],["enforce","durchsetzen"],["forceful","energisch"],["forcibly","gewaltsam"]]},{"k":"FORTUNE","u":1,"n":"fortune, misfortune","v":"","a":"fortunate, unfortunate","adv":"fortunately, unfortunately","note":"","de":[["fortune","Glück, Vermögen"],["misfortune","Unglück"],["fortunate","glücklich, vom Glück begünstigt"],["unfortunately","leider"]]},{"k":"FURY","u":5,"n":"fury","v":"infuriate","a":"furious","adv":"furiously","note":"","de":[["fury","Wut"],["furious","wütend"],["infuriate","wütend machen"]]},{"k":"GENEROUS","u":2,"n":"generosity","v":"","a":"generous","adv":"generously","note":"","de":[["generous","grosszügig"],["generosity","Grosszügigkeit"],["generously","grosszügig (Adv.)"]]},{"k":"GLORY","u":6,"n":"glory","v":"glorify","a":"glorious","adv":"gloriously","note":"","de":[["glory","Ruhm"],["glorious","herrlich, glorreich"],["glorify","verherrlichen"]]},{"k":"GO","u":5,"n":"","v":"undergo, forgo","a":"ongoing, outgoing, foregone","adv":"","note":"compounds with go: undergo, ongoing, outgoing","de":[["undergo","durchmachen, sich unterziehen"],["ongoing","laufend"],["outgoing","kontaktfreudig, scheidend"]]},{"k":"GOVERN","u":6,"n":"government, governor","v":"govern","a":"governmental","adv":"","note":"","de":[["govern","regieren"],["government","Regierung"],["governor","Gouverneur/in"],["governmental","Regierungs-"]]},{"k":"GRATEFUL","u":3,"n":"gratitude, ingratitude","v":"","a":"grateful, ungrateful","adv":"gratefully","note":"gratitude (not gratefulness)","de":[["grateful","dankbar"],["gratitude","Dankbarkeit"],["ungrateful","undankbar"]]},{"k":"GRIEVE","u":5,"n":"grief","v":"grieve","a":"grief-stricken","adv":"","note":"grieve (verb) → grief (noun)","de":[["grieve","trauern"],["grief","Trauer, Kummer"],["grief-stricken","gramerfüllt"]]},{"k":"HABIT","u":6,"n":"habit","v":"","a":"habitual","adv":"habitually","note":"","de":[["habit","Gewohnheit"],["habitual","gewohnheitsmässig"],["habitually","gewöhnlich"]]},{"k":"HAND","u":5,"n":"handful, handout","v":"handle","a":"handy, second-hand","adv":"beforehand","note":"","de":[["handful","Handvoll"],["handle","handhaben, bewältigen"],["handy","praktisch"],["beforehand","vorher"]]},{"k":"HARD","u":6,"n":"hardship, hardness","v":"harden","a":"hard","adv":"hardly","note":"hardly = almost not","de":[["hardship","Not, Härte"],["harden","(ver)härten"],["hardly","kaum"]]},{"k":"HEART","u":5,"n":"heart","v":"hearten","a":"heartless, heartfelt, heartbroken, wholehearted","adv":"wholeheartedly","note":"","de":[["heartless","herzlos"],["heartfelt","tief empfunden"],["heartbroken","untröstlich"],["wholeheartedly","von ganzem Herzen"]]},{"k":"HESITATE","u":4,"n":"hesitation","v":"hesitate","a":"hesitant","adv":"hesitantly","note":"","de":[["hesitate","zögern"],["hesitation","Zögern"],["hesitant","zögerlich"]]},{"k":"HIGH","u":1,"n":"height","v":"heighten","a":"high","adv":"highly","note":"high → height (stem change)","de":[["height","Höhe, Grösse"],["heighten","steigern"],["highly","höchst, sehr"]]},{"k":"HISTORY","u":2,"n":"history, historian","v":"","a":"historic, historical","adv":"historically","note":"historic (important in history) vs. historical (about the past)","de":[["history","Geschichte"],["historian","Historiker/in"],["historic","geschichtsträchtig"],["historical","historisch, geschichtlich"]]},{"k":"HONEST","u":6,"n":"honesty, dishonesty","v":"","a":"honest, dishonest","adv":"honestly","note":"","de":[["honest","ehrlich"],["honesty","Ehrlichkeit"],["dishonest","unehrlich"]]},{"k":"HOPE","u":5,"n":"hope","v":"hope","a":"hopeful, hopeless","adv":"hopefully, hopelessly","note":"","de":[["hope","Hoffnung"],["hopeful","hoffnungsvoll"],["hopeless","hoffnungslos"],["hopefully","hoffentlich"]]},{"k":"HUMAN","u":6,"n":"humanity","v":"","a":"humane, inhumane, humanitarian","adv":"","note":"humane = kind, not cruel","de":[["humanity","Menschheit, Menschlichkeit"],["humane","human, menschlich"],["inhumane","unmenschlich"],["humanitarian","humanitär"]]},{"k":"HUMOUR","u":5,"n":"humour","v":"humour","a":"humorous","adv":"humorously","note":"humour → humorous (no u)","de":[["humour","Humor"],["humorous","humorvoll, witzig"]]},{"k":"IDENTIFY","u":3,"n":"identity, identification","v":"identify","a":"identifiable, unidentified","adv":"","note":"","de":[["identify","identifizieren"],["identity","Identität"],["identification","Identifizierung"],["unidentified","unbekannt, nicht identifiziert"]]},{"k":"IMAGINE","u":4,"n":"imagination","v":"imagine","a":"imaginary, imaginative, unimaginable","adv":"unimaginably","note":"imaginary (not real) vs. imaginative (creative)","de":[["imagine","sich vorstellen"],["imagination","Fantasie"],["imaginary","eingebildet"],["imaginative","fantasievoll"]]},{"k":"IMPLY","u":6,"n":"implication","v":"imply","a":"implicit","adv":"implicitly","note":"","de":[["imply","andeuten, implizieren"],["implication","Folge, Andeutung"],["implicit","unausgesprochen"]]},{"k":"IMPRESS","u":1,"n":"impression","v":"impress","a":"impressive, unimpressed, impressionable","adv":"impressively","note":"","de":[["impress","beeindrucken"],["impression","Eindruck"],["impressive","beeindruckend"],["unimpressed","unbeeindruckt"]]},{"k":"INCLUDE","u":5,"n":"inclusion","v":"include","a":"inclusive","adv":"","note":"","de":[["include","einschliessen"],["inclusion","Einbeziehung"],["inclusive","inklusive, einschliessend"]]},{"k":"INDICATE","u":6,"n":"indication, indicator","v":"indicate","a":"indicative","adv":"","note":"","de":[["indicate","hinweisen, anzeigen"],["indication","Hinweis"],["indicator","Anzeichen, Indikator"],["indicative","bezeichnend"]]},{"k":"INDUSTRY","u":2,"n":"industry, industrialisation","v":"industrialise","a":"industrial, industrious","adv":"industrially","note":"industrial (about industry) vs. industrious (hard-working)","de":[["industry","Industrie, Branche"],["industrial","industriell"],["industrious","fleissig"]]},{"k":"INFLUENCE","u":3,"n":"influence","v":"influence","a":"influential","adv":"","note":"","de":[["influence","Einfluss, beeinflussen"],["influential","einflussreich"]]},{"k":"INFORM","u":4,"n":"information, informant","v":"inform, misinform","a":"informative, uninformed","adv":"","note":"","de":[["inform","informieren"],["information","Information(en)"],["informative","aufschlussreich"],["uninformed","nicht informiert"]]},{"k":"INNOVATE","u":1,"n":"innovation, innovator","v":"innovate","a":"innovative","adv":"","note":"","de":[["innovate","Neuerungen einführen"],["innovation","Innovation"],["innovative","innovativ"]]},{"k":"INSPIRE","u":2,"n":"inspiration","v":"inspire","a":"inspiring, inspired, uninspiring","adv":"","note":"","de":[["inspire","inspirieren"],["inspiration","Inspiration"],["inspiring","inspirierend"],["uninspiring","langweilig, einfallslos"]]},{"k":"INTEND","u":3,"n":"intention, intent","v":"intend","a":"intentional, unintentional, intended","adv":"intentionally, unintentionally","note":"","de":[["intend","beabsichtigen"],["intention","Absicht"],["intentional","absichtlich"],["unintentionally","unabsichtlich"]]},{"k":"INTERPRET","u":5,"n":"interpretation, interpreter, misinterpretation","v":"interpret, misinterpret","a":"","adv":"","note":"","de":[["interpret","interpretieren, dolmetschen"],["interpretation","Deutung"],["interpreter","Dolmetscher/in"],["misinterpret","missverstehen"]]},{"k":"INTERRUPT","u":6,"n":"interruption","v":"interrupt","a":"uninterrupted","adv":"","note":"","de":[["interrupt","unterbrechen"],["interruption","Unterbrechung"],["uninterrupted","ununterbrochen"]]},{"k":"INVENT","u":5,"n":"invention, inventor","v":"invent","a":"inventive","adv":"","note":"","de":[["invent","erfinden"],["invention","Erfindung"],["inventor","Erfinder/in"],["inventive","erfinderisch"]]},{"k":"INVOLVE","u":4,"n":"involvement","v":"involve","a":"involved, uninvolved","adv":"","note":"","de":[["involve","beinhalten, einbeziehen"],["involvement","Beteiligung"],["involved","beteiligt, kompliziert"]]},{"k":"JUDGE","u":6,"n":"judgement","v":"judge","a":"judgemental, judicious","adv":"","note":"","de":[["judge","beurteilen"],["judgement","Urteil"],["judgemental","(vor)verurteilend"]]},{"k":"JUSTIFY","u":1,"n":"justification","v":"justify","a":"justifiable, unjustifiable, unjustified","adv":"justifiably","note":"","de":[["justify","rechtfertigen"],["justification","Rechtfertigung"],["justifiable","vertretbar"],["unjustified","ungerechtfertigt"]]},{"k":"KNOW","u":2,"n":"knowledge","v":"know, acknowledge","a":"knowledgeable, unknown, well-known","adv":"knowingly, unknowingly","note":"","de":[["knowledge","Wissen"],["knowledgeable","sachkundig"],["acknowledge","anerkennen, zugeben"],["unknowingly","unwissentlich"]]},{"k":"LEGAL","u":5,"n":"legality, legislation","v":"legalise","a":"legal, illegal","adv":"legally","note":"il- before l","de":[["legal","legal, rechtlich"],["illegal","illegal"],["legality","Rechtmässigkeit"],["legislation","Gesetzgebung"]]},{"k":"LOGIC","u":3,"n":"logic","v":"","a":"logical, illogical","adv":"logically","note":"il- before l","de":[["logic","Logik"],["logical","logisch"],["illogical","unlogisch"]]},{"k":"LONG","u":4,"n":"length","v":"lengthen, prolong","a":"lengthy","adv":"","note":"long → length (stem change)","de":[["length","Länge"],["lengthen","verlängern"],["lengthy","langwierig"],["prolong","verlängern, hinauszögern"]]},{"k":"MAINTAIN","u":1,"n":"maintenance","v":"maintain","a":"maintained","adv":"","note":"spelling: maintenance","de":[["maintain","aufrechterhalten, warten, behaupten"],["maintenance","Wartung, Instandhaltung"]]},{"k":"MAJOR","u":2,"n":"majority","v":"","a":"major","adv":"","note":"also: minor → minority","de":[["majority","Mehrheit"],["major","bedeutend, Haupt-"]]},{"k":"MANAGE","u":3,"n":"management, manager","v":"manage","a":"manageable, unmanageable, managerial","adv":"","note":"spelling: manageable (keep the e)","de":[["manage","leiten, schaffen"],["management","Leitung, Verwaltung"],["manageable","überschaubar, machbar"]]},{"k":"MATURE","u":4,"n":"maturity, immaturity","v":"mature","a":"mature, immature","adv":"","note":"","de":[["mature","reif, reifen"],["maturity","Reife"],["immature","unreif"]]},{"k":"MEAN","u":6,"n":"meaning","v":"mean","a":"meaningful, meaningless","adv":"meaningfully","note":"","de":[["meaning","Bedeutung"],["meaningful","sinnvoll, bedeutsam"],["meaningless","bedeutungslos"]]},{"k":"MEMORY","u":1,"n":"memory, memorial","v":"memorise","a":"memorable","adv":"memorably","note":"","de":[["memory","Gedächtnis, Erinnerung"],["memorise","auswendig lernen"],["memorable","unvergesslich"],["memorial","Denkmal"]]},{"k":"MIND","u":5,"n":"reminder, mindfulness","v":"remind","a":"mindful, absent-minded, open-minded","adv":"","note":"","de":[["remind","erinnern"],["reminder","Erinnerung, Mahnung"],["mindful","achtsam"],["absent-minded","zerstreut"]]},{"k":"MOBILE","u":6,"n":"mobility","v":"mobilise","a":"mobile, immobile","adv":"","note":"","de":[["mobility","Beweglichkeit, Mobilität"],["mobilise","mobilisieren"],["immobile","unbeweglich"]]},{"k":"MOMENT","u":5,"n":"moment","v":"","a":"momentary, momentous","adv":"momentarily","note":"momentous = very important","de":[["momentary","kurz, vorübergehend"],["momentous","bedeutsam"],["momentarily","kurz"]]},{"k":"MORAL","u":6,"n":"morality, morale","v":"","a":"moral, immoral, amoral","adv":"morally","note":"morale = the mood and confidence of a group","de":[["morality","Moral"],["morale","Stimmung, Arbeitsmoral"],["immoral","unmoralisch"]]},{"k":"MOTIVATE","u":2,"n":"motivation, motive","v":"motivate","a":"motivated, unmotivated, motivational","adv":"","note":"","de":[["motivate","motivieren"],["motivation","Motivation"],["motive","Motiv"],["unmotivated","unmotiviert"]]},{"k":"MYSTERY","u":5,"n":"mystery","v":"mystify","a":"mysterious","adv":"mysteriously","note":"","de":[["mystery","Rätsel, Geheimnis"],["mysterious","geheimnisvoll"],["mystify","verblüffen"]]},{"k":"NATURE","u":3,"n":"nature","v":"","a":"natural, unnatural","adv":"naturally","note":"","de":[["nature","Natur, Wesen"],["natural","natürlich"],["unnatural","unnatürlich"],["naturally","natürlich (Adv.)"]]},{"k":"NECESSARY","u":4,"n":"necessity","v":"necessitate","a":"necessary, unnecessary","adv":"necessarily, unnecessarily","note":"","de":[["necessary","notwendig"],["necessity","Notwendigkeit"],["necessitate","erfordern"],["unnecessarily","unnötigerweise"]]},{"k":"NEGLECT","u":1,"n":"neglect","v":"neglect","a":"neglected, neglectful, negligent","adv":"negligently","note":"negligible = very small (different meaning)","de":[["neglect","vernachlässigen, Vernachlässigung"],["neglectful","nachlässig"],["negligent","fahrlässig"]]},{"k":"NOTICE","u":2,"n":"notice","v":"notice","a":"noticeable, unnoticed","adv":"noticeably","note":"spelling: noticeable (keep the e)","de":[["notice","bemerken, Mitteilung"],["noticeable","merklich"],["unnoticed","unbemerkt"]]},{"k":"OBEY","u":6,"n":"obedience, disobedience","v":"obey, disobey","a":"obedient, disobedient","adv":"obediently","note":"","de":[["obey","gehorchen"],["obedience","Gehorsam"],["obedient","gehorsam"],["disobey","nicht gehorchen"]]},{"k":"OBJECT","u":3,"n":"objection, objectivity","v":"object","a":"objective, objectionable","adv":"objectively","note":"","de":[["object","Einspruch erheben"],["objection","Einwand"],["objective","objektiv, Ziel"],["objectionable","anstössig"]]},{"k":"OBLIGE","u":4,"n":"obligation","v":"oblige","a":"obligatory","adv":"","note":"","de":[["oblige","verpflichten"],["obligation","Verpflichtung"],["obligatory","obligatorisch"]]},{"k":"OBSERVE","u":1,"n":"observation, observer","v":"observe","a":"observant, observable","adv":"","note":"","de":[["observe","beobachten"],["observation","Beobachtung"],["observant","aufmerksam"],["observer","Beobachter/in"]]},{"k":"OCCUR","u":2,"n":"occurrence","v":"occur, recur","a":"recurrent, recurring","adv":"","note":"double r: occurrence","de":[["occur","vorkommen, geschehen"],["occurrence","Vorkommen, Ereignis"],["recurring","wiederkehrend"]]},{"k":"OFFEND","u":3,"n":"offence, offender","v":"offend","a":"offensive, inoffensive","adv":"offensively","note":"","de":[["offend","beleidigen"],["offence","Straftat, Kränkung"],["offensive","beleidigend"],["offender","Täter/in"]]},{"k":"OPERATE","u":5,"n":"operation, cooperation, operator","v":"operate, cooperate","a":"operational, cooperative","adv":"","note":"","de":[["operate","bedienen, betreiben"],["operation","Betrieb, Operation"],["cooperation","Zusammenarbeit"],["operational","betriebsbereit"]]},{"k":"OPPOSE","u":4,"n":"opposition, opponent","v":"oppose","a":"opposite, opposed","adv":"","note":"","de":[["oppose","ablehnen"],["opposition","Widerstand, Opposition"],["opponent","Gegner/in"],["opposite","gegenüberliegend, gegensätzlich"]]},{"k":"OPTIMISM","u":1,"n":"optimism, optimist","v":"","a":"optimistic","adv":"optimistically","note":"same pattern: pessimism → pessimistic","de":[["optimism","Optimismus"],["optimistic","optimistisch"],["optimist","Optimist/in"]]},{"k":"OPTION","u":6,"n":"option","v":"opt","a":"optional","adv":"optionally","note":"","de":[["option","Möglichkeit"],["opt","sich entscheiden"],["optional","freiwillig, wahlweise"]]},{"k":"ORGANISE","u":5,"n":"organisation, organiser","v":"organise","a":"organisational, disorganised","adv":"","note":"","de":[["organise","organisieren"],["organisation","Organisation"],["disorganised","unorganisiert"]]},{"k":"ORIGIN","u":2,"n":"origin, originality","v":"originate","a":"original","adv":"originally","note":"","de":[["origin","Herkunft, Ursprung"],["original","ursprünglich, originell"],["originality","Originalität"],["originate","entstehen"]]},{"k":"PATIENT","u":3,"n":"patience, impatience","v":"","a":"patient, impatient","adv":"patiently, impatiently","note":"","de":[["patience","Geduld"],["impatience","Ungeduld"],["patient","geduldig"],["impatient","ungeduldig"]]},{"k":"PERCEIVE","u":4,"n":"perception","v":"perceive","a":"perceptive, perceptible, imperceptible","adv":"perceptibly","note":"perceptive (quick to notice) vs. perceptible (can be noticed)","de":[["perceive","wahrnehmen"],["perception","Wahrnehmung"],["perceptive","scharfsinnig"],["perceptible","wahrnehmbar"]]},{"k":"PERFECT","u":6,"n":"perfection, perfectionist, imperfection","v":"perfect","a":"perfect, imperfect","adv":"perfectly","note":"","de":[["perfection","Perfektion"],["perfectionist","Perfektionist/in"],["imperfect","unvollkommen"]]},{"k":"PERMIT","u":1,"n":"permission","v":"permit","a":"permissible, permissive","adv":"","note":"permissive = allowing too much freedom","de":[["permit","erlauben"],["permission","Erlaubnis"],["permissible","zulässig"],["permissive","nachgiebig, freizügig"]]},{"k":"PERSIST","u":2,"n":"persistence","v":"persist","a":"persistent","adv":"persistently","note":"spelling: -ence","de":[["persist","beharren, anhalten"],["persistence","Beharrlichkeit"],["persistent","hartnäckig"]]},{"k":"PERSON","u":3,"n":"personality","v":"personalise, personify","a":"personal, impersonal","adv":"personally","note":"","de":[["personality","Persönlichkeit"],["personal","persönlich"],["impersonal","unpersönlich"],["personalise","personalisieren"]]},{"k":"PERSUADE","u":4,"n":"persuasion","v":"persuade, dissuade","a":"persuasive","adv":"persuasively","note":"","de":[["persuade","überreden, überzeugen"],["persuasion","Überzeugung(skraft)"],["persuasive","überzeugend"],["dissuade","abbringen"]]},{"k":"PLEASE","u":1,"n":"pleasure, displeasure","v":"please","a":"pleasant, unpleasant, pleasurable","adv":"pleasantly","note":"","de":[["pleasure","Vergnügen"],["pleasant","angenehm"],["unpleasant","unangenehm"],["displeasure","Missfallen"]]},{"k":"POLITICS","u":2,"n":"politics, politician, policy","v":"politicise","a":"political","adv":"politically","note":"","de":[["politics","Politik"],["political","politisch"],["politician","Politiker/in"],["policy","Richtlinie, (politische) Strategie"]]},{"k":"POPULAR","u":5,"n":"popularity","v":"popularise","a":"popular, unpopular","adv":"","note":"","de":[["popular","beliebt"],["popularity","Beliebtheit"],["unpopular","unbeliebt"]]},{"k":"POSSIBLE","u":3,"n":"possibility, impossibility","v":"","a":"possible, impossible","adv":"possibly","note":"","de":[["possibility","Möglichkeit"],["impossible","unmöglich"],["possibly","möglicherweise"]]},{"k":"POWER","u":6,"n":"power","v":"empower","a":"powerful, powerless","adv":"powerfully","note":"","de":[["power","Macht, Kraft"],["powerful","mächtig"],["powerless","machtlos"],["empower","befähigen, ermächtigen"]]},{"k":"PRACTICE","u":4,"n":"practice, practicality, practitioner","v":"practise","a":"practical, impractical","adv":"practically","note":"British English: practice (noun) vs. practise (verb)","de":[["practice","Übung, Praxis"],["practise","üben"],["practical","praktisch"],["impractical","unpraktisch"],["practically","praktisch, nahezu"]]},{"k":"PRECISE","u":1,"n":"precision","v":"","a":"precise, imprecise","adv":"precisely","note":"","de":[["precise","genau"],["precision","Präzision"],["imprecise","ungenau"],["precisely","genau"]]},{"k":"PREDICT","u":2,"n":"prediction, unpredictability","v":"predict","a":"predictable, unpredictable","adv":"predictably, unpredictably","note":"","de":[["predict","vorhersagen"],["prediction","Vorhersage"],["predictable","vorhersehbar"],["unpredictable","unberechenbar"]]},{"k":"PREFER","u":3,"n":"preference","v":"prefer","a":"preferable, preferential","adv":"preferably","note":"no double r: preference","de":[["prefer","bevorzugen"],["preference","Vorliebe"],["preferable","vorzuziehen"],["preferably","vorzugsweise"]]},{"k":"PREPARE","u":5,"n":"preparation","v":"prepare","a":"prepared, unprepared, preparatory","adv":"","note":"","de":[["prepare","vorbereiten"],["preparation","Vorbereitung"],["unprepared","unvorbereitet"],["preparatory","vorbereitend"]]},{"k":"PRESENT","u":6,"n":"presence, presentation","v":"present","a":"present, presentable","adv":"presently","note":"","de":[["presence","Anwesenheit"],["presentation","Präsentation"],["present","anwesend, gegenwärtig"],["presentable","vorzeigbar"]]},{"k":"PRETEND","u":5,"n":"pretence","v":"pretend","a":"pretentious, unpretentious","adv":"","note":"pretentious = trying to seem more important than you are","de":[["pretend","vorgeben, so tun als ob"],["pretence","Vortäuschung"],["pretentious","angeberisch, hochtrabend"]]},{"k":"PREVENT","u":4,"n":"prevention","v":"prevent","a":"preventable, preventive","adv":"","note":"","de":[["prevent","verhindern"],["prevention","Vorbeugung"],["preventable","vermeidbar"],["preventive","vorbeugend"]]},{"k":"PRICE","u":6,"n":"price","v":"price","a":"priceless, pricey","adv":"","note":"priceless = extremely valuable","de":[["priceless","unbezahlbar (sehr wertvoll)"],["pricey","teuer"]]},{"k":"PRIOR","u":1,"n":"priority","v":"prioritise","a":"prior","adv":"","note":"","de":[["prior","vorherig"],["priority","Vorrang, Priorität"],["prioritise","priorisieren"]]},{"k":"PRODUCE","u":2,"n":"product, production, productivity","v":"produce, reproduce","a":"productive, unproductive, counterproductive","adv":"productively","note":"","de":[["produce","herstellen"],["production","Herstellung"],["productivity","Produktivität"],["productive","produktiv"],["counterproductive","kontraproduktiv"]]},{"k":"PROFESSION","u":3,"n":"profession, professionalism","v":"","a":"professional, unprofessional","adv":"professionally","note":"","de":[["profession","Beruf"],["professional","beruflich, professionell"],["unprofessional","unprofessionell"]]},{"k":"PROGRESS","u":5,"n":"progress, progression","v":"progress","a":"progressive","adv":"progressively","note":"","de":[["progress","Fortschritt"],["progression","Entwicklung"],["progressive","fortschrittlich"],["progressively","zunehmend"]]},{"k":"PRONOUNCE","u":4,"n":"pronunciation","v":"pronounce","a":"pronounced, unpronounceable","adv":"","note":"pronounce → pronunciation (no o)","de":[["pronounce","aussprechen"],["pronunciation","Aussprache"],["pronounced","ausgeprägt"]]},{"k":"PROTECT","u":6,"n":"protection","v":"protect","a":"protective","adv":"protectively","note":"","de":[["protect","schützen"],["protection","Schutz"],["protective","schützend, beschützend"]]},{"k":"PROVE","u":1,"n":"proof","v":"prove, disprove","a":"proven, unproven","adv":"","note":"proof (noun) vs. prove (verb)","de":[["prove","beweisen"],["proof","Beweis"],["disprove","widerlegen"],["unproven","unbewiesen"]]},{"k":"PROVIDE","u":5,"n":"provision, provider","v":"provide","a":"provisional","adv":"provisionally","note":"provisional = temporary, not final","de":[["provide","bereitstellen"],["provision","Bereitstellung, Vorkehrung"],["provider","Anbieter/in"],["provisional","vorläufig"]]},{"k":"PROVOKE","u":6,"n":"provocation","v":"provoke","a":"provocative","adv":"provocatively","note":"","de":[["provoke","provozieren, hervorrufen"],["provocation","Provokation"],["provocative","provozierend"]]},{"k":"PSYCHOLOGY","u":2,"n":"psychology, psychologist","v":"","a":"psychological","adv":"psychologically","note":"","de":[["psychology","Psychologie"],["psychologist","Psychologe/Psychologin"],["psychological","psychologisch"]]},{"k":"PUBLIC","u":3,"n":"publicity, publication","v":"publicise, publish","a":"public","adv":"publicly","note":"publicly (not publically)","de":[["publicity","Öffentlichkeit, Werbung"],["publication","Veröffentlichung"],["publicise","bekannt machen"],["publicly","öffentlich"]]},{"k":"QUALIFY","u":4,"n":"qualification","v":"qualify","a":"qualified, unqualified","adv":"","note":"","de":[["qualify","sich qualifizieren"],["qualification","Qualifikation, Abschluss"],["qualified","qualifiziert"],["unqualified","unqualifiziert"]]},{"k":"QUESTION","u":1,"n":"question, questionnaire","v":"question","a":"questionable, unquestionable","adv":"unquestionably","note":"","de":[["questionnaire","Fragebogen"],["questionable","fragwürdig"],["unquestionably","fraglos"]]},{"k":"RARE","u":5,"n":"rarity","v":"","a":"rare","adv":"rarely","note":"","de":[["rare","selten"],["rarity","Seltenheit"],["rarely","selten (Adv.)"]]},{"k":"RATIONAL","u":6,"n":"rationality","v":"rationalise","a":"rational, irrational","adv":"rationally","note":"ir- before r","de":[["rational","vernünftig, rational"],["irrational","irrational"],["rationalise","rechtfertigen, rationalisieren"]]},{"k":"REAL","u":2,"n":"reality, realism, realisation","v":"realise","a":"real, realistic, unrealistic","adv":"really, realistically","note":"","de":[["reality","Wirklichkeit"],["realise","erkennen, verwirklichen"],["realistic","realistisch"],["unrealistic","unrealistisch"]]},{"k":"REASON","u":3,"n":"reason","v":"reason","a":"reasonable, unreasonable","adv":"reasonably","note":"","de":[["reason","Grund, Vernunft"],["reasonable","vernünftig, angemessen"],["unreasonable","unvernünftig"],["reasonably","einigermassen"]]},{"k":"RECEIVE","u":4,"n":"reception, receipt, recipient","v":"receive","a":"receptive","adv":"","note":"","de":[["receive","erhalten"],["reception","Empfang"],["receipt","Quittung, Erhalt"],["recipient","Empfänger/in"],["receptive","aufgeschlossen"]]},{"k":"RECOGNISE","u":1,"n":"recognition","v":"recognise","a":"recognisable, unrecognisable","adv":"recognisably","note":"","de":[["recognise","erkennen, anerkennen"],["recognition","Anerkennung"],["unrecognisable","nicht wiederzuerkennen"]]},{"k":"REFER","u":5,"n":"reference, referral","v":"refer","a":"","adv":"","note":"","de":[["refer","verweisen, sich beziehen"],["reference","Bezug, Verweis, Referenz"],["referral","Überweisung"]]},{"k":"REFLECT","u":6,"n":"reflection","v":"reflect","a":"reflective","adv":"","note":"","de":[["reflect","widerspiegeln, nachdenken"],["reflection","Spiegelbild, Überlegung"],["reflective","nachdenklich"]]},{"k":"REGRET","u":2,"n":"regret","v":"regret","a":"regrettable, regretful","adv":"regrettably","note":"regrettable (unfortunate) vs. regretful (feeling sorry)","de":[["regret","bedauern, Bedauern"],["regrettable","bedauerlich"],["regretful","reumütig"],["regrettably","bedauerlicherweise"]]},{"k":"REGULAR","u":5,"n":"regularity, regulation","v":"regulate","a":"regular, irregular","adv":"regularly","note":"","de":[["regular","regelmässig"],["irregular","unregelmässig"],["regulate","regeln"],["regulation","Vorschrift"]]},{"k":"RELATE","u":3,"n":"relation, relationship, relative","v":"relate","a":"relative, related, unrelated","adv":"relatively","note":"","de":[["relate","sich beziehen, nachvollziehen"],["relation","Beziehung"],["relative","Verwandte/r, relativ"],["relatively","verhältnismässig"]]},{"k":"RELEVANT","u":4,"n":"relevance, irrelevance","v":"","a":"relevant, irrelevant","adv":"","note":"ir- before r","de":[["relevant","relevant"],["relevance","Bedeutung, Relevanz"],["irrelevant","unerheblich"]]},{"k":"RELIEVE","u":1,"n":"relief","v":"relieve","a":"relieved","adv":"","note":"relieve (verb) → relief (noun)","de":[["relieve","lindern, entlasten"],["relief","Erleichterung"],["relieved","erleichtert"]]},{"k":"RELY","u":2,"n":"reliance, reliability","v":"rely","a":"reliable, unreliable, reliant","adv":"reliably","note":"","de":[["rely","sich verlassen"],["reliable","zuverlässig"],["reliability","Zuverlässigkeit"],["reliance","Abhängigkeit"]]},{"k":"REMARK","u":3,"n":"remark","v":"remark","a":"remarkable, unremarkable","adv":"remarkably","note":"","de":[["remark","Bemerkung, bemerken"],["remarkable","bemerkenswert"],["remarkably","bemerkenswert (Adv.)"]]},{"k":"REPEAT","u":4,"n":"repetition","v":"repeat","a":"repetitive, repeated","adv":"repeatedly","note":"repeat → repetition (stem change)","de":[["repeat","wiederholen"],["repetition","Wiederholung"],["repetitive","eintönig, sich wiederholend"],["repeatedly","wiederholt"]]},{"k":"REPLACE","u":1,"n":"replacement","v":"replace","a":"replaceable, irreplaceable","adv":"","note":"","de":[["replace","ersetzen"],["replacement","Ersatz"],["irreplaceable","unersetzlich"]]},{"k":"REPRESENT","u":2,"n":"representation, representative","v":"represent","a":"representative, unrepresentative","adv":"","note":"","de":[["represent","vertreten, darstellen"],["representation","Darstellung, Vertretung"],["representative","Vertreter/in, repräsentativ"]]},{"k":"RESIST","u":3,"n":"resistance","v":"resist","a":"resistant, irresistible","adv":"irresistibly","note":"irresistible (-ible)","de":[["resist","widerstehen"],["resistance","Widerstand"],["resistant","resistent, widerstandsfähig"],["irresistible","unwiderstehlich"]]},{"k":"RESPECT","u":4,"n":"respect","v":"respect","a":"respectable, respectful, respective, disrespectful","adv":"respectfully, respectively","note":"three adjectives with different meanings: respectable, respectful, respective","de":[["respectable","anständig, angesehen"],["respectful","respektvoll"],["respective","jeweilig"],["respectively","beziehungsweise"]]},{"k":"RESPOND","u":1,"n":"response, respondent","v":"respond","a":"responsive, unresponsive","adv":"","note":"","de":[["respond","antworten, reagieren"],["response","Antwort, Reaktion"],["respondent","Befragte/r"],["responsive","empfänglich, reagierend"]]},{"k":"RESPONSIBLE","u":2,"n":"responsibility, irresponsibility","v":"","a":"responsible, irresponsible","adv":"responsibly","note":"","de":[["responsible","verantwortlich"],["responsibility","Verantwortung"],["irresponsible","verantwortungslos"]]},{"k":"REVEAL","u":3,"n":"revelation","v":"reveal","a":"revealing","adv":"","note":"reveal → revelation (stem change)","de":[["reveal","enthüllen"],["revelation","Enthüllung, Offenbarung"],["revealing","aufschlussreich"]]},{"k":"REVOLUTION","u":6,"n":"revolution","v":"revolutionise","a":"revolutionary","adv":"","note":"","de":[["revolution","Revolution"],["revolutionary","revolutionär"],["revolutionise","revolutionieren"]]},{"k":"SATISFY","u":4,"n":"satisfaction, dissatisfaction","v":"satisfy","a":"satisfactory, unsatisfactory, satisfying, dissatisfied","adv":"satisfactorily","note":"satisfactory (good enough) vs. satisfying (giving pleasure)","de":[["satisfy","zufriedenstellen"],["satisfaction","Zufriedenheit"],["satisfactory","zufriedenstellend"],["satisfying","befriedigend"],["dissatisfied","unzufrieden"]]},{"k":"SCARCE","u":5,"n":"scarcity","v":"","a":"scarce","adv":"scarcely","note":"scarcely = almost not","de":[["scarce","knapp"],["scarcity","Knappheit"],["scarcely","kaum"]]},{"k":"SCIENCE","u":1,"n":"science, scientist","v":"","a":"scientific, unscientific","adv":"scientifically","note":"","de":[["science","Wissenschaft"],["scientist","Wissenschaftler/in"],["scientific","wissenschaftlich"]]},{"k":"SECRET","u":6,"n":"secrecy, secret","v":"","a":"secret, secretive","adv":"secretly","note":"","de":[["secrecy","Geheimhaltung"],["secretive","verschwiegen, geheimnistuerisch"],["secretly","heimlich"]]},{"k":"SECURE","u":2,"n":"security, insecurity","v":"secure","a":"secure, insecure","adv":"securely","note":"","de":[["secure","sicher, sichern"],["security","Sicherheit"],["insecurity","Unsicherheit"],["insecure","unsicher"]]},{"k":"SEE","u":3,"n":"sight, foresight, oversight","v":"foresee, oversee","a":"foreseeable, unforeseen","adv":"","note":"compounds with fore- and over-","de":[["foresee","vorhersehen"],["foreseeable","absehbar"],["unforeseen","unvorhergesehen"],["oversight","Versehen, Aufsicht"]]},{"k":"SENSE","u":4,"n":"sense, sensitivity, sensibility","v":"sense","a":"sensible, sensitive, insensitive, senseless","adv":"sensibly","note":"sensible (reasonable) vs. sensitive (easily hurt, aware of feelings)","de":[["sensible","vernünftig"],["sensitive","empfindlich, sensibel"],["insensitive","gefühllos"],["senseless","sinnlos"]]},{"k":"SEPARATE","u":1,"n":"separation","v":"separate","a":"separate, inseparable","adv":"separately","note":"spelling: sepArate","de":[["separate","trennen, getrennt"],["separation","Trennung"],["inseparable","untrennbar"]]},{"k":"SHAME","u":5,"n":"shame","v":"shame","a":"ashamed, shameful, shameless","adv":"shamefully","note":"","de":[["shame","Scham, Schande"],["ashamed","beschämt"],["shameful","schändlich"],["shameless","schamlos"]]},{"k":"SHORT","u":2,"n":"shortage, shortcoming","v":"shorten","a":"short","adv":"shortly","note":"shortly = soon","de":[["shortage","Mangel, Knappheit"],["shortcoming","Mangel, Schwäche"],["shorten","kürzen"],["shortly","in Kürze"]]},{"k":"SIGNIFY","u":3,"n":"significance","v":"signify","a":"significant, insignificant","adv":"significantly","note":"","de":[["signify","bedeuten"],["significance","Bedeutung"],["significant","bedeutend"],["insignificant","unbedeutend"]]},{"k":"SIMPLE","u":4,"n":"simplicity, simplification","v":"simplify","a":"simple, simplistic","adv":"simply","note":"simplistic = too simple","de":[["simplicity","Einfachheit"],["simplify","vereinfachen"],["simplistic","zu stark vereinfacht"],["simply","einfach, schlicht"]]},{"k":"SOCIETY","u":1,"n":"society","v":"socialise","a":"social, sociable, unsociable, antisocial","adv":"socially","note":"social (about society) vs. sociable (friendly, likes company)","de":[["society","Gesellschaft"],["social","sozial, gesellschaftlich"],["sociable","gesellig"],["antisocial","rücksichtslos, ungesellig"]]},{"k":"SOLVE","u":2,"n":"solution","v":"solve","a":"solvable, insoluble","adv":"","note":"solve → solution","de":[["solve","lösen"],["solution","Lösung"],["insoluble","unlösbar"]]},{"k":"SPEAK","u":6,"n":"speech","v":"speak","a":"speechless, unspeakable, outspoken","adv":"","note":"outspoken = saying openly what you think","de":[["speech","Rede, Sprache"],["speechless","sprachlos"],["unspeakable","unsäglich"],["outspoken","freimütig"]]},{"k":"SPECIAL","u":3,"n":"specialist, speciality","v":"specialise","a":"special, specialised","adv":"especially, specially","note":"","de":[["specialise","sich spezialisieren"],["specialist","Fachmann/-frau"],["speciality","Spezialität"],["especially","besonders"]]},{"k":"SPONTANEOUS","u":5,"n":"spontaneity","v":"","a":"spontaneous","adv":"spontaneously","note":"","de":[["spontaneous","spontan"],["spontaneity","Spontaneität"]]},{"k":"STABLE","u":4,"n":"stability, instability","v":"stabilise, destabilise","a":"stable, unstable","adv":"","note":"","de":[["stable","stabil"],["stability","Stabilität"],["instability","Instabilität"],["unstable","instabil"]]},{"k":"STAND","u":1,"n":"understanding, standstill","v":"understand, withstand","a":"outstanding, understandable","adv":"understandably","note":"compounds with stand","de":[["understanding","Verständnis"],["outstanding","hervorragend"],["withstand","standhalten"],["understandably","verständlicherweise"]]},{"k":"STRONG","u":2,"n":"strength","v":"strengthen","a":"strong","adv":"strongly","note":"strong → strength (stem change)","de":[["strength","Stärke"],["strengthen","stärken"],["strongly","stark, entschieden"]]},{"k":"SUBSTANCE","u":3,"n":"substance","v":"substantiate","a":"substantial, insubstantial","adv":"substantially","note":"","de":[["substance","Substanz, Stoff"],["substantial","beträchtlich"],["substantially","erheblich"]]},{"k":"SUCCEED","u":4,"n":"success, succession, successor","v":"succeed","a":"successful, unsuccessful, successive","adv":"successfully","note":"successful vs. successive (one after the other)","de":[["succeed","Erfolg haben, nachfolgen"],["success","Erfolg"],["successful","erfolgreich"],["successive","aufeinanderfolgend"],["successor","Nachfolger/in"]]},{"k":"SUFFICIENT","u":1,"n":"sufficiency","v":"suffice","a":"sufficient, insufficient, self-sufficient","adv":"sufficiently","note":"","de":[["sufficient","ausreichend"],["insufficient","unzureichend"],["self-sufficient","selbstständig, autark"],["suffice","genügen"]]},{"k":"SUGGEST","u":6,"n":"suggestion","v":"suggest","a":"suggestive","adv":"","note":"","de":[["suggest","vorschlagen, andeuten"],["suggestion","Vorschlag"],["suggestive","anzüglich, andeutend"]]},{"k":"SUPPORT","u":5,"n":"support, supporter","v":"support","a":"supportive","adv":"","note":"","de":[["support","unterstützen"],["supporter","Unterstützer/in, Fan"],["supportive","unterstützend"]]},{"k":"SURVIVE","u":2,"n":"survival, survivor","v":"survive","a":"","adv":"","note":"","de":[["survive","überleben"],["survival","Überleben"],["survivor","Überlebende/r"]]},{"k":"SUSPECT","u":3,"n":"suspicion, suspect","v":"suspect","a":"suspicious","adv":"suspiciously","note":"suspect → suspicion (stem change)","de":[["suspect","verdächtigen, Verdächtige/r"],["suspicion","Verdacht"],["suspicious","verdächtig, misstrauisch"]]},{"k":"SUSTAIN","u":4,"n":"sustainability","v":"sustain","a":"sustainable, unsustainable","adv":"sustainably","note":"","de":[["sustain","aufrechterhalten"],["sustainable","nachhaltig"],["sustainability","Nachhaltigkeit"],["unsustainable","nicht nachhaltig"]]},{"k":"SYMBOL","u":6,"n":"symbol, symbolism","v":"symbolise","a":"symbolic","adv":"symbolically","note":"","de":[["symbol","Symbol"],["symbolic","symbolisch"],["symbolise","symbolisieren"]]},{"k":"SYMPATHY","u":1,"n":"sympathy, sympathiser","v":"sympathise","a":"sympathetic, unsympathetic","adv":"sympathetically","note":"sympathetic = caring, understanding (false friend!)","de":[["sympathy","Mitgefühl"],["sympathise","mitfühlen"],["sympathetic","mitfühlend, verständnisvoll"],["unsympathetic","verständnislos"]]},{"k":"TASTE","u":5,"n":"taste, distaste","v":"taste","a":"tasteful, tasteless, tasty","adv":"","note":"tasteful (stylish) vs. tasty (delicious)","de":[["tasteful","geschmackvoll"],["tasteless","geschmacklos"],["tasty","lecker"],["distaste","Abneigung"]]},{"k":"TECHNOLOGY","u":6,"n":"technology","v":"","a":"technological","adv":"technologically","note":"","de":[["technology","Technik, Technologie"],["technological","technologisch"]]},{"k":"THINK","u":2,"n":"thought","v":"think, rethink","a":"thoughtful, thoughtless, unthinkable","adv":"thoughtfully","note":"think → thought","de":[["thought","Gedanke"],["thoughtful","nachdenklich, rücksichtsvoll"],["thoughtless","gedankenlos"],["unthinkable","undenkbar"]]},{"k":"THREAT","u":3,"n":"threat","v":"threaten","a":"threatening","adv":"","note":"","de":[["threat","Bedrohung, Drohung"],["threaten","drohen, bedrohen"],["threatening","bedrohlich"]]},{"k":"TIME","u":5,"n":"timing","v":"","a":"timely, untimely, timeless","adv":"","note":"timely = at the right time (an adjective!)","de":[["timing","Timing, Zeitpunkt"],["timely","rechtzeitig"],["untimely","verfrüht, ungelegen"],["timeless","zeitlos"]]},{"k":"TOLERATE","u":4,"n":"tolerance, intolerance","v":"tolerate","a":"tolerant, intolerant, tolerable, intolerable","adv":"","note":"tolerant (accepting others) vs. tolerable (bearable)","de":[["tolerate","tolerieren, dulden"],["tolerance","Toleranz"],["tolerant","tolerant"],["intolerable","unerträglich"]]},{"k":"TRADITION","u":6,"n":"tradition","v":"","a":"traditional","adv":"traditionally","note":"","de":[["tradition","Tradition"],["traditional","traditionell"],["traditionally","traditionell (Adv.)"]]},{"k":"TRUE","u":1,"n":"truth","v":"","a":"true, untrue, truthful","adv":"truly, truthfully","note":"truly (no e)","de":[["truth","Wahrheit"],["truthful","ehrlich, wahrheitsgetreu"],["untrue","unwahr"],["truly","wirklich"]]},{"k":"TRUST","u":2,"n":"trust, distrust, mistrust","v":"trust, entrust","a":"trustworthy, untrustworthy","adv":"","note":"","de":[["trust","Vertrauen, vertrauen"],["distrust","Misstrauen"],["trustworthy","vertrauenswürdig"],["entrust","anvertrauen"]]},{"k":"URGENT","u":5,"n":"urgency","v":"urge","a":"urgent","adv":"urgently","note":"","de":[["urgent","dringend"],["urgency","Dringlichkeit"],["urge","drängen"],["urgently","dringend (Adv.)"]]},{"k":"USE","u":3,"n":"use, usage, user, misuse","v":"use, misuse, reuse","a":"useful, useless, usable, unused","adv":"","note":"","de":[["usage","Gebrauch, Verwendung"],["useful","nützlich"],["useless","nutzlos"],["misuse","Missbrauch"]]},{"k":"VALUE","u":4,"n":"value, valuation","v":"value, evaluate, devalue","a":"valuable, invaluable","adv":"","note":"invaluable = extremely useful (not «worthless»!)","de":[["value","Wert, schätzen"],["valuable","wertvoll"],["invaluable","unschätzbar wertvoll"],["evaluate","bewerten"]]},{"k":"VARY","u":1,"n":"variety, variation, variable","v":"vary","a":"various, varied, variable, invariable","adv":"variously, invariably","note":"vary → variety (stem change)","de":[["vary","variieren"],["variety","Vielfalt"],["variation","Abweichung, Variation"],["various","verschiedene"],["invariably","ausnahmslos"]]},{"k":"VISIBLE","u":2,"n":"visibility","v":"visualise","a":"visible, invisible, visual","adv":"visibly, visually","note":"","de":[["visible","sichtbar"],["visibility","Sichtweite, Sichtbarkeit"],["invisible","unsichtbar"],["visualise","sich vorstellen"]]},{"k":"WASTE","u":6,"n":"waste","v":"waste","a":"wasteful","adv":"wastefully","note":"","de":[["waste","Abfall, Verschwendung, verschwenden"],["wasteful","verschwenderisch"]]},{"k":"WEAK","u":5,"n":"weakness","v":"weaken","a":"weak","adv":"weakly","note":"","de":[["weakness","Schwäche"],["weaken","schwächen"]]},{"k":"WEIGH","u":3,"n":"weight","v":"weigh, outweigh","a":"weighty, overweight","adv":"","note":"weigh (verb) vs. weight (noun)","de":[["weigh","wiegen, abwägen"],["weight","Gewicht"],["outweigh","überwiegen"],["weighty","gewichtig"]]},{"k":"WIDE","u":4,"n":"width","v":"widen","a":"wide, widespread","adv":"widely","note":"wide → width (stem change)","de":[["width","Breite"],["widen","verbreitern"],["widespread","weit verbreitet"],["widely","weithin"]]},{"k":"WISE","u":1,"n":"wisdom","v":"","a":"wise, unwise","adv":"wisely","note":"wise → wisdom","de":[["wise","weise"],["wisdom","Weisheit"],["unwise","unklug"]]},{"k":"WITHDRAW","u":2,"n":"withdrawal","v":"withdraw","a":"withdrawn","adv":"","note":"withdrawn = quiet and shy","de":[["withdraw","zurückziehen, abheben"],["withdrawal","Rückzug, Abhebung"],["withdrawn","verschlossen"]]},{"k":"ESTIMATE","u":2,"n":"estimate, estimation, underestimation, overestimation","v":"estimate, underestimate, overestimate","a":"estimated, inestimable","adv":"","note":"underestimate (too little) vs. overestimate (too much)","de":[["estimate","schätzen, Schätzung"],["estimation","Einschätzung"],["underestimate","unterschätzen"],["overestimate","überschätzen"]]},{"k":"NUMBER","u":3,"n":"number, numeral","v":"number, outnumber","a":"numerous, innumerable, numerical","adv":"numerically","note":"outnumber = be more than","de":[["numerous","zahlreich"],["innumerable","unzählig"],["outnumber","zahlenmässig übertreffen"],["numerical","numerisch, zahlenmässig"]]},{"k":"LEAD","u":4,"n":"leader, leadership","v":"lead, mislead","a":"leading, misleading","adv":"misleadingly","note":"misleading = giving a wrong idea","de":[["leadership","Führung(sstärke)"],["leading","führend"],["mislead","irreführen"],["misleading","irreführend"]]},{"k":"REVERSE","u":2,"n":"reversal, reverse","v":"reverse","a":"reverse, reversible, irreversible","adv":"irreversibly","note":"ir- before r","de":[["reverse","umkehren, rückgängig machen"],["reversal","Umkehr, Wende"],["irreversible","unumkehrbar"]]},{"k":"CHILD","u":3,"n":"child, childhood","v":"","a":"childish, childlike, childless","adv":"childishly","note":"childish (silly, negative) vs. childlike (innocent, positive)","de":[["childhood","Kindheit"],["childish","kindisch"],["childlike","kindlich"],["childless","kinderlos"]]},{"k":"LIKE","u":4,"n":"likelihood, liking, dislike","v":"like, dislike","a":"likely, unlikely, likeable, alike","adv":"","note":"likely = probable · the noun is likelihood (not likeliness)","de":[["likelihood","Wahrscheinlichkeit"],["likely","wahrscheinlich"],["unlikely","unwahrscheinlich"],["likeable","sympathisch"]]},{"k":"WILLING","u":2,"n":"willingness, unwillingness","v":"","a":"willing, unwilling","adv":"willingly, unwillingly","note":"","de":[["willing","bereit"],["willingness","Bereitschaft"],["unwilling","nicht bereit, widerwillig"],["willingly","bereitwillig"]]},{"k":"FRIEND","u":3,"n":"friend, friendship, friendliness","v":"befriend","a":"friendly, unfriendly, friendless","adv":"","note":"friendly is an adjective. As an adverb say «in a friendly way»","de":[["friendship","Freundschaft"],["befriend","sich anfreunden mit"],["unfriendly","unfreundlich"],["friendliness","Freundlichkeit"]]},{"k":"WORTH","u":3,"n":"worth","v":"","a":"worthwhile, worthless, worthy, unworthy","adv":"","note":"","de":[["worth","Wert"],["worthwhile","lohnend"],["worthless","wertlos"],["worthy","würdig"]]}];
+// UNIT 1 – exercise items. Format: [FAMILY, level, sentence with {answer|alternative}, word class, (collocation for level "c")]
+// Levels: s = Scout, r = Ranger, m = Master (two per family), c = Legend collocation
+const ITEMS_U1 = [
+["ABLE","s","The new software will {enable} teachers to track each student's progress.","verb"],
+["ABLE","r","His {inability} to make quick decisions cost the team the match.","noun"],
+["ABLE","m","Ramps were installed so that people with a physical {disability} could enter the building.","noun"],
+["ABLE","m","The debate was {ably} chaired by a student from the final year.","adverb"],
+
+["ACHIEVE","s","Winning the national title was the greatest {achievement} of her career.","noun"],
+["ACHIEVE","r","Experts warned that doubling sales within a year was a completely {unachievable} target, so the board lowered it.","adjective (negative)"],
+["ACHIEVE","m","Setting small, {achievable} goals is the best way to stay motivated.","adjective"],
+["ACHIEVE","m","Teachers felt he was an {underachiever}: clever, but rarely willing to make an effort.","noun (person)"],
+
+["ADMIT","s","{Admittedly}, the plan has its weaknesses, but it is the best we have.","adverb"],
+["ADMIT","r","{Admission} to the museum is free on the first Sunday of every month.","noun"],
+["ADMIT","m","The minister's {admission} that mistakes had been made surprised many journalists.","noun"],
+["ADMIT","m","The sign on the door read 'No {admittance}: staff only'.","noun"],
+
+["ANXIOUS","s","Many students experience {anxiety} before important exams.","noun"],
+["ANXIOUS","r","Parents waited {anxiously} for news of the missing climbers.","adverb"],
+["ANXIOUS","m","She was {anxious} to make a good impression on her first day.","adjective"],
+["ANXIOUS","m","Rumours of job losses have caused widespread {anxiety} in the region.","noun"],
+
+["ARGUE","s","He is {arguably} the most talented player of his generation.","adverb"],
+["ARGUE","r","Her teenage son had become increasingly {argumentative} and refused to accept any rules.","adjective"],
+["ARGUE","m","The lawyer presented a convincing {argument} in favour of her client.","noun"],
+["ARGUE","m","Whether the policy actually reduced crime is {arguable}: the figures can be read both ways.","adjective"],
+
+["AVAILABLE","s","Free tickets are {available} to all students who register by Friday.","adjective"],
+["AVAILABLE","r","The {availability} of cheap flights has changed the way people go on holiday.","noun"],
+["AVAILABLE","m","Tickets go on sale next week, subject to {availability}.","noun"],
+["AVAILABLE","m","Despite several attempts, the director remained {unavailable} for comment.","adjective (negative)"],
+
+["BELIEVE","s","She stared at her exam results in {disbelief}.","noun"],
+["BELIEVE","r","It is a common {belief} that we only use ten percent of our brains, but this is a myth.","noun"],
+["BELIEVE","m","The characters in the novel are so {believable} that readers feel they know them personally.","adjective"],
+["BELIEVE","m","The hotel was {unbelievably} expensive, so we only stayed one night.","adverb"],
+
+["CERTAIN","s","The police are still trying to {ascertain} the cause of the fire.","verb"],
+["CERTAIN","r","Economic {uncertainty} has made many companies reluctant to invest.","noun (negative)"],
+["CERTAIN","m","We can say with absolute {certainty} that the bridge is safe.","noun"],
+["CERTAIN","m","The future of the factory remains {uncertain} after the latest talks failed.","adjective (negative)"],
+
+["COME","s","Nobody could predict the {outcome} of the election.","noun"],
+["COME","r","She managed to {overcome} her fear of flying with the help of a therapist.","verb"],
+["COME","m","Rent now takes up almost half of the average {income} in the city.","noun"],
+["COME","m","Details of the {upcoming|forthcoming} concert will be published next week.","adjective"],
+
+["COMPREHEND","s","The guide offers a {comprehensive} overview of the region's history, from Roman times to the present day.","adjective"],
+["COMPREHEND","r","To many outsiders, the rules of cricket are completely {incomprehensible}.","adjective (negative)"],
+["COMPREHEND","m","The test consists of a listening part and a reading {comprehension} section.","noun"],
+["COMPREHEND","m","The doctor explained the procedure in simple, easily {comprehensible} language.","adjective"],
+
+["CONSCIOUS","s","After the accident, the driver lay {unconscious} for several minutes.","adjective (negative)"],
+["CONSCIOUS","r","Many teenagers feel {self-conscious} about their appearance.","adjective (compound)"],
+["CONSCIOUS","m","The campaign aims to raise public {consciousness} of environmental issues.","noun"],
+["CONSCIOUS","m","Advertisers often try to influence our choices {subconsciously|unconsciously}.","adverb"],
+
+["CONTRIBUTE","s","Every member of the team made a valuable {contribution} to the project.","noun"],
+["CONTRIBUTE","r","Several {contributors} to the magazine are well-known scientists.","noun (plural, person)"],
+["CONTRIBUTE","m","Lack of sleep was a {contributory|contributing} factor in the accident.","adjective"],
+["CONTRIBUTE","m","Both parents {contributed} equally to the cost of the school trip.","verb (past)"],
+
+["CRITIC","s","The government has faced strong {criticism} for its handling of the crisis.","noun"],
+["CRITIC","r","The film was praised by {critics} but failed at the box office.","noun (plural, person)"],
+["CRITIC","m","The next few hours will be {critical} for the patient's recovery.","adjective"],
+["CRITIC","m","Students should learn to read online sources {critically} rather than believing everything they see.","adverb"],
+
+["DECIDE","s","The goalkeeper's save proved {decisive}: his team won 1–0.","adjective"],
+["DECIDE","r","After weeks of {indecision}, she finally accepted the job offer.","noun (negative)"],
+["DECIDE","m","The committee will announce its final {decision} on Monday.","noun"],
+["DECIDE","m","He is so {indecisive} that it takes him twenty minutes to order a pizza.","adjective (negative)"],
+
+["DENY","s","The company issued a firm {denial} of the accusations.","noun"],
+["DENY","r","There is {undeniable} evidence that the climate is changing.","adjective (negative)"],
+["DENY","m","The film is {undeniably} beautiful, but the story is rather weak.","adverb"],
+["DENY","m","The minister {denied} having received any money from the company.","verb (past)"],
+
+["DESTROY","s","The storm caused widespread {destruction} along the coast.","noun"],
+["DESTROY","r","Plastic bottles are almost {indestructible}: they can survive for hundreds of years.","adjective (negative)"],
+["DESTROY","m","Jealousy can be a very {destructive} emotion.","adjective"],
+["DESTROY","m","Entire forests have been {destroyed} to make room for cattle farms.","verb (-ed form)"],
+
+["DISASTER","s","The first performance was a {disaster}: the lights failed and the lead actor forgot his lines.","noun"],
+["DISASTER","r","The decision to cut the budget had {disastrous} consequences for the hospital.","adjective"],
+["DISASTER","m","The new marketing campaign went {disastrously} wrong.","adverb"],
+["DISASTER","m","Experts fear that the drought could have a {disastrous} effect on this year's harvest.","adjective"],
+
+["EFFECT","s","The new medicine has had a remarkable {effect} on patients' quality of life.","noun"],
+["EFFECT","r","Scientists are still testing the {effectiveness} of the vaccine.","noun"],
+["EFFECT","m","Banning phones in class has proved highly {effective} at improving concentration.","adjective"],
+["EFFECT","m","Punishing students for being late has been largely {ineffective}: the problem persists.","adjective (negative)"],
+
+["ENCOURAGE","s","The first results of the trial are very {encouraging}.","adjective"],
+["ENCOURAGE","r","Without her parents' {encouragement}, she would never have applied to university.","noun"],
+["ENCOURAGE","m","High prices {discourage} many young people from buying their own home.","verb"],
+["ENCOURAGE","m","It was {discouraging} to see so few people at the meeting after all our hard work.","adjective"],
+
+["ESSENCE","s","A good night's sleep is {essential} for learning.","adjective"],
+["ESSENCE","r","The two proposals are {essentially} the same; only the wording is different.","adverb"],
+["ESSENCE","m","Time is of the {essence}, so we need to decide today.","noun"],
+["ESSENCE","m","Reliable internet access has become {essential} for students who learn from home.","adjective"],
+
+["EXIST","s","Some scientists doubt the {existence} of life on other planets.","noun"],
+["EXIST","r","In many rural areas, public transport is practically {non-existent}.","adjective (negative)"],
+["EXIST","m","The new building will replace the {existing} one, which is over a hundred years old.","adjective"],
+["EXIST","m","In this neighbourhood, people from many different cultures {coexist} peacefully.","verb"],
+
+["EXTEND","s","The library has {extended} its opening hours for the exam period.","verb (-ed form)"],
+["EXTEND","r","The flood caused {extensive} damage to homes and businesses.","adjective"],
+["EXTEND","m","Nobody yet knows the full {extent} of the damage.","noun"],
+["EXTEND","m","I asked my teacher for an {extension} because I had been ill.","noun"],
+
+["FORTUNE","s","{Unfortunately}, the concert has been cancelled because of the storm.","adverb (negative)"],
+["FORTUNE","r","We should help those who are less {fortunate} than ourselves.","adjective"],
+["FORTUNE","m","She had the {misfortune} to break her leg on the first day of the holiday.","noun (negative)"],
+["FORTUNE","m","{Fortunately}, nobody was injured in the fire.","adverb"],
+
+["HIGH","s","The climbers reached a {height} of 6,000 metres before turning back.","noun"],
+["HIGH","r","The scandal has {heightened} concerns about corruption in the city council.","verb (-ed form)"],
+["HIGH","m","She is a {highly} respected scientist.","adverb"],
+["HIGH","m","Security was {heightened} at the airport following the threat.","verb (-ed form)"],
+
+["IMPRESS","s","The candidate made a very good {impression} on the interview panel.","noun"],
+["IMPRESS","r","Young children are very {impressionable} and easily copy what they see on screen.","adjective"],
+["IMPRESS","m","The judges were {unimpressed} by his performance and gave him low marks.","adjective (negative)"],
+["IMPRESS","m","The team played {impressively} and deserved to win.","adverb"],
+
+["INNOVATE","s","The company is known for its {innovative} designs.","adjective"],
+["INNOVATE","r","Technological {innovation} has transformed the way we work.","noun"],
+["INNOVATE","m","Her grandfather was a great {innovator} who held over thirty patents.","noun (person)"],
+["INNOVATE","m","Companies that fail to {innovate} will soon be overtaken by their competitors.","verb"],
+
+["JUSTIFY","s","There is no {justification} for violence of any kind.","noun"],
+["JUSTIFY","r","The criticism was completely {unjustified|unjustifiable}: she had done nothing wrong.","adjective (negative)"],
+["JUSTIFY","m","She was {justifiably} proud of her daughter's achievements.","adverb"],
+["JUSTIFY","m","How can the school {justify} spending so much money on a new sports hall?","verb"],
+
+["MAINTAIN","s","The building has been closed for {maintenance} work.","noun"],
+["MAINTAIN","r","It is difficult to {maintain} a healthy diet when you work long hours.","verb"],
+["MAINTAIN","m","The car is old but well {maintained}.","verb (-ed form)"],
+["MAINTAIN","m","The accused has always {maintained} that he is innocent.","verb (-ed form)"],
+
+["MEMORY","s","The trip to Iceland was one of the most {memorable} experiences of my life.","adjective"],
+["MEMORY","r","Actors have to {memorise} hundreds of lines for a single play.","verb"],
+["MEMORY","m","A {memorial} to the victims of the disaster was unveiled in the town square.","noun"],
+["MEMORY","m","My grandmother has an excellent {memory} for names and faces.","noun"],
+
+["NEGLECT","s","The old castle had fallen into {neglect} and was close to collapse.","noun"],
+["NEGLECT","r","The doctor was found {negligent} for failing to notice the patient's symptoms.","adjective"],
+["NEGLECT","m","Many of the town's parks have been {neglected} for years and are now overgrown.","verb (-ed form)"],
+["NEGLECT","m","The court ruled that the parents had been {neglectful} of their children's needs.","adjective"],
+
+["OBSERVE","s","The patient was kept in hospital overnight for {observation}.","noun"],
+["OBSERVE","r","An {observant} passer-by noticed smoke coming from the window and called the fire brigade.","adjective"],
+["OBSERVE","m","International {observers} were sent to monitor the elections.","noun (plural, person)"],
+["OBSERVE","m","There has been no {observable} change in the patient's condition.","adjective"],
+
+["OPTIMISM","s","Despite the setbacks, the coach remained {optimistic} about the team's chances.","adjective"],
+["OPTIMISM","r","There is growing {optimism} that a peace agreement can be reached.","noun"],
+["OPTIMISM","m","She is a born {optimist} who always sees the positive side of things.","noun (person)"],
+["OPTIMISM","m","The report rather {optimistically} predicts that unemployment will halve within two years.","adverb"],
+
+["PERMIT","s","You need written {permission} from your parents to go on the trip.","noun"],
+["PERMIT","r","Some people blame {permissive} parenting for children's lack of discipline.","adjective"],
+["PERMIT","m","Mobile phones are not {permitted} during the exam.","verb (-ed form)"],
+["PERMIT","m","Is it {permissible} to take photographs inside the cathedral?","adjective"],
+
+["PLEASE","s","It was a {pleasure} to work with such a motivated group of students.","noun"],
+["PLEASE","r","The fans made their {displeasure} clear by booing the referee.","noun (negative)"],
+["PLEASE","m","We were {pleasantly} surprised by how good the food was.","adverb"],
+["PLEASE","m","The medicine has a slightly {unpleasant} taste, so take it with juice.","adjective (negative)"],
+
+["PRECISE","s","The surgeon has to work with extreme {precision}.","noun"],
+["PRECISE","r","The witness's description was too {imprecise} to help the police identify the thief.","adjective (negative)"],
+["PRECISE","m","The train left at {precisely} 8.15.","adverb"],
+["PRECISE","m","Can you give me the {precise} location of the meeting point?","adjective"],
+
+["PRIOR","s","Safety is our top {priority}.","noun"],
+["PRIOR","r","With so much homework, you need to learn to {prioritise} your tasks.","verb"],
+["PRIOR","m","No {prior} knowledge of the subject is required for this course.","adjective"],
+["PRIOR","m","Finding a job and a flat are my two main {priorities} at the moment.","noun (plural)"],
+
+["PROVE","s","Do you have any {proof} that he took the money?","noun"],
+["PROVE","r","Claims that the drink improves memory remain {unproven}.","adjective (negative)"],
+["PROVE","m","Nobody has been able to {disprove} the theory, so it is still widely accepted.","verb (negative)"],
+["PROVE","m","The new method has {proved|proven} very successful in several schools.","verb (-ed form)"],
+
+["QUESTION","s","Please complete the {questionnaire} and return it by Friday.","noun"],
+["QUESTION","r","The quality of some of the evidence is highly {questionable}.","adjective"],
+["QUESTION","m","She is {unquestionably} the best candidate for the job.","adverb (negative)"],
+["QUESTION","m","His loyalty to the club is {unquestionable}: he has played there for twenty years.","adjective (negative)"],
+
+["RECOGNISE","s","The scientist received international {recognition} for her research.","noun"],
+["RECOGNISE","r","After the renovation, the old station is almost {unrecognisable}.","adjective (negative)"],
+["RECOGNISE","m","The singer's voice is instantly {recognisable}.","adjective"],
+["RECOGNISE","m","It took me a moment to {recognise} my old teacher.","verb"],
+
+["RELIEVE","s","It was a great {relief} to hear that everyone was safe.","noun"],
+["RELIEVE","r","We were {relieved} to find that our luggage had arrived after all.","adjective"],
+["RELIEVE","m","A short walk can help to {relieve} stress.","verb"],
+["RELIEVE","m","International {relief} organisations have sent food and blankets to the region.","noun"],
+
+["REPLACE","s","The old windows will soon be {replaced} with new energy-efficient ones.","verb (-ed form)"],
+["REPLACE","r","Our coach is leaving, and the club is looking for a {replacement}.","noun"],
+["REPLACE","m","Old family photographs are {irreplaceable}, so keep a digital copy.","adjective (negative)"],
+["REPLACE","m","In a well-run company, every employee is {replaceable}, so work can continue when someone is ill.","adjective"],
+
+["RESPOND","s","I sent three emails but got no {response}.","noun"],
+["RESPOND","r","Over 60% of {respondents} said they read the news on their phones.","noun (plural, person)"],
+["RESPOND","m","The patient was {unresponsive} when the paramedics arrived.","adjective (negative)"],
+["RESPOND","m","A good teacher is {responsive} to the needs of each student.","adjective"],
+
+["SCIENCE","s","There is no {scientific} evidence that the diet works.","adjective"],
+["SCIENCE","r","The survey was rather {unscientific}, as only friends of the author were asked.","adjective (negative)"],
+["SCIENCE","m","The claim has never been {scientifically} tested.","adverb"],
+["SCIENCE","m","A team of {scientists} has discovered a new species of frog.","noun (plural, person)"],
+
+["SEPARATE","s","The two friends have been {inseparable} since primary school.","adjective (negative)"],
+["SEPARATE","r","Please wrap each glass {separately} to avoid breakage.","adverb"],
+["SEPARATE","m","The {separation} from her family was the hardest part of studying abroad.","noun"],
+["SEPARATE","m","The museum and the café are in two {separate} buildings.","adjective"],
+
+["SOCIETY","s","Nurses often work {unsociable} hours, including nights and weekends.","adjective (negative)"],
+["SOCIETY","r","Some teenagers find it hard to {socialise} at parties where they don't know anyone.","verb"],
+["SOCIETY","m","Graffiti and loud music late at night are examples of {antisocial} behaviour.","adjective"],
+["SOCIETY","m","My brother is very {sociable} and loves meeting new people.","adjective"],
+
+["STAND","s","Traffic came to a complete {standstill} after the accident.","noun (compound)"],
+["STAND","r","She was {understandably} upset when she heard that her flight had been cancelled.","adverb"],
+["STAND","m","The bridge was designed to {withstand} strong earthquakes.","verb (compound)"],
+["STAND","m","Her performance in the final was {outstanding}: she broke two records.","adjective (compound)"],
+
+["SUFFICIENT","s","The village is almost {self-sufficient} in food and energy.","adjective (compound)"],
+["SUFFICIENT","r","The case was dropped due to {insufficient} evidence.","adjective (negative)"],
+["SUFFICIENT","m","The students were not {sufficiently} prepared for the exam.","adverb"],
+["SUFFICIENT","m","A short email will {suffice}: there is no need to write a formal letter.","verb"],
+
+["SYMPATHY","s","We would like to express our deepest {sympathy|sympathies} to the family.","noun"],
+["SYMPATHY","r","My boss was very {sympathetic} when I told her about my problems at home.","adjective"],
+["SYMPATHY","m","I {sympathise} with your situation, but I can't change the rules.","verb"],
+["SYMPATHY","m","The staff were {unsympathetic} and refused to listen to our complaint.","adjective (negative)"],
+
+["TRUE","s","The rumours about the singer turned out to be completely {untrue}.","adjective (negative)"],
+["TRUE","r","Witnesses must answer every question {truthfully}.","adverb"],
+["TRUE","m","I am {truly} sorry for any inconvenience caused.","adverb"],
+["TRUE","m","There is some {truth} in what he says, but he exaggerates.","noun"],
+
+["VARY","s","The shop sells a wide {variety} of teas from all over the world.","noun"],
+["VARY","r","The weather in the mountains is highly {variable}, so pack for rain and sun.","adjective"],
+["VARY","m","The bus is {invariably} late on Mondays.","adverb (negative)"],
+["VARY","m","She has a very {varied} job: no two days are the same.","adjective"],
+
+["WISE","s","It would be {unwise} to sign the contract without reading it carefully.","adjective (negative)"],
+["WISE","r","With age comes {wisdom}, or so people say.","noun"],
+["WISE","m","She spent her money {wisely} and saved enough to travel for a year.","adverb"],
+["WISE","m","Leaving early was a {wise} decision, as the roads soon became icy.","adjective"],
+
+// LEGEND – collocations
+["EFFECT","c","The new law will come into {effect} on 1 January.","noun","come into effect"],
+["DENY","c","He's still in {denial} about how serious his injury is.","noun","be in denial"],
+["PRIOR","c","Safety must always take {priority} over speed.","noun","take priority over"],
+["EXTEND","c","To a large {extent}, the success of the project depends on volunteers.","noun","to a large extent"],
+["HIGH","c","It is {highly} unlikely that the match will go ahead in this weather.","adverb","highly unlikely"],
+["OBSERVE","c","As a keen {observer} of politics, she follows every debate.","noun (person)","a keen observer"],
+["RECOGNISE","c","The town centre has changed beyond {recognition} since I was a child.","noun","beyond recognition"],
+["RELIEVE","c","We all breathed a sigh of {relief} when the plane finally landed.","noun","a sigh of relief"],
+["STAND","c","We have an {understanding} that whoever cooks doesn't have to wash up.","noun","have an understanding"],
+["VARY","c","Schools have tried the new method with {varying} degrees of success.","adjective","with varying degrees of success"],
+["BELIEVE","c","Contrary to popular {belief}, bats are not blind.","noun","contrary to popular belief"],
+["FORTUNE","c","He made a {fortune} selling software in the 1990s.","noun","make a fortune"],
+["CRITIC","c","The novel received {critical} acclaim but sold very few copies.","adjective","critical acclaim"],
+["MAINTAIN","c","The lift is closed for routine {maintenance}.","noun","routine maintenance"],
+["ADMIT","c","She gained {admission} to one of the best universities in the country.","noun","gain admission to"],
+["WISE","c","Conventional {wisdom} says you should never start a business during a recession.","noun","conventional wisdom"],
+["SYMPATHY","c","If you ever need a {sympathetic} ear, just call me.","adjective","a sympathetic ear"],
+["EXIST","c","It is one of the oldest wooden bridges still in {existence}.","noun","still in existence"],
+["PRECISE","c","People trust her {precisely} because she never exaggerates.","adverb","precisely because"],
+["COME","c","When journalists asked about her plans, the minister was not very {forthcoming}.","adjective","not very forthcoming"]
+];
+
+// LEGEND – exam texts (8 gaps). Gaps: {answer|alt:BASE}
+const TEXTS_U1 = [
+ { title: "Looking on the bright side",
+   text: "Psychologists have long been interested in why some people remain {optimistic:OPTIMISM} even in difficult times. Early research suggested that such an outlook was simply a matter of personality, but recent studies have challenged this {belief:BELIEVE}. It now appears that a positive attitude can be learned, to a large {extent:EXTEND}, through regular practice. In one experiment, participants who wrote down three good things every evening reported significantly lower levels of {anxiety:ANXIOUS} after just six weeks. The researchers are careful to point out that the {scientific:SCIENCE} evidence for many popular 'happiness' apps is still weak. {Admittedly:ADMIT}, a positive mindset cannot solve every problem. However, people who believe their goals are {achievable:ACHIEVE} tend to try harder and give up less easily. Perhaps the most {encouraging:ENCOURAGE} finding is that it is never too late to change." },
+ { title: "A bridge too far?",
+   text: "When the old river bridge collapsed after a storm, the {response:RESPOND} from the town council was surprisingly quick. Engineers later revealed that years of poor {maintenance:MAINTAIN} had made the collapse almost inevitable. In a bold and {decisive:DECIDE} move, the council chose a radically {innovative:INNOVATE} design for the new bridge. Not everyone was happy. {Critics:CRITIC} argued that the cost was impossible to {justify:JUSTIFY} at a time when local schools were short of money. Others pointed out that the new bridge would be almost {indestructible:DESTROY} and would last for over a century. Today, it has become an instantly {recognisable:RECOGNISE} symbol of the town." }
+];
+
+</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const LEVELS = ["learn","scout","ranger","master","legend"];
+const LV = {
+  learn:{name:"Learn", short:"Study the families. Flashcards English ↔ German."},
+  scout:{name:"Scout", short:"Pick the right word from the box."},
+  ranger:{name:"Ranger", short:"Take a word from the box and change its form."},
+  master:{name:"Master", short:"Exam style: form the word in CAPITALS."},
+  legend:{name:"Legend", short:"Collocations and full exam texts."}
+};
+const READY_UNITS = [1];
+const PASS = 80;
+
+/* ---------- icons ---------- */
+const ICON = {
+  learn:'<svg viewBox="0 0 48 48" class="ico" aria-hidden="true"><defs><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e5dcff"/><stop offset="1" stop-color="#8f6dff"/></linearGradient></defs><path d="M6 11c6-2 12-2 18 2v26c-6-4-12-4-18-2z" fill="url(#gl)" opacity=".9"/><path d="M42 11c-6-2-12-2-18 2v26c6-4 12-4 18-2z" fill="url(#gl)"/><path d="M24 13v26" stroke="#15113a" stroke-width="1.6"/></svg>',
+  scout:'<svg viewBox="0 0 48 48" class="ico" aria-hidden="true"><circle cx="24" cy="24" r="18" fill="none" stroke="#93c5ff" stroke-width="3"/><circle cx="24" cy="24" r="12" fill="rgba(147,197,255,.15)"/><path d="M24 10l5 14-5 14-5-14z" fill="#93c5ff"/><path d="M24 24l5 0-5 14-5-14z" fill="#c9b0ff"/><circle cx="24" cy="24" r="2.5" fill="#15113a"/></svg>',
+  ranger:'<svg viewBox="0 0 48 48" class="ico" aria-hidden="true"><circle cx="24" cy="24" r="18" fill="none" stroke="#b69cff" stroke-width="3"/><circle cx="24" cy="24" r="11" fill="none" stroke="#b69cff" stroke-width="3"/><circle cx="24" cy="24" r="4" fill="#ff9fd6"/><path d="M40 8L25 23" stroke="#efeaff" stroke-width="3" stroke-linecap="round"/><path d="M36 6l6 0 0 6" fill="none" stroke="#efeaff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  master:'<svg viewBox="0 0 48 48" class="ico" aria-hidden="true"><defs><linearGradient id="gm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9ccff"/><stop offset="1" stop-color="#6d8bff"/></linearGradient></defs><path d="M24 4l6 13 14 1.5-10.5 9.5 3 14L24 35l-12.5 7 3-14L4 18.5 18 17z" fill="url(#gm)" stroke="#efeaff" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+  legend:'<svg viewBox="0 0 48 48" class="ico" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1b8"/><stop offset="1" stop-color="#e0a520"/></linearGradient></defs><path d="M6 16l9 8 9-14 9 14 9-8-4 22H10z" fill="url(#gg)" stroke="#fff4c7" stroke-width="1.5" stroke-linejoin="round"/><rect x="10" y="38" width="28" height="5" rx="2" fill="url(#gg)"/><circle cx="24" cy="10" r="2.5" fill="#fff4c7"/><circle cx="6" cy="16" r="2.2" fill="#fff4c7"/><circle cx="42" cy="16" r="2.2" fill="#fff4c7"/></svg>',
+  book:'<svg viewBox="0 0 48 48" class="ico" aria-hidden="true"><rect x="9" y="6" width="30" height="36" rx="4" fill="rgba(182,156,255,.25)" stroke="#b69cff" stroke-width="2.5"/><path d="M16 16h16M16 23h16M16 30h10" stroke="#efeaff" stroke-width="2.5" stroke-linecap="round"/></svg>',
+  battle:'<svg viewBox="0 0 48 48" class="ico" aria-hidden="true"><path d="M8 8l18 18-4 4L4 12V8z" fill="#b69cff" stroke="#efeaff" stroke-width="1.5" stroke-linejoin="round"/><path d="M40 8L22 26l4 4 18-18V8z" fill="#93c5ff" stroke="#efeaff" stroke-width="1.5" stroke-linejoin="round"/><path d="M14 30l4 4-6 6-4-4zM34 30l-4 4 6 6 4-4z" fill="#f7c948"/></svg>',
+  list:'<svg viewBox="0 0 48 48" class="ico" aria-hidden="true"><rect x="7" y="8" width="34" height="32" rx="5" fill="rgba(147,197,255,.18)" stroke="#93c5ff" stroke-width="2.5"/><path d="M14 17l3 3 5-6M14 29l3 3 5-6" fill="none" stroke="#3ddc97" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 18h8M27 30h8" stroke="#efeaff" stroke-width="2.5" stroke-linecap="round"/></svg>'
+};
+
+/* ---------- data helpers ---------- */
+const FAM = {}; FAMS.forEach(f => FAM[f.k] = f);
+const unitFams = u => FAMS.filter(f => f.u === u).sort((a,b) => a.k.localeCompare(b.k));
+function unitSets(u){
+  const fs = unitFams(u), n = Math.max(1, Math.round(fs.length / 10)), out = [];
+  let i = 0;
+  for (let s = 0; s < n; s++){ const size = Math.floor(fs.length / n) + (s < fs.length % n ? 1 : 0); out.push(fs.slice(i, i + size).map(f => f.k)); i += size; }
+  return out;
+}
+const ITEMS = { 1: ITEMS_U1.map((x, i) => ({id:"1-" + i, fam:x[0], lvl:x[1], text:x[2], cls:x[3], col:x[4] || null})) };
+const TEXTS = { 1: TEXTS_U1 };
+function parseGap(text){
+  const m = text.match(/^(.*?)\{([^}]+)\}(.*)$/);
+  return {pre:m[1], answers:m[2].split("|"), post:m[3]};
+}
+function clsKey(cls){ const c = (cls || "").split(" ")[0]; return ["noun","verb","adjective","adverb"].includes(c) ? c : "noun"; }
+
+/* ---------- answer checking ---------- */
+const IZ_BLOCK = /^(adv|dev|rev|superv|telev|surpr|compr|comprom|enterpr|exerc|prom|prem|prec|conc|w|chast|desp|disgu|franch|merchand|expert|improv|r|ar|pra|po|no|cru|bru|parad|exc|inc|otherw|likew|unw|imprec)$/;
+function variants(ans){
+  const out = new Set([ans]);
+  const z = ans.replace(/\b([a-z]+?)is(e|ed|es|ing|ation|ations|er|ers|able|ably)\b/gi, (m, stem, suf) => IZ_BLOCK.test(stem.toLowerCase()) || stem.length < 3 ? m : stem + "iz" + suf);
+  out.add(z);
+  out.add(ans.replace(/lys(e|ed|es|ing)\b/g, "lyz$1"));
+  out.add(ans.replace(/\bjudgement/g, "judgment"));
+  return [...out];
+}
+const norm = s => String(s || "").toLowerCase().replace(/[’‘`´]/g, "'").replace(/[\s\-–—]+/g, "").replace(/[.!?,;:]+$/, "").trim();
+function isRight(input, answers){
+  const n = norm(input); if (!n) return false;
+  return answers.some(a => variants(a).some(v => norm(v) === n));
+}
+function germanFor(fam, word){
+  const f = FAM[fam]; if (!f) return "";
+  const w = word.toLowerCase();
+  const p = f.de.find(([en]) => en.toLowerCase() === w);
+  return p ? p[1] : "";
+}
+
+/* ---------- state ---------- */
+const STORE = "lucke_wordformation_c1_v1";
+let S;
+function blank(){ return {mastered:{}, mscore:{}, best:{}, unlock:{}, known:{}, mdone:{}}; }
+function load(){ try { S = Object.assign(blank(), JSON.parse(localStorage.getItem(STORE) || "{}")); } catch(e){ S = blank(); } }
+function save(){ try { localStorage.setItem(STORE, JSON.stringify(S)); } catch(e){} updateHeader(); }
+load();
+
+function setMastered(k, on){
+  if (on) S.mastered[k] = "m"; else { delete S.mastered[k]; S.mscore[k] = 0; }
+  save();
+}
+function recordMaster(fam, right){
+  if (right){ S.mscore[fam] = (S.mscore[fam] || 0) + 1; if (S.mscore[fam] >= 2 && !S.mastered[fam]) S.mastered[fam] = "auto"; }
+  else { S.mscore[fam] = 0; if (S.mastered[fam] === "auto") delete S.mastered[fam]; }
+}
+const bestOf = key => S.best[key];
+function setBest(key, pct){ if (bestOf(key) === undefined || pct > bestOf(key)) S.best[key] = pct; }
+
+function learnCards(fams){ const out = []; fams.forEach(k => FAM[k].de.forEach(([en, de]) => out.push({fam:k, en, de, id:k + "|" + en}))); return out; }
+function badge(u, lvl){
+  const sets = unitSets(u);
+  if (lvl === "learn") return learnCards(unitFams(u).map(f => f.k)).every(c => S.known[c.id]);
+  if (!READY_UNITS.includes(u)) return false;
+  if (lvl === "legend") return ["col","t1","t2"].every(k => (bestOf(`${u}-L-${k}`) || 0) >= PASS);
+  return sets.every((_, i) => (bestOf(`${u}-${i}-${lvl}`) || 0) >= PASS);
+}
+function badgeCount(){ let n = 0; for (let u = 1; u <= 6; u++) LEVELS.forEach(l => { if (badge(u, l)) n++; }); return n; }
+function setOpen(u, i, lvl){
+  if (lvl === "learn" || lvl === "scout") return true;
+  if (S.unlock[`${u}-${lvl}`]) return true;
+  const prev = lvl === "ranger" ? "scout" : "ranger";
+  return (bestOf(`${u}-${i}-${prev}`) || 0) >= PASS;
+}
+function legendOpen(u){ return S.unlock[`${u}-legend`] || badge(u, "master"); }
+
+function updateHeader(){
+  const m = Object.keys(S.mastered).length;
+  $("st-mast").textContent = m + "/" + FAMS.length;
+  $("st-badge").textContent = badgeCount() + "/30";
+  $("ov-bar").style.width = (m / FAMS.length * 100) + "%";
+}
+
+/* ---------- router ---------- */
+let VIEW = {name:"home"};
+function go(name, p = {}){ if (BT && BT.timer){ clearInterval(BT.timer); BT.timer = null; } VIEW = Object.assign({name}, p); if (window.speechSynthesis) speechSynthesis.cancel(); render(); window.scrollTo({top:0, behavior:"smooth"}); }
+function render(){
+  document.querySelectorAll("#nav .tab").forEach(t => t.classList.toggle("on", t.dataset.go === VIEW.name));
+  const app = $("app");
+  ({home:vHome, unit:vUnit, theory:vTheory, list:vList, learn:vLearn, ex:vEx, legend:vLegend, battle:vBattle})[VIEW.name](app);
+  updateHeader();
+}
+$("nav").addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) go(b.dataset.go); });
+$("logo").onclick = () => go("home");
+
+/* ---------- HOME ---------- */
+function unitPct(u){ const fs = unitFams(u); return fs.filter(f => S.mastered[f.k]).length / fs.length * 100; }
+function vHome(app){
+  let units = "";
+  for (let u = 1; u <= 6; u++){
+    const fs = unitFams(u), ready = READY_UNITS.includes(u);
+    const bs = LEVELS.filter(l => badge(u, l)).length;
+    units += `<button class="tile" data-unit="${u}">
+      <div class="t-title">Unit ${u}<span class="muted" style="font:600 13px var(--body);margin-left:auto">${fs.length} families</span></div>
+      <div class="t-sub">${u <= 4 ? "Core words" : "Extension words"} · ${ready ? bs + "/5 badges" : "Learn &amp; word list ready · exercises coming soon"}</div>
+      <div class="progress"><i style="width:${unitPct(u)}%"></i></div></button>`;
+  }
+  app.innerHTML = `
+  <section class="card">
+    <div class="label">Welcome</div>
+    <h2>Master English word families</h2>
+    <p class="lead">In Part 3 of the exam you get a text with 8 gaps and a word in CAPITALS for each gap. You have to change the word so that it fits the sentence: <i>a ___ increase (CONSIDER)</i> → <b>considerable</b>. The secret: <b>always ask which word class the gap needs</b>: noun, verb, adjective or adverb.</p>
+    <div class="ladder" style="margin-top:14px">${LEVELS.map(l => `<div class="step ${l === "legend" ? "legend" : ""}" style="cursor:default">${ICON[l]}<b>${LV[l].name}</b><small>${LV[l].short}</small></div>`).join("")}</div>
+    <p class="muted" style="font-size:14px;margin-bottom:0">Reach ${PASS}% in a level to unlock the next one and earn its badge. A family counts as <b>mastered</b> when you solve it correctly twice in Master or Legend, or when you tick it yourself in the word list.</p>
+  </section>
+  <section class="card">
+    <div class="label">Start here</div>
+    <div class="grid2" style="margin-top:10px">
+      <button class="tile big" data-go2="theory"><div class="t-title">${ICON.book}Theory</div><div class="t-sub">Word classes, typical endings, prefixes, spelling traps. Mini quiz at the end.</div></button>
+      <button class="tile big" data-go2="list"><div class="t-title">${ICON.list}Word list</div><div class="t-sub">All ${FAMS.length} families with German. Tick what you know, print what you still need to learn.</div></button>
+      <button class="tile big" data-go2="battle"><div class="t-title">${ICON.battle}Battle</div><div class="t-sub">Two teams, one screen. Every correct word form hits the other team. Perfect for class!</div></button>
+    </div>
+  </section>
+  <section class="card">
+    <div class="label">Units</div>
+    <div class="grid3" style="margin-top:10px">${units}</div>
+  </section>`;
+  app.querySelectorAll("[data-unit]").forEach(b => b.onclick = () => go("unit", {u:+b.dataset.unit, lvl:"learn"}));
+  app.querySelectorAll("[data-go2]").forEach(b => b.onclick = () => go(b.dataset.go2));
+}
+
+/* ---------- UNIT ---------- */
+function vUnit(app){
+  const u = VIEW.u, lvl = VIEW.lvl || "learn", ready = READY_UNITS.includes(u), sets = unitSets(u);
+  const steps = LEVELS.map(l => {
+    const locked = l !== "learn" && !ready;
+    return `<button class="step ${l === lvl ? "on" : ""} ${locked ? "locked" : ""} ${badge(u, l) ? "earned" : ""} ${l === "legend" ? "legend" : ""}" data-lvl="${l}">${ICON[l]}<b>${LV[l].name}</b><small>${LV[l].short}</small></button>`;
+  }).join("");
+  let body = "";
+  if (lvl !== "learn" && !ready){
+    body = `<div class="lockmsg">Exercises for Unit ${u} are coming soon. You can already study the families in <b>Learn</b>.</div>`;
+  } else if (lvl === "legend"){
+    const open = legendOpen(u);
+    const rounds = [["col","Collocations","Words that like to go together: <i>come into effect, beyond recognition</i>"],["t1",TEXTS[u][0].title,"Full exam text with 8 gaps"],["t2",TEXTS[u][1].title,"Full exam text with 8 gaps"]];
+    body = `<p class="muted">The highest league. You need ${PASS}% in all three rounds for the Legend badge.</p>
+      ${open ? "" : `<div class="lockmsg">Legend opens when you have the <b>Master</b> badge (all sets ${PASS}%+). <button class="linkbtn" id="force">Unlock anyway</button></div>`}
+      <div class="sets">${rounds.map(([k, t, d]) => { const b = bestOf(`${u}-L-${k}`); return `<button class="set ${open ? "" : "locked"}" data-round="${k}" ${open ? "" : "disabled"}><span class="score ${scoreCls(b)}">${b === undefined ? "–" : b + "%"}</span><b>${esc(t)}</b><div class="fams">${d}</div></button>`; }).join("")}</div>`;
+  } else {
+    const anyLocked = sets.some((_, i) => !setOpen(u, i, lvl));
+    body = `<p class="muted">${lvl === "learn" ? "Choose a set of families to study." : `Choose a set. You need ${PASS}% to unlock the same set in the next level.`}</p>
+      <div class="sets">${sets.map((fs, i) => {
+        const open = setOpen(u, i, lvl), b = lvl === "learn" ? learnPct(fs) : bestOf(`${u}-${i}-${lvl}`);
+        return `<button class="set ${open ? "" : "locked"}" data-set="${i}" ${open ? "" : "disabled"}><span class="score ${scoreCls(b)}">${b === undefined ? "–" : b + "%"}</span><b>Set ${i + 1}</b><div class="fams">${fs.join(" · ")}</div></button>`;
+      }).join("")}</div>
+      ${anyLocked ? `<div class="lockmsg">Locked sets open when you reach ${PASS}% in the same set of the level before. <button class="linkbtn" id="force">Unlock anyway</button></div>` : ""}`;
+  }
+  app.innerHTML = `<section class="card">
+    <button class="back" id="bk">← All units</button>
+    <div class="label">Unit ${u} · ${unitFams(u).length} families</div>
+    <h2>${LV[lvl].name}</h2>
+    <div class="ladder">${steps}</div>
+    <div style="margin-top:18px">${body}</div>
+  </section>`;
+  $("bk").onclick = () => go("home");
+  app.querySelectorAll("[data-lvl]").forEach(b => b.onclick = () => { VIEW.lvl = b.dataset.lvl; render(); });
+  app.querySelectorAll("[data-set]").forEach(b => b.onclick = () => lvl === "learn" ? go("learn", {u, set:+b.dataset.set, tab:"study"}) : go("ex", {u, set:+b.dataset.set, lvl}));
+  app.querySelectorAll("[data-round]").forEach(b => b.onclick = () => go("legend", {u, round:b.dataset.round}));
+  const f = $("force"); if (f) f.onclick = () => { S.unlock[`${u}-${lvl}`] = true; save(); render(); };
+}
+const scoreCls = b => b === undefined ? "none" : b >= PASS ? "good" : "mid";
+function learnPct(fs){ const c = learnCards(fs); const k = c.filter(x => S.known[x.id]).length; return k ? Math.round(k / c.length * 100) : undefined; }
+
+/* ---------- LEARN ---------- */
+function famCard(k){
+  const f = FAM[k], done = !!S.mastered[k];
+  const row = (cls, lab, v) => v ? `<span class="wc ${cls}">${lab}</span><span>${esc(v)}</span>` : "";
+  return `<div class="famcard ${done ? "done" : ""}">
+    <div class="famhead"><b>${k}</b><label class="tick"><input type="checkbox" data-tick="${k}" ${done ? "checked" : ""}> I know this</label></div>
+    <div class="forms">${row("noun","noun",f.n)}${row("verb","verb",f.v)}${row("adjective","adj",f.a)}${row("adverb","adv",f.adv)}</div>
+    <div class="dl">${f.de.map(([e, d]) => esc(e) + " – " + esc(d)).join("\n")}</div>
+    ${f.note ? `<div class="note">⚠ ${esc(f.note)}</div>` : ""}
+  </div>`;
+}
+function bindTicks(root, after){ root.querySelectorAll("[data-tick]").forEach(c => c.onchange = () => { setMastered(c.dataset.tick, c.checked); after ? after() : c.closest(".famcard").classList.toggle("done", c.checked); }); }
+let FC = null;
+function vLearn(app){
+  const {u, set} = VIEW, fs = unitSets(u)[set], tab = VIEW.tab || "study";
+  app.innerHTML = `<section class="card">
+    <button class="back" id="bk">← Unit ${u}</button>
+    <div class="label">Unit ${u} · Set ${set + 1} · Learn</div>
+    <h2>${tab === "study" ? "Study the families" : "Flashcards"}</h2>
+    <div class="row" style="margin-top:8px"><button class="tab ${tab === "study" ? "on" : ""}" data-t="study">Study</button><button class="tab ${tab === "cards" ? "on" : ""}" data-t="cards">Flashcards</button></div>
+    <div id="lbody" style="margin-top:14px"></div>
+  </section>`;
+  $("bk").onclick = () => go("unit", {u, lvl:"learn"});
+  app.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { VIEW.tab = b.dataset.t; FC = null; render(); });
+  const lb = $("lbody");
+  if (tab === "study"){
+    lb.innerHTML = `<p class="muted" style="margin-top:0">Look at each family: which form is the noun, the verb, the adjective, the adverb? Read the German meanings and the ⚠ traps. Tick a family when you are sure.</p><div class="grid2">${fs.map(famCard).join("")}</div>
+      <div class="row" style="margin-top:16px"><button class="btn primary" id="toCards">Practise with flashcards →</button></div>`;
+    bindTicks(lb);
+    $("toCards").onclick = () => { VIEW.tab = "cards"; FC = null; render(); };
+  } else {
+    if (!FC || FC.key !== u + "-" + set) FC = {key:u + "-" + set, dir:"en", deck:shuffle(learnCards(fs)), flipped:false, done:0};
+    drawCard(lb, fs);
+  }
+}
+function speak(text){
+  if (!window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  const ut = new SpeechSynthesisUtterance(text); ut.lang = "en-GB"; ut.rate = .9;
+  const v = speechSynthesis.getVoices().find(v => /en[-_]GB/i.test(v.lang)); if (v) ut.voice = v;
+  speechSynthesis.speak(ut);
+}
+function drawCard(lb, fs){
+  const total = learnCards(fs).length;
+  if (!FC.deck.length){
+    lb.innerHTML = `<div class="result"><div class="big">Deck done! 🎉</div><p>You went through all ${total} cards of this set. Next step: try <b>Scout</b>.</p>
+      <div class="row"><button class="btn primary" id="again">Shuffle again</button><button class="btn ghost" id="toScout">Go to Scout →</button></div></div>`;
+    $("again").onclick = () => { FC = null; render(); };
+    $("toScout").onclick = () => go("ex", {u:VIEW.u, set:VIEW.set, lvl:"scout"});
+    return;
+  }
+  const c = FC.deck[0], front = FC.dir === "en" ? c.en : c.de, back = FC.dir === "en" ? c.de : c.en;
+  lb.innerHTML = `<div class="row" style="justify-content:space-between">
+      <div class="muted" style="font-size:14px">${FC.deck.length} cards left · ${learnCards(fs).filter(x => S.known[x.id]).length}/${total} known</div>
+      <div class="row"><span class="muted" style="font-size:14px">Direction:</span><select id="dir"><option value="en">English → German</option><option value="de" ${FC.dir === "de" ? "selected" : ""}>German → English</option></select></div></div>
+    <div class="flash" id="card" tabindex="0" role="button" aria-label="Flip card">
+      <div class="w">${esc(front)}</div>
+      ${FC.flipped ? `<div class="d">${esc(back)}</div>` : `<div class="muted" style="margin-top:12px;font-size:14px">Tap to flip</div>`}
+      <div class="fam">${c.fam}</div>
+    </div>
+    <div class="row" style="justify-content:center;margin-top:14px">
+      <button class="btn ghost" id="say">🔊 Listen</button>
+      ${FC.flipped ? `<button class="btn ghost" id="again">↻ Again</button><button class="btn primary" id="got">✓ Got it</button>` : `<button class="btn primary" id="flip">Show answer</button>`}
+    </div>`;
+  const flip = () => { FC.flipped = true; drawCard(lb, fs); };
+  $("card").onclick = () => { if (!FC.flipped) flip(); };
+  $("card").onkeydown = e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); if (!FC.flipped) flip(); } };
+  $("say").onclick = () => speak(c.en);
+  $("dir").onchange = e => { FC.dir = e.target.value; FC.flipped = false; drawCard(lb, fs); };
+  if ($("flip")) $("flip").onclick = flip;
+  if ($("got")) $("got").onclick = () => { S.known[c.id] = 1; save(); FC.deck.shift(); FC.flipped = false; drawCard(lb, fs); };
+  if ($("again")) $("again").onclick = () => { const x = FC.deck.shift(); FC.deck.splice(Math.min(3, FC.deck.length), 0, x); FC.flipped = false; drawCard(lb, fs); };
+}
+
+/* ---------- EXERCISES (Scout / Ranger / Master) ---------- */
+let EX = null;
+function buildEx(u, set, lvl){
+  const fams = unitSets(u)[set], pool = ITEMS[u];
+  const code = {scout:"s", ranger:"r", master:"m"}[lvl];
+  const items = fams.map(k => {
+    const c = pool.filter(it => it.fam === k && it.lvl === code);
+    if (code === "m"){ const open = c.filter(it => !S.mdone[it.id]); return (open.length ? shuffle(open) : shuffle(c))[0]; }
+    return c[0];
+  }).filter(Boolean);
+  const ex = {u, set, lvl, items:shuffle(items).map(it => Object.assign({}, it, parseGap(it.text))), phase:"answer", fill:{}, active:0};
+  if (lvl === "scout"){
+    const ans = ex.items.map(it => it.answers[0]);
+    const lower = new Set(ex.items.flatMap(it => it.answers.map(a => a.toLowerCase())));
+    const distract = ex.items.map(it => {
+      const f = FAM[it.fam];
+      const forms = [f.n, f.v, f.a, f.adv].join(",").split(",").map(s => s.trim()).filter(s => s && !lower.has(s.toLowerCase()) && s.toLowerCase() !== it.fam.toLowerCase());
+      return forms.length ? shuffle(forms)[0] : null;
+    }).filter(Boolean);
+    ex.chips = shuffle([...ans, ...distract]).map((w, i) => ({w, i, used:false}));
+  }
+  if (lvl === "ranger") ex.bases = shuffle(ex.items.map(it => it.fam));
+  return ex;
+}
+/* phases: answer → marked (only ✓/✗) → retry (wrong gaps open again) → done (solutions) */
+function gapState(X, i){
+  const it = X.items[i];
+  if (X.phase === "answer") return {lock:false, cls:""};
+  if (X.phase === "retry") return it.right ? {lock:true, cls:"ok"} : {lock:false, cls:""};
+  return {lock:true, cls:(it.right || it.right2) ? "ok" : "bad"};
+}
+const isOpen = X => X.phase === "answer" || X.phase === "retry";
+function evaluate(X, getVal){
+  const pending = X.items.map((it, i) => i).filter(i => X.phase === "answer" || !X.items[i].right);
+  const empty = pending.filter(i => !getVal(i)).length;
+  if (empty && X.warned !== X.phase){ X.warned = X.phase; $("left").textContent = `${empty} gap${empty > 1 ? "s are" : " is"} still empty. Click again to check anyway.`; return false; }
+  if (X.phase === "answer"){
+    X.items.forEach((it, i) => { it.given = getVal(i); it.right = isRight(it.given, it.answers); });
+    X.pct = Math.round(X.items.filter(i => i.right).length / X.items.length * 100);
+    X.phase = X.items.some(i => !i.right) ? "marked" : "done";
+    return "first";
+  }
+  pending.forEach(i => { const it = X.items[i]; it.given2 = getVal(i); it.right2 = isRight(it.given2, it.answers); });
+  X.phase = "done"; X.retried = true;
+  return "second";
+}
+function markedHtml(X){
+  const wrong = X.items.filter(i => !i.right).length, right = X.items.length - wrong, p = X.pct;
+  return `<div class="result ${p >= PASS ? "" : p >= 50 ? "mid" : "low"}"><div class="big">${right}/${X.items.length} · ${p}%</div>
+    <p style="margin:8px 0 12px">${wrong} gap${wrong > 1 ? "s are" : " is"} not right yet. Have another go before you look at the solutions! <span class="muted">(Your score counts your first try.)</span></p>
+    <div class="row"><button class="btn primary" id="retryWrong">✎ Try the wrong ones again</button><button class="btn ghost" id="showSol">Show solutions</button></div></div>`;
+}
+function secondTryLine(X){
+  if (!X.retried) return "";
+  const n = X.items.filter(i => i.right2).length, w = X.items.filter(i => !i.right).length;
+  return `<p style="margin:0 0 10px">Second try: <b>${n} of ${w}</b> corrected ${n === w && n ? "– well done! 💪" : ""}</p>`;
+}
+function startRetry(X){
+  X.phase = "retry";
+  if (X.chips) X.items.forEach((it, i) => { if (!it.right && X.fill[i] !== undefined){ X.chips[X.fill[i]].used = false; delete X.fill[i]; } });
+  X.active = X.items.findIndex(it => !it.right);
+  render();
+  const first = document.querySelector('[data-in]:not([disabled]), .gap:not([disabled])');
+  if (first){ first.scrollIntoView({block:"center", behavior:"smooth"}); if (first.tagName === "INPUT") first.focus(); }
+}
+
+function vEx(app){
+  const {u, set, lvl} = VIEW;
+  if (!EX || EX.u !== u || EX.set !== set || EX.lvl !== lvl) EX = buildEx(u, set, lvl);
+  const intro = {
+    scout:"Tap a gap, then tap the word that fits. Watch out: the box contains extra words from the same families. Check the word class!",
+    ranger:"Take a word from the box and change it so that it fits the gap. The coloured tag tells you which word class you need.",
+    master:"Exam style: change the word in CAPITALS so that it fits the gap. Sometimes you need a prefix (un-, in-, dis-…), a plural or a past form."
+  }[lvl];
+  const open = isOpen(EX);
+  let box = "";
+  if (lvl === "scout") box = `<div class="box ${open ? "sticky" : ""}" id="box">${EX.chips.map(c => `<button class="wchip ${c.used ? "used" : ""}" data-chip="${c.i}" ${!open || c.used ? "disabled" : ""}>${esc(c.w)}</button>`).join("")}</div>`;
+  if (lvl === "ranger") box = `<div class="box">${EX.bases.map(b => `<span class="wchip base">${b}</span>`).join("")}</div>`;
+  const lis = EX.items.map((it, i) => {
+    const st = gapState(EX, i);
+    let gap;
+    if (lvl === "scout"){
+      const v = EX.fill[i];
+      gap = `<button class="gap ${EX.active === i && !st.lock ? "active" : ""} ${st.cls}" data-gap="${i}" ${st.lock ? "disabled" : ""}>${v !== undefined ? esc(EX.chips[v].w) : "&nbsp;"}</button>`;
+    } else {
+      gap = `<input class="gapin ${st.cls}" data-in="${i}" value="${esc(EX.fill[i] || "")}" autocomplete="off" autocapitalize="off" spellcheck="false" ${st.lock ? "disabled" : ""} aria-label="Gap ${i + 1}">`;
+      if (lvl === "ranger") gap += `<span class="wc ${clsKey(it.cls)} hint">${esc(it.cls)}</span>`;
+    }
+    const base = lvl === "master" ? `<span class="basew">${it.fam}</span>` : "";
+    return `<li>${esc(it.pre)}${gap}${esc(it.post)}${base}${EX.phase === "done" ? fbHtml(it) : ""}</li>`;
+  }).join("");
+  app.innerHTML = `<section class="card">
+    <button class="back" id="bk">← Unit ${u} · ${LV[lvl].name}</button>
+    <div class="row" style="justify-content:space-between"><div><div class="label">Unit ${u} · Set ${set + 1}${EX.phase === "retry" ? " · second try" : ""}</div><h2 style="display:flex;align-items:center;gap:10px">${ICON[lvl].replace('class="ico"','class="ico" style="width:38px;height:38px"')}${LV[lvl].name}</h2></div></div>
+    <p class="lead" style="margin-top:4px">${EX.phase === "retry" ? "Second try: correct the gaps that are still open. The green ones are already right." : intro}</p>
+    ${box}
+    <ol class="sents">${lis}</ol>
+    <div id="res"></div>
+    ${open ? `<div class="row" style="margin-top:16px"><button class="btn primary" id="check">${EX.phase === "retry" ? "Check again" : "Check answers"}</button><span class="muted" style="font-size:14px" id="left"></span></div>` : ""}
+  </section>
+  ${lvl === "scout" && EX.sheet && open ? `<div class="sheet" id="sheet"><div class="sh-head"><span>Gap ${EX.active + 1}: choose a word</span><button class="btn ghost small" id="shclose">Close</button></div>${EX.chips.map(c => `<button class="wchip ${c.used ? "used" : ""}" data-chip="${c.i}" ${c.used ? "disabled" : ""}>${esc(c.w)}</button>`).join("")}</div>` : ""}`;
+  $("bk").onclick = () => go("unit", {u, lvl});
+  if ($("shclose")) $("shclose").onclick = () => { EX.sheet = false; render(); };
+  if (EX.phase === "marked") $("res").innerHTML = markedHtml(EX);
+  if (EX.phase === "done") $("res").innerHTML = resultHtml();
+  bindEx(app);
+}
+function fbHtml(it){
+  const main = it.answers[0], de = germanFor(it.fam, main);
+  const alts = it.answers.slice(1);
+  const ok = it.right || it.right2, given = it.right ? it.given : (it.given2 !== undefined ? it.given2 : it.given);
+  const rawNote = FAM[it.fam].note || "", note = it.answers.some(a => rawNote.toLowerCase().includes(a.toLowerCase())) ? rawNote : "";
+  if (ok) return `<div class="fb">✓ <b>${esc(given)}</b>${it.right2 ? ` <span class="muted">(2nd try)</span>` : ""} <span class="wc ${clsKey(it.cls)}">${esc(it.cls)}</span>${de ? ` <span class="de">– ${esc(de)}</span>` : ""}${alts.length ? `<br><span class="muted">Also correct: ${alts.map(esc).join(", ")}</span>` : ""}${it.col ? `<br>Collocation: <b>${esc(it.col)}</b>` : ""}${it.right2 && note ? `<br><span class="warn">⚠ ${esc(note)}</span>` : ""}</div>`;
+  return `<div class="fb badfb">✗ ${given ? `<s>${esc(given)}</s> → ` : ""}<b>${esc(main)}</b>${alts.length ? ` <span class="muted">(also: ${alts.map(esc).join(", ")})</span>` : ""} <span class="wc ${clsKey(it.cls)}">${esc(it.cls)}</span>${de ? ` <span class="de">– ${esc(de)}</span>` : ""}${it.col ? `<br>Collocation: <b>${esc(it.col)}</b>` : ""}${note ? `<br><span class="warn">⚠ ${esc(note)}</span>` : ""}</div>`;
+}
+function bindEx(app){
+  const lvl = EX.lvl;
+  if (lvl === "scout" && isOpen(EX)){
+    app.querySelectorAll("[data-gap]:not([disabled])").forEach(g => g.onclick = () => {
+      const i = +g.dataset.gap;
+      if (EX.fill[i] !== undefined){ EX.chips[EX.fill[i]].used = false; delete EX.fill[i]; }
+      EX.active = i; EX.sheet = window.innerWidth < 800; const y = window.scrollY; render(); window.scrollTo(0, y);
+      if (EX.sheet){ const g = document.querySelector(`[data-gap="${i}"]`); if (g) window.scrollTo(0, g.getBoundingClientRect().top + window.scrollY - 140); }
+    });
+    app.querySelectorAll("[data-chip]").forEach(c => c.onclick = () => {
+      let i = EX.active; if (i === null || i === undefined || i < 0) return;
+      if (EX.fill[i] !== undefined) EX.chips[EX.fill[i]].used = false;
+      EX.fill[i] = +c.dataset.chip; EX.chips[+c.dataset.chip].used = true;
+      const next = EX.items.findIndex((it, j) => EX.fill[j] === undefined && !gapState(EX, j).lock);
+      EX.active = next < 0 ? null : next; EX.sheet = false;
+      const y = window.scrollY; render(); window.scrollTo(0, y);
+    });
+  }
+  if (lvl !== "scout" && isOpen(EX)){
+    const ins = [...app.querySelectorAll("[data-in]:not([disabled])")];
+    ins.forEach((inp, k) => {
+      inp.oninput = () => { EX.fill[+inp.dataset.in] = inp.value; };
+      inp.onkeydown = e => { if (e.key === "Enter"){ e.preventDefault(); if (ins[k + 1]) ins[k + 1].focus(); else $("check").click(); } };
+    });
+  }
+  if ($("check")) $("check").onclick = () => {
+    const getVal = i => lvl === "scout" ? (EX.fill[i] !== undefined ? EX.chips[EX.fill[i]].w : "") : (EX.fill[i] || "").trim();
+    const r = evaluate(EX, getVal); if (!r) return;
+    if (r === "first"){
+      if (lvl === "master") EX.items.forEach(it => { recordMaster(it.fam, it.right); if (it.right) S.mdone[it.id] = 1; });
+      const had = badge(EX.u, lvl);
+      setBest(`${EX.u}-${EX.set}-${lvl}`, EX.pct); EX.newBadge = !had && badge(EX.u, lvl);
+      save();
+    }
+    render();
+    $("res").scrollIntoView({block:"center", behavior:"smooth"});
+  };
+  if ($("retryWrong")) $("retryWrong").onclick = () => startRetry(EX);
+  if ($("showSol")) $("showSol").onclick = () => { EX.phase = "done"; render(); };
+  const r = $("retry"); if (r) r.onclick = () => { EX = buildEx(EX.u, EX.set, EX.lvl); render(); window.scrollTo({top:0, behavior:"smooth"}); };
+  const n = $("next"); if (n) n.onclick = () => { const t = nextTarget(); EX = null; go(t.name, t.p); };
+}
+function nextTarget(){
+  const {u, set, lvl} = EX, sets = unitSets(u).length, idx = LEVELS.indexOf(lvl);
+  if (EX.pct >= PASS && lvl !== "master") return {name:"ex", p:{u, set, lvl:LEVELS[idx + 1]}};
+  if (EX.pct >= PASS && lvl === "master" && set + 1 < sets) return {name:"ex", p:{u, set:set + 1, lvl:"scout"}};
+  if (EX.pct >= PASS && lvl === "master") return {name:"unit", p:{u, lvl:"legend"}};
+  return {name:"unit", p:{u, lvl}};
+}
+function resultHtml(){
+  const p = EX.pct, right = EX.items.filter(i => i.right).length, cls = p >= PASS ? "" : p >= 50 ? "mid" : "low";
+  const msg = p === 100 ? "Perfect! 🏆" : p >= PASS ? "Great work, next level unlocked!" : p >= 50 ? `Nearly there. You need ${PASS}% to move on.` : "Keep practising: study the families in Learn and try again.";
+  const t = nextTarget(), nextLabel = t.name === "ex" ? (t.p.lvl === EX.lvl ? "Next set" : `Next: ${LV[t.p.lvl].name}`) + " →" : "Back to unit";
+  return `<div class="result ${cls}"><div class="big">${right}/${EX.items.length} · ${p}%</div><p style="margin:8px 0 10px">${msg}${EX.newBadge ? ` <b style="color:var(--gold)">New badge: ${LV[EX.lvl].name} Unit ${EX.u}!</b>` : ""}</p>${secondTryLine(EX)}
+    <div class="row"><button class="btn ghost" id="retry">↻ Try again (new order)</button><button class="btn primary" id="next">${nextLabel}</button></div></div>`;
+}
+
+/* ---------- LEGEND ---------- */
+let LG = null;
+function buildLegend(u, round){
+  if (round === "col") return {u, round, kind:"col", items:shuffle(ITEMS[u].filter(it => it.lvl === "c")).map(it => Object.assign({}, it, parseGap(it.text))), fill:{}, phase:"answer"};
+  const t = TEXTS[u][round === "t1" ? 0 : 1];
+  const parts = [], items = [];
+  t.text.split(/(\{[^}]+\})/).forEach(seg => {
+    const m = seg.match(/^\{([^:}]+):([A-Z]+)\}$/);
+    if (m){ items.push({answers:m[1].split("|"), fam:m[2], cls:clsOf(m[1].split("|")[0], m[2]), id:`${u}-${round}-${items.length}`}); parts.push({gap:items.length - 1}); }
+    else parts.push({txt:seg});
+  });
+  return {u, round, kind:"text", title:t.title, parts, items, fill:{}, phase:"answer"};
+}
+function clsOf(ans, fam){
+  const f = FAM[fam], a = ans.toLowerCase(), inList = s => s.split(",").map(x => x.trim().toLowerCase()).includes(a);
+  if (inList(f.adv) || /ly$/.test(a)) return "adverb";
+  if (inList(f.a)) return "adjective";
+  if (inList(f.v)) return "verb";
+  return "noun";
+}
+function vLegend(app){
+  const {u, round} = VIEW;
+  if (!LG || LG.u !== u || LG.round !== round) LG = buildLegend(u, round);
+  const inp = (i, extra = "") => { const st = gapState(LG, i); return `<input class="gapin ${st.cls}" data-in="${i}" value="${esc(LG.fill[i] || "")}" autocomplete="off" autocapitalize="off" spellcheck="false" ${st.lock ? "disabled" : ""} aria-label="Gap ${i + 1}" ${extra}>`; };
+  let body;
+  if (LG.kind === "col"){
+    body = `<p class="lead">Each sentence contains a typical <b>collocation</b>: words that native speakers like to use together. Form the word in CAPITALS.</p>
+      <ol class="sents">${LG.items.map((it, i) => `<li>${esc(it.pre)}${inp(i)}${esc(it.post)}<span class="basew">${it.fam}</span>${LG.phase === "done" ? fbHtml(it) : ""}</li>`).join("")}</ol>`;
+  } else {
+    const txt = LG.parts.map(p => p.txt !== undefined ? esc(p.txt) : `<span class="num">(${p.gap + 1})</span>${inp(p.gap, 'style="width:9.5em"')}`).join("");
+    body = `<p class="lead">Just like the real exam: read the whole text first, then form the words in CAPITALS.</p>
+      <h3 style="margin-top:10px">${esc(LG.title)}</h3>
+      <div class="baselist">${LG.items.map((it, i) => `<div><span>${i + 1}</span>${it.fam}</div>`).join("")}</div>
+      <div class="textex">${txt}</div>
+      ${LG.phase === "done" ? `<ol class="sents" style="margin-top:10px">${LG.items.map(it => `<li>${fbHtml(it)}</li>`).join("")}</ol>` : ""}`;
+  }
+  const title = LG.kind === "col" ? "Collocations" : "Exam text";
+  app.innerHTML = `<section class="card">
+    <button class="back" id="bk">← Unit ${u} · Legend</button>
+    <div class="label">Unit ${u} · Legend${LG.phase === "retry" ? " · second try" : ""}</div>
+    <h2 style="display:flex;align-items:center;gap:10px;color:var(--gold)">${ICON.legend.replace('class="ico"','class="ico" style="width:40px;height:40px"')}${title}</h2>
+    ${body}
+    <div id="res"></div>
+    ${isOpen(LG) ? `<div class="row" style="margin-top:16px"><button class="btn primary" id="check">${LG.phase === "retry" ? "Check again" : "Check answers"}</button><span class="muted" style="font-size:14px" id="left"></span></div>` : ""}
+  </section>`;
+  $("bk").onclick = () => go("unit", {u, lvl:"legend"});
+  const ins = [...app.querySelectorAll("[data-in]:not([disabled])")];
+  ins.forEach((el, k) => {
+    el.oninput = () => { LG.fill[+el.dataset.in] = el.value; };
+    el.onkeydown = e => { if (e.key === "Enter"){ e.preventDefault(); if (ins[k + 1]) ins[k + 1].focus(); else $("check").click(); } };
+  });
+  if (LG.phase === "marked"){
+    $("res").innerHTML = markedHtml(LG);
+    $("retryWrong").onclick = () => startRetry(LG);
+    $("showSol").onclick = () => { LG.phase = "done"; render(); };
+  }
+  if (LG.phase === "done"){
+    const p = LG.pct, right = LG.items.filter(i => i.right).length;
+    $("res").innerHTML = `<div class="result ${p >= PASS ? "" : p >= 50 ? "mid" : "low"}"><div class="big">${right}/${LG.items.length} · ${p}%</div><p style="margin:8px 0 10px">${p >= PASS ? "Legendary! 👑" : `You need ${PASS}% for this round.`}${LG.newBadge ? ` <b style="color:var(--gold)">New badge: Legend Unit ${u}!</b>` : ""}</p>${secondTryLine(LG)}
+      <div class="row"><button class="btn ghost" id="retry">↻ Try again</button><button class="btn primary" id="back2">Back to Legend</button></div></div>`;
+    $("retry").onclick = () => { LG = buildLegend(u, round); render(); };
+    $("back2").onclick = () => go("unit", {u, lvl:"legend"});
+  }
+  if ($("check")) $("check").onclick = () => {
+    const r = evaluate(LG, i => (LG.fill[i] || "").trim()); if (!r) return;
+    if (r === "first"){
+      LG.items.forEach(it => recordMaster(it.fam, it.right));
+      const had = badge(u, "legend"); setBest(`${u}-L-${round}`, LG.pct); LG.newBadge = !had && badge(u, "legend");
+      save();
+    }
+    render(); $("res").scrollIntoView({block:"center", behavior:"smooth"});
+  };
+}
+
+/* ---------- BATTLE ---------- */
+let BT = null;
+const BSET = {names:["Team Violet","Team Blue"], hint:false, hp:100, time:0};
+function battlePool(){
+  const out = [];
+  READY_UNITS.forEach(u => ITEMS[u].forEach(it => { if (it.lvl !== "s") out.push(Object.assign({}, it, parseGap(it.text))); }));
+  return shuffle(out);
+}
+function vBattle(app){
+  if (!BT || BT.phase === "setup") return battleSetup(app);
+  if (BT.phase === "win") return battleWin(app);
+  battlePlay(app);
+}
+function battleSetup(app){
+  const optBtn = (key, val, label) => `<button class="tab ${BSET[key] === val ? "on" : ""}" data-opt="${key}" data-val="${val}">${label}</button>`;
+  app.innerHTML = `<section class="card">
+    <div class="label">Class mode · two teams · one screen</div>
+    <h2 style="display:flex;align-items:center;gap:10px">${ICON.battle.replace('class="ico"','class="ico" style="width:40px;height:40px"')}Battle</h2>
+    <p class="lead">Teams take turns. Each team gets a sentence and forms the word in CAPITALS. A correct answer hits the other team – and every correct answer in a row hits harder. The first team at 0 HP loses.</p>
+    <div class="grid2" style="margin-top:14px">
+      <div><div class="label" style="color:var(--violet)">Team 1</div><input class="teamin" id="tn0" maxlength="20" value="${esc(BSET.names[0])}"></div>
+      <div><div class="label" style="color:var(--sky)">Team 2</div><input class="teamin" id="tn1" maxlength="20" value="${esc(BSET.names[1])}"></div>
+    </div>
+    <h3>Rules</h3>
+    <div class="opt"><span class="muted" style="width:110px">Help</span>${optBtn("hint", false, "Exam style (no help)")}${optBtn("hint", true, "Show word class")}</div>
+    <div class="opt"><span class="muted" style="width:110px">Game length</span>${optBtn("hp", 60, "Short")}${optBtn("hp", 100, "Normal")}${optBtn("hp", 150, "Long")}</div>
+    <div class="opt"><span class="muted" style="width:110px">Timer</span>${optBtn("time", 0, "Off")}${optBtn("time", 30, "30 s")}${optBtn("time", 60, "60 s")}</div>
+    <p class="muted" style="font-size:14px;margin-top:14px">Questions come from Unit ${READY_UNITS.join(", ")} (${battlePool().length} sentences). Battles do not change anyone's personal progress. Tip: press <b>Full screen</b> for the projector.</p>
+    <div class="row" style="margin-top:8px"><button class="btn primary" id="bgo">⚔️ Start the battle</button><button class="btn ghost" id="bfs">⛶ Full screen</button></div>
+  </section>`;
+  ["tn0","tn1"].forEach((id, i) => $(id).oninput = e => BSET.names[i] = e.target.value);
+  app.querySelectorAll("[data-opt]").forEach(b => b.onclick = () => { const v = b.dataset.val; BSET[b.dataset.opt] = v === "true" ? true : v === "false" ? false : +v; render(); });
+  $("bfs").onclick = toggleFull;
+  $("bgo").onclick = () => {
+    BT = {phase:"play", turn:0, pool:battlePool(), q:null, answered:false,
+      teams:[0,1].map(i => ({name:(BSET.names[i] || "").trim() || `Team ${i + 1}`, hp:BSET.hp, streak:0, right:0, asked:0}))};
+    nextQuestion(); render();
+  };
+}
+function toggleFull(){ try { if (!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen(); } catch(e){} }
+function nextQuestion(){
+  if (!BT.pool.length) BT.pool = battlePool();
+  BT.q = BT.pool.shift(); BT.answered = false; BT.given = ""; BT.left = BSET.time;
+  if (BT.timer){ clearInterval(BT.timer); BT.timer = null; }
+  if (BSET.time) BT.timer = setInterval(() => {
+    BT.left--; const el = $("btimer");
+    if (el){ el.textContent = BT.left + " s"; el.classList.toggle("low", BT.left <= 10); }
+    if (BT.left <= 0){ clearInterval(BT.timer); BT.timer = null; answerBattle(true); }
+  }, 1000);
+}
+function teamCard(i, hit){
+  const t = BT.teams[i], pct = Math.max(0, t.hp) / BSET.hp * 100;
+  const col = pct > 50 ? "linear-gradient(90deg,#3ddc97,#7fe6d3)" : pct > 25 ? "linear-gradient(90deg,#ffd166,#ffb84d)" : "linear-gradient(90deg,#ff6b8a,#ff8fa3)";
+  return `<div class="team t${i} ${BT.turn === i && BT.phase === "play" ? "on" : ""} ${hit ? "hit" : ""}" id="team${i}">
+    <div class="tn"><span>${esc(t.name)}</span><span style="font-size:15px;color:var(--text)">${Math.max(0, t.hp)} HP</span></div>
+    <div class="hp"><i style="width:${pct}%;background:${col}"></i></div>
+    <small>${t.right}/${t.asked} correct${t.streak > 1 ? ` · 🔥 ${t.streak} in a row` : ""}</small></div>`;
+}
+function battlePlay(app, hit){
+  const q = BT.q, t = BT.teams[BT.turn], other = BT.teams[1 - BT.turn];
+  const sent = `${esc(q.pre)}<span class="gapline">${BT.answered ? `<b style="color:${BT.ok ? "var(--green)" : "var(--red)"}">${esc(BT.ok ? BT.given : q.answers[0])}</b>` : "&nbsp;"}</span>${esc(q.post)}`;
+  let feedback = "";
+  if (BT.answered){
+    const alts = q.answers.slice(1);
+    feedback = BT.ok
+      ? `<div class="fb" style="font-size:17px">✓ <b>${esc(BT.given)}</b> <span class="wc ${clsKey(q.cls)}">${esc(q.cls)}</span>${alts.length ? ` <span class="muted">· also correct: ${alts.map(esc).join(", ")}</span>` : ""}<br><span class="dmg">💥 −${BT.dmg} HP</span> for ${esc(other.name)}</div>`
+      : `<div class="fb badfb" style="font-size:17px">${BT.timeout ? "⏰ Time's up!" : `✗ ${BT.given ? `<s>${esc(BT.given)}</s>` : "No answer"}`} → <b>${esc(q.answers[0])}</b>${alts.length ? ` <span class="muted">(also: ${alts.map(esc).join(", ")})</span>` : ""} <span class="wc ${clsKey(q.cls)}">${esc(q.cls)}</span><br>No damage this time.</div>`;
+  }
+  app.innerHTML = `<section class="card">
+    <div class="row" style="justify-content:space-between"><div class="label">Battle · Unit ${READY_UNITS.join(", ")}</div><div class="row"><button class="btn ghost small" id="bfs">⛶ Full screen</button><button class="btn ghost small" id="bquit">End battle</button></div></div>
+    <div class="arena">${teamCard(0, hit === 0)}<div class="vs">VS</div>${teamCard(1, hit === 1)}</div>
+    <div class="bq">
+      <div class="row" style="justify-content:space-between"><div class="who" style="color:${BT.turn ? "var(--sky)" : "var(--violet)"}">⚔️ ${esc(t.name)}, your move!</div>${BSET.time && !BT.answered ? `<div class="timer ${BT.left <= 10 ? "low" : ""}" id="btimer">${BT.left} s</div>` : ""}</div>
+      <div class="sent">${sent}</div>
+      <div class="row"><span class="basebig">${q.fam}</span>${BSET.hint ? `<span class="wc ${clsKey(q.cls)}" style="font-size:13px">${esc(q.cls)}</span>` : ""}</div>
+      ${BT.answered ? feedback + `<div class="row" style="margin-top:14px"><button class="btn primary" id="bnext">${esc(other.name)}'s turn →</button></div>`
+        : `<div class="row" style="margin-top:14px"><input class="gapin" id="bin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type the word…" aria-label="Your answer"><button class="btn primary" id="bcheck">Check</button></div>`}
+    </div>
+  </section>`;
+  $("bfs").onclick = toggleFull;
+  $("bquit").onclick = () => { if (BT.timer) clearInterval(BT.timer); BT = null; render(); };
+  if (!BT.answered){
+    const inp = $("bin"); setTimeout(() => inp.focus(), 50);
+    inp.onkeydown = e => { if (e.key === "Enter") answerBattle(false); };
+    $("bcheck").onclick = () => answerBattle(false);
+  } else {
+    $("bnext").onclick = () => { BT.turn = 1 - BT.turn; nextQuestion(); render(); };
+    setTimeout(() => $("bnext") && $("bnext").focus(), 50);
+  }
+}
+function answerBattle(timeout){
+  if (BT.answered) return;
+  if (BT.timer){ clearInterval(BT.timer); BT.timer = null; }
+  const inp = $("bin"), val = timeout ? "" : (inp ? inp.value.trim() : "");
+  if (!timeout && !val) return;
+  const t = BT.teams[BT.turn], o = BT.teams[1 - BT.turn];
+  BT.answered = true; BT.given = val; BT.timeout = timeout; BT.ok = isRight(val, BT.q.answers); t.asked++;
+  let hit;
+  if (BT.ok){ BT.dmg = Math.min(35, 20 + 5 * t.streak); t.streak++; t.right++; o.hp -= BT.dmg; hit = 1 - BT.turn; }
+  else { BT.dmg = 0; t.streak = 0; }
+  if (o.hp <= 0){ battlePlay($("app"), hit); setTimeout(() => { BT.phase = "win"; BT.winner = BT.turn; render(); }, 1300); return; }
+  battlePlay($("app"), hit);
+}
+function battleWin(app){
+  const w = BT.teams[BT.winner], l = BT.teams[1 - BT.winner];
+  app.innerHTML = `<section class="card" style="text-align:center">
+    ${ICON.legend.replace('class="ico"','class="ico" style="width:90px;height:90px;display:block;margin:0 auto"')}
+    <div class="label" style="margin-top:8px">Battle over</div>
+    <h2 style="font-size:clamp(32px,5vw,52px);color:${BT.winner ? "var(--sky)" : "var(--violet)"}">${esc(w.name)} wins! 🏆</h2>
+    <p class="lead" style="margin:0 auto">${esc(w.name)}: ${w.right}/${w.asked} correct · ${esc(l.name)}: ${l.right}/${l.asked} correct</p>
+    <div class="row" style="justify-content:center;margin-top:18px"><button class="btn primary" id="brem">⚔️ Rematch</button><button class="btn ghost" id="bset">Change teams or rules</button></div>
+  </section>`;
+  $("brem").onclick = () => { BT = {phase:"play", turn:1 - BT.winner, pool:battlePool(), teams:BT.teams.map(t => ({name:t.name, hp:BSET.hp, streak:0, right:0, asked:0}))}; nextQuestion(); render(); };
+  $("bset").onclick = () => { BT = null; render(); };
+}
+
+/* ---------- WORD LIST ---------- */
+const WL = {unit:"all", status:"all", de:true, q:""};
+function wlRows(){
+  const q = WL.q.trim().toLowerCase();
+  return FAMS.filter(f => (WL.unit === "all" || f.u === +WL.unit)
+    && (WL.status === "all" || (WL.status === "done" ? !!S.mastered[f.k] : !S.mastered[f.k]))
+    && (!q || [f.k, f.n, f.v, f.a, f.adv, f.de.map(x => x.join(" ")).join(" ")].join(" ").toLowerCase().includes(q)))
+    .sort((a, b) => a.u - b.u || a.k.localeCompare(b.k));
+}
+function vList(app){
+  app.innerHTML = `<section class="card">
+    <div class="label">All ${FAMS.length} word families</div>
+    <h2>Word list</h2>
+    <p class="lead" style="margin-top:4px">Tick the families you know. Then show only <b>“To learn”</b> and print your personal list.</p>
+    <div class="controls">
+      <select id="f-unit" aria-label="Unit"><option value="all">All units</option>${[1,2,3,4,5,6].map(u => `<option value="${u}" ${WL.unit == u ? "selected" : ""}>Unit ${u}</option>`).join("")}</select>
+      <select id="f-status" aria-label="Status"><option value="all">All families</option><option value="todo" ${WL.status === "todo" ? "selected" : ""}>To learn</option><option value="done" ${WL.status === "done" ? "selected" : ""}>Mastered</option></select>
+      <label class="tick" style="font-size:14px"><input type="checkbox" id="f-de" ${WL.de ? "checked" : ""}> German</label>
+      <input class="search" id="f-q" placeholder="Search…" value="${esc(WL.q)}">
+      <button class="btn primary small" id="print">🖨 Print this list</button>
+    </div>
+    <div class="muted" style="font-size:14px;margin-top:8px" id="count"></div>
+    <div class="tablewrap"><table class="wl"><thead><tr><th>✓</th><th>Family</th><th class="th-noun">Noun</th><th class="th-verb">Verb</th><th class="th-adj">Adjective</th><th class="th-adv">Adverb</th>${WL.de ? "<th>German</th>" : ""}<th>Watch out</th></tr></thead><tbody id="tb"></tbody></table></div>
+  </section>
+  ${progressPanel()}`;
+  const draw = () => {
+    const rows = wlRows();
+    $("count").textContent = `${rows.length} families shown · ${Object.keys(S.mastered).length} mastered in total`;
+    $("tb").innerHTML = rows.map(f => `<tr class="${S.mastered[f.k] ? "done" : ""}"><td><input type="checkbox" data-tick="${f.k}" ${S.mastered[f.k] ? "checked" : ""} aria-label="${f.k} mastered" style="width:18px;height:18px;accent-color:var(--green)"></td><td class="fam">${f.k}<div class="muted" style="font:500 12px var(--body);letter-spacing:0">Unit ${f.u}</div></td><td>${esc(f.n)}</td><td>${esc(f.v)}</td><td>${esc(f.a)}</td><td>${esc(f.adv)}</td>${WL.de ? `<td class="de">${esc(f.de.map(x => x.join(" – ")).join("\n"))}</td>` : ""}<td class="nt">${esc(f.note)}</td></tr>`).join("");
+    bindTicks($("tb"), draw);
+  };
+  draw();
+  $("f-unit").onchange = e => { WL.unit = e.target.value; draw(); };
+  $("f-status").onchange = e => { WL.status = e.target.value; draw(); };
+  $("f-de").onchange = e => { WL.de = e.target.checked; render(); };
+  $("f-q").oninput = e => { WL.q = e.target.value; draw(); };
+  $("print").onclick = printList;
+  bindProgress();
+}
+function printList(){
+  const rows = wlRows();
+  const title = `Word Formation C1 – ${WL.unit === "all" ? "All units" : "Unit " + WL.unit}${WL.status === "todo" ? " – to learn" : WL.status === "done" ? " – mastered" : ""}`;
+  $("print-area").innerHTML = `<h1>${esc(title)}</h1><p>${rows.length} word families · printed ${new Date().toLocaleDateString("en-GB")}</p>
+    <table><thead><tr><th></th><th>Family</th><th>Noun</th><th>Verb</th><th>Adjective</th><th>Adverb</th>${WL.de ? "<th>German</th>" : ""}</tr></thead><tbody>
+    ${rows.map(f => `<tr><td class="box"><span></span></td><td class="fam">${f.k}</td><td>${esc(f.n)}</td><td>${esc(f.v)}</td><td>${esc(f.a)}</td><td>${esc(f.adv)}</td>${WL.de ? `<td class="de">${esc(f.de.map(x => x.join(" – ")).join("\n"))}</td>` : ""}</tr>`).join("")}
+    </tbody></table>`;
+  window.print();
+}
+function progressPanel(){
+  return `<section class="card">
+    <div class="label">Your progress</div>
+    <h3 style="margin-top:6px">Take your progress to another device</h3>
+    <p class="muted" style="margin-top:0">Your progress is saved in this browser only. Copy your code and paste it on another device (or keep it safe in a note).</p>
+    <div class="row"><button class="btn ghost small" id="pc-copy">Copy my progress code</button><button class="btn ghost small" id="pc-load">Load a code</button><button class="btn ghost small" id="pc-reset" style="margin-left:auto">Reset progress</button></div>
+    <div id="pc-box" style="margin-top:10px"></div>
+  </section>`;
+}
+function bindProgress(){
+  const box = $("pc-box");
+  $("pc-copy").onclick = () => {
+    const code = "WF1-" + btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+    box.innerHTML = `<textarea id="pc-ta" readonly>${code}</textarea><div class="muted" id="pc-msg" style="font-size:13px"></div>`;
+    $("pc-ta").select();
+    (navigator.clipboard ? navigator.clipboard.writeText(code) : Promise.reject()).then(() => $("pc-msg").textContent = "Copied to clipboard ✓", () => $("pc-msg").textContent = "Select the code and copy it (Ctrl/Cmd + C).");
+  };
+  $("pc-load").onclick = () => {
+    box.innerHTML = `<textarea id="pc-in" placeholder="Paste your code here (starts with WF1-)"></textarea><div class="row" style="margin-top:8px"><button class="btn primary small" id="pc-go">Load progress</button><span class="muted" id="pc-msg" style="font-size:13px"></span></div>`;
+    $("pc-go").onclick = () => {
+      try {
+        const raw = $("pc-in").value.trim(); if (!raw.startsWith("WF1-")) throw 0;
+        const obj = JSON.parse(decodeURIComponent(escape(atob(raw.slice(4)))));
+        S = Object.assign(blank(), obj); save(); render();
+      } catch(e){ $("pc-msg").textContent = "This code does not work. Please copy it again completely."; }
+    };
+  };
+  $("pc-reset").onclick = () => {
+    box.innerHTML = `<div class="row"><span>Really delete all your progress in this browser?</span><button class="btn small" style="background:var(--red);color:#2a0010" id="pc-yes">Yes, reset</button><button class="btn ghost small" id="pc-no">Cancel</button></div>`;
+    $("pc-yes").onclick = () => { S = blank(); save(); render(); };
+    $("pc-no").onclick = () => box.innerHTML = "";
+  };
+}
+
+/* ---------- THEORY ---------- */
+const QUIZ = [
+  ["The ___ of the new bridge took three years.", "noun", "After “the” and before “of” you need a noun: construction, completion…"],
+  ["She gave a very ___ speech.", "adjective", "Between “very” and a noun you need an adjective: impressive, moving…"],
+  ["The plan worked ___ well.", "adverb", "“Well” is described by another adverb: surprisingly, remarkably…"],
+  ["We need to ___ the problem before it gets worse.", "verb", "After “to” (infinitive) you need a verb: solve, tackle…"],
+  ["Several ___ applied for the job.", "noun", "After “several” you need a plural noun, here people: candidates, applicants…"],
+  ["It is highly ___ that he will come.", "adjective", "After “is” + adverb you need an adjective: unlikely, probable…"]
+];
+function tbl(head, rows){ return `<table class="th-table"><thead><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`; }
+function vTheory(app){
+  app.innerHTML = `<section class="card">
+    <div class="label">Theory</div>
+    <h2>How word formation works</h2>
+    <p class="lead">One word family, four word classes. In the exam you see the base word and have to find the form that fits <b>grammatically</b> and in <b>meaning</b>.</p>
+    <div class="toc">${["Word classes","Nouns","Adjectives","Verbs & adverbs","Prefixes","Stem changes","Compounds","Spelling","Quiz"].map((t, i) => `<button class="btn ghost small" data-jump="t${i}">${t}</button>`).join("")}</div>
+
+    <h3 id="t0">1 · Which word class does the gap need?</h3>
+    <p>Ask three questions for every gap:</p>
+    <ol><li><b>Word class?</b> Look at the words <i>before and after</i> the gap.</li><li><b>Meaning?</b> Positive or negative? Person or thing? Read the sentence before and after.</li><li><b>Form and spelling?</b> Plural? Past tense? Third person -s? Correct spelling?</li></ol>
+    ${tbl(["You need","Typical signals","Example"],[
+      ['<span class="wc noun">noun</span>',"after <i>a/an/the, my, this</i>; after an adjective; before <i>of</i>; after a preposition","the <b>destruction</b> of the forest"],
+      ['<span class="wc verb">verb</span>',"after <i>to</i>, a modal (<i>can, must, will</i>) or a subject; check the tense!","Plastic can <b>withstand</b> heat."],
+      ['<span class="wc adjective">adjective</span>',"before a noun; after <i>be, become, seem, look, feel</i>; after <i>very, highly, extremely</i>","a highly <b>effective</b> method"],
+      ['<span class="wc adverb">adverb</span>',"describes a verb, an adjective, another adverb or the whole sentence","<b>Unfortunately</b>, it rained."]
+    ])}
+    <div class="tip">💡 Most gaps need a <b>noun</b> or an <b>adjective</b>. But in almost every exam text at least one gap needs a <b>negative prefix</b> (un-, in-, dis-…) or a <b>plural</b>.</div>
+
+    <h3 id="t1">2 · Typical noun endings</h3>
+    ${tbl(["Ending","Meaning","Examples"],[
+      ["-tion / -sion / -ation","action or result","decision, explanation, admission"],
+      ["-ment","action or result","achievement, encouragement, development"],
+      ["-ance / -ence","state or quality","appearance, existence, independence"],
+      ["-ity / -ty","quality","ability, curiosity, priority, anxiety"],
+      ["-ness","quality","awareness, weakness, effectiveness"],
+      ["-al / -ure","action","denial, approval, arrival, failure"],
+      ["-ism / -ship / -hood","idea / relationship / state","optimism, relationship, childhood"],
+      ["-er / -or / -ist / -ant / -ee","<b>person</b>","employer, innovator, scientist, applicant, employee"]
+    ])}
+
+    <h3 id="t2">3 · Typical adjective endings</h3>
+    ${tbl(["Ending","Meaning","Examples"],[
+      ["-able / -ible","can be done","achievable, comprehensible, irresistible"],
+      ["-ful / -less","with / without","doubtful, careless, effortless"],
+      ["-ive","having this quality","decisive, extensive, innovative"],
+      ["-ous","full of","disastrous, curious, generous"],
+      ["-al / -ic / -ical","related to","essential, scientific, critical"],
+      ["-ant / -ent","quality","observant, persistent, sufficient"],
+      ["-ed / -ing","how you feel / what causes the feeling","relieved / encouraging"]
+    ])}
+    <div class="tip">💡 Same family, different meaning: <b>considerable</b> (large) vs <b>considerate</b> (thinking of others), <b>sensible</b> (reasonable) vs <b>sensitive</b> (easily hurt), <b>historic</b> (important in history) vs <b>historical</b> (about the past). Always check the meaning!</div>
+
+    <h3 id="t3">4 · Verbs and adverbs</h3>
+    ${tbl(["Pattern","Examples"],[
+      ["-ise / -ize (both OK, but be consistent)","prioritise, memorise, socialise, criticise"],
+      ["-en (adjective → verb)","heighten, widen, strengthen, shorten"],
+      ["-ify","simplify, justify, clarify"],
+      ["en- / em-","endanger, enable, empower"],
+      ["adjective + -ly = adverb","precisely, arguably, essentially"],
+      ["-y → -ily · -le → -ly · -ic → -ically","easily · comprehensibly · scientifically"],
+      ["exceptions","true → <b>truly</b>, public → <b>publicly</b>"]
+    ])}
+
+    <h3 id="t4">5 · Prefixes that change the meaning</h3>
+    ${tbl(["Prefix","Use","Examples"],[
+      ["un-","not (most common)","unavailable, unconscious, unbelievable"],
+      ["in-","not","insufficient, incomprehensible, indecisive"],
+      ["im-","not, before <b>m, p</b>","imprecise, impatient, immature"],
+      ["il-","not, before <b>l</b>","illegal, illogical"],
+      ["ir-","not, before <b>r</b>","irreplaceable, irrelevant, irresponsible"],
+      ["dis-","opposite","disbelief, discourage, displeasure"],
+      ["mis-","wrongly","misfortune, misinterpret, misuse"],
+      ["non- / under- / over- / self-","not / too little / too much / of yourself","non-existent, underachiever, overcome, self-sufficient"]
+    ])}
+
+    <h3 id="t5">6 · Stem changes: the classic traps</h3>
+    ${tbl(["Base","Changed form"],[
+      ["long · strong · deep · high · wide · broad","length · strength · depth · height · width · breadth"],
+      ["explain · pronounce · maintain","explanation · pronunciation · maintenance"],
+      ["repeat · reveal · compare","repetition · revelation · comparison"],
+      ["appear · suspect · succeed","apparent · suspicion · success / successive"],
+      ["receive · describe · destroy","reception · description · destruction"],
+      ["believe · relieve · prove · choose","belief · relief · proof · choice"],
+      ["anxious · curious · generous","anxiety · curiosity · generosity"]
+    ])}
+
+    <h3 id="t6">7 · Compounds and particles</h3>
+    <p>Sometimes the base word becomes part of a new word. Typical: <b>out-, over-, under-, with-, fore-, up-</b>.</p>
+    ${tbl(["Base","Compounds"],[
+      ["COME","outcome, income, overcome, upcoming, forthcoming"],
+      ["STAND","outstanding, understanding, withstand, standstill"],
+      ["SEE","foresee, unforeseen, oversee, oversight"],
+      ["BREAK","breakthrough, outbreak"]
+    ])}
+
+    <h3 id="t7">8 · Spelling: points are lost here!</h3>
+    ${tbl(["Rule","Examples"],[
+      ["double consonant","occur → occurrence, commit → committed (but commitment)"],
+      ["drop the -e","argue → argument, true → truly, believe → believable"],
+      ["keep the -e (soft c/g)","noticeable, manageable"],
+      ["-able or -ible?","learn them as words: reliable, available ↔ comprehensible, irresistible"],
+      ["-ance or -ence?","maintenance, appearance ↔ existence, persistence, independence"]
+    ])}
+    <div class="tip">💡 In the exam, wrong spelling = no point. British (-ise, -our) and American spelling (-ize, -or) are both accepted, but do not mix them.</div>
+
+    <h3 id="t8">9 · Mini quiz: which word class?</h3>
+    <div id="quiz"></div>
+  </section>`;
+  app.querySelectorAll("[data-jump]").forEach(b => b.onclick = () => $(b.dataset.jump).scrollIntoView({behavior:"smooth", block:"start"}));
+  const qz = $("quiz");
+  qz.innerHTML = `<ol class="sents">${QUIZ.map((q, i) => `<li>${esc(q[0]).replace("___", '<span class="gap" style="cursor:default">&nbsp;</span>')}<div class="qopts">${["noun","verb","adjective","adverb"].map(c => `<button class="wc ${c}" style="cursor:pointer;background:none;font-size:12px;padding:5px 12px" data-q="${i}" data-a="${c}">${c}</button>`).join("")}</div><div id="qf${i}"></div></li>`).join("")}</ol>`;
+  qz.querySelectorAll("[data-q]").forEach(b => b.onclick = () => {
+    const q = QUIZ[+b.dataset.q], ok = b.dataset.a === q[1];
+    $("qf" + b.dataset.q).innerHTML = `<div class="fb ${ok ? "" : "badfb"}">${ok ? "✓ Right!" : `✗ Not quite: it's a <b>${q[1]}</b>.`} ${esc(q[2])}</div>`;
+  });
+}
+
+render();
+</script>
+</body>
+</html>
