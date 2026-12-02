@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Word Lab · Vocabulary Trainer</title>
+<style>
+:root{
+  --paper:#06060a; --card:#0f0f17; --card2:#151522; --ink:#f3f3fa; --muted:#9696b4; --line:#262640;
+  --teal:#22f0ff; --teal-soft:rgba(34,240,255,.12); --pink:#ff2bd6; --pink-soft:rgba(255,43,214,.14);
+  --coral:#ff4d6d; --coral-soft:rgba(255,77,109,.13); --green:#a6ff3b; --green-soft:rgba(166,255,59,.11); --marker:#ffe94d;
+  --serif:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  --sans:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+  --glowC:0 0 6px rgba(34,240,255,.9),0 0 22px rgba(34,240,255,.45);
+  --glowP:0 0 6px rgba(255,43,214,.9),0 0 22px rgba(255,43,214,.45);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.45;min-height:100vh;
+  background-image:radial-gradient(ellipse 60% 40% at 10% -5%,rgba(255,43,214,.22),transparent 70%),radial-gradient(ellipse 55% 40% at 100% 0%,rgba(34,240,255,.18),transparent 70%),
+  linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:auto,auto,40px 40px,40px 40px;background-attachment:fixed}
+button{font:inherit;color:inherit;cursor:pointer}
+::selection{background:var(--pink);color:#000}
+.wrap{max-width:880px;margin:0 auto;padding:22px 16px 60px}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:24px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:14px;cursor:pointer}
+.logo{width:48px;height:48px;border-radius:14px;border:2px solid var(--teal);color:var(--teal);display:grid;place-items:center;font-weight:900;font-size:24px;
+  box-shadow:var(--glowC),inset 0 0 12px rgba(34,240,255,.35);text-shadow:var(--glowC)}
+.brand h1{margin:0;font-size:30px;font-weight:900;letter-spacing:-.5px;text-transform:uppercase;
+  background:linear-gradient(90deg,var(--teal),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px rgba(255,43,214,.45))}
+.brand small{display:block;color:var(--muted);font-size:14px;letter-spacing:.3px}
+.stats{font-size:14px;color:var(--muted);text-align:right}
+.stats b{color:var(--green);text-shadow:0 0 8px rgba(166,255,59,.7)}
+.panel{background:linear-gradient(180deg,rgba(21,21,34,.92),rgba(12,12,20,.92));border:1px solid var(--line);border-radius:22px;padding:24px;
+  box-shadow:0 0 0 1px rgba(34,240,255,.06),0 20px 60px rgba(0,0,0,.6);backdrop-filter:blur(6px)}
+.tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:var(--card2);border-radius:999px;padding:7px 16px;font-weight:700;color:var(--muted);transition:.15s}
+.tab:hover{color:var(--ink);border-color:var(--teal)}
+.tab.on{background:var(--teal);color:#001114;border-color:var(--teal);box-shadow:var(--glowC)}
+h2{margin:0 0 6px;font-size:26px;font-weight:900;letter-spacing:-.3px}
+.sub{color:var(--muted);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.pack{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 16px;transition:transform .15s,border-color .15s,box-shadow .15s}
+.pack:hover{transform:translateY(-3px);border-color:var(--teal);box-shadow:0 0 0 1px var(--teal),0 0 24px rgba(34,240,255,.3)}
+.pack .no{font-size:12px;font-weight:900;color:var(--teal);text-transform:uppercase;letter-spacing:1.5px;text-shadow:0 0 8px rgba(34,240,255,.7)}
+.pack .range{font-size:19px;font-weight:800;margin:3px 0 10px}
+.bar{height:6px;border-radius:9px;background:#1d1d30;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--pink));border-radius:9px;box-shadow:0 0 10px var(--pink);transition:width .4s}
+.pack .meta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:7px}
+.pack.basket{border-color:rgba(255,43,214,.5);background:linear-gradient(160deg,rgba(255,43,214,.12),var(--card))}
+.pack.basket .no{color:var(--pink);text-shadow:0 0 8px rgba(255,43,214,.8)}
+.pack.basket:hover{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink),0 0 24px rgba(255,43,214,.35)}
+.pack[disabled]{opacity:.45;cursor:default;transform:none;box-shadow:none}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.back{background:none;border:none;color:var(--teal);font-weight:800;padding:0;margin-bottom:12px}
+.level{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:4px 0 18px;background:var(--card2)}
+.level button{border:none;background:transparent;padding:8px 18px;font-weight:700;color:var(--muted)}
+.level button.on{background:var(--marker);color:#111;box-shadow:0 0 16px rgba(255,233,77,.6)}
+.modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.mode{text-align:left;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:15px 16px;transition:transform .15s,border-color .15s,box-shadow .15s}
+.mode:hover{transform:translateY(-3px);border-color:var(--teal);box-shadow:0 0 0 1px var(--teal),0 0 24px rgba(34,240,255,.3)}
+.mode .tag{display:inline-block;font-size:11px;font-weight:900;letter-spacing:1.2px;background:var(--teal-soft);color:var(--teal);border:1px solid rgba(34,240,255,.4);border-radius:6px;padding:2px 7px;margin-bottom:7px}
+.mode b{display:block;font-size:18px;font-weight:800}
+.mode span{color:var(--muted);font-size:14px}
+.mode.test{border-color:rgba(255,43,214,.6);background:linear-gradient(150deg,rgba(255,43,214,.22),rgba(34,240,255,.08))}
+.mode.test:hover{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink),0 0 28px rgba(255,43,214,.45)}
+.mode.test span{color:#d6c9e6}
+.mode.test .tag{background:var(--pink);color:#fff;border-color:var(--pink);box-shadow:var(--glowP)}
+.linkbtn{background:none;border:none;color:var(--teal);font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:0}
+/* quiz */
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;font-size:14px;color:var(--muted)}
+.qtop .bar{flex:1}
+.kind{font-size:12px;font-weight:900;letter-spacing:1.6px;text-transform:uppercase;color:var(--pink);text-shadow:0 0 8px rgba(255,43,214,.8)}
+.prompt{font-size:40px;font-weight:900;line-height:1.15;margin:10px 0 6px;word-break:break-word;letter-spacing:-.5px;color:#fff;text-shadow:0 0 14px rgba(34,240,255,.55)}
+.prompt.long{font-size:24px;font-weight:700;line-height:1.4;letter-spacing:0;text-shadow:none}
+.gapline{background:transparent;border:2px dashed var(--marker);color:var(--marker);padding:0 .4em;border-radius:8px;display:inline-block;min-width:4em;text-align:center;text-shadow:0 0 8px rgba(255,233,77,.8)}
+.ipa{color:var(--muted);font-size:16px}
+.pos{display:inline-block;font-size:11px;font-weight:800;border:1px solid var(--line);color:var(--muted);border-radius:6px;padding:1px 6px;margin-left:8px;vertical-align:middle;text-shadow:none;letter-spacing:.5px;font-family:var(--sans)}
+.speak{border:1px solid var(--teal);background:rgba(34,240,255,.08);color:var(--teal);border-radius:999px;width:36px;height:36px;display:inline-grid;place-items:center;vertical-align:middle;margin-left:10px;box-shadow:0 0 10px rgba(34,240,255,.35);transition:.15s}
+.speak:hover{background:var(--teal);color:#001114}
+.speak svg{width:18px;height:18px}
+.answer{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.answer input{flex:1;min-width:200px;font:inherit;font-size:20px;padding:13px 16px;border:1px solid var(--line);border-radius:14px;background:#0a0a12;color:#fff;outline:none;caret-color:var(--teal);transition:.15s}
+.answer input:focus{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal),0 0 20px rgba(34,240,255,.35)}
+.answer input::placeholder{color:#5b5b78}
+.btn{border:1px solid var(--teal);background:var(--teal);color:#001114;border-radius:14px;padding:12px 20px;font-weight:900;letter-spacing:.3px;box-shadow:0 0 18px rgba(34,240,255,.45);transition:.15s}
+.btn:hover{box-shadow:0 0 28px rgba(34,240,255,.8)}
+.btn.light{background:transparent;color:var(--ink);border-color:var(--line);box-shadow:none}
+.btn.light:hover{border-color:var(--teal);color:var(--teal)}
+.btn.y{background:var(--pink);border-color:var(--pink);color:#fff;box-shadow:var(--glowP)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.opt{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:13px 14px;font-size:18px;font-weight:600;display:flex;gap:12px;align-items:center;transition:.15s}
+.opt:not(:disabled):hover{border-color:var(--teal);box-shadow:0 0 16px rgba(34,240,255,.3)}
+.opt .k{font-size:12px;font-weight:900;border:1px solid var(--line);color:var(--muted);border-radius:6px;padding:0 6px}
+.opt.right{background:var(--green-soft);border-color:var(--green);color:var(--green);box-shadow:0 0 18px rgba(166,255,59,.35)}
+.opt.wrong{background:var(--coral-soft);border-color:var(--coral);color:var(--coral);box-shadow:0 0 18px rgba(255,77,109,.35)}
+.opt:disabled{cursor:default}
+.hintline{margin-top:10px;font-size:15px;color:var(--muted);min-height:22px}
+.hintline code{font-size:18px;letter-spacing:3px;color:var(--marker);text-shadow:0 0 8px rgba(255,233,77,.7)}
+.fb{margin-top:18px;border-radius:14px;padding:14px 16px;display:none}
+.fb.ok{display:block;background:var(--green-soft);border:1px solid var(--green);box-shadow:0 0 22px rgba(166,255,59,.18)}
+.fb.ok .head{color:var(--green);text-shadow:0 0 10px rgba(166,255,59,.7)}
+.fb.no{display:block;background:var(--coral-soft);border:1px solid var(--coral);box-shadow:0 0 22px rgba(255,77,109,.18)}
+.fb.no .head{color:var(--coral);text-shadow:0 0 10px rgba(255,77,109,.6)}
+.fb .head{font-weight:900;margin-bottom:4px}
+.fb .detail{font-size:15px;color:#d4d4e4}
+.fb .detail em{font-style:normal;font-weight:800;color:#fff}
+.nextrow{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px;flex-wrap:wrap}
+/* flashcards */
+.flash{perspective:1200px;margin:12px 0 18px}
+.fcard{position:relative;min-height:300px;transition:transform .55s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d;cursor:pointer}
+.fcard.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--teal);border-radius:20px;background:radial-gradient(circle at 50% 0%,rgba(34,240,255,.14),#0b0b13 70%);padding:24px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;box-shadow:0 0 30px rgba(34,240,255,.25),inset 0 0 30px rgba(34,240,255,.06)}
+.face.backside{transform:rotateY(180deg);border-color:var(--pink);background:radial-gradient(circle at 50% 0%,rgba(255,43,214,.14),#0b0b13 70%);box-shadow:0 0 30px rgba(255,43,214,.25);align-items:stretch;text-align:left;justify-content:flex-start;overflow:auto}
+.face .big{font-size:46px;font-weight:900;line-height:1.1;color:#fff;text-shadow:var(--glowC)}
+.face.backside > div:first-child{font-weight:900;color:#fff;text-shadow:var(--glowP)}
+.face .tap{position:absolute;bottom:14px;font-size:13px;color:var(--muted);letter-spacing:.5px}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:8px 12px;font-size:16px}
+.kv dt{font-weight:900;color:var(--teal);font-size:12px;text-transform:uppercase;letter-spacing:1.2px;padding-top:3px}
+.kv dd{margin:0;color:#e6e6f2}
+.kv mark,td mark{background:transparent;color:var(--marker);font-weight:800;text-shadow:0 0 8px rgba(255,233,77,.7);padding:0}
+/* result */
+.score{font-size:84px;font-weight:900;line-height:1;margin:12px 0;background:linear-gradient(90deg,var(--teal),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 16px rgba(255,43,214,.5))}
+.missed{margin-top:18px;border-top:1px dashed var(--line);padding-top:12px}
+.missed li{margin:5px 0}
+/* list */
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;text-transform:uppercase;letter-spacing:1.2px;color:var(--teal);position:sticky;top:0;background:var(--card2)}
+td{color:#dcdcea}
+td.w{font-size:17px;font-weight:800;color:#fff;white-space:nowrap}
+.tablewrap{overflow-x:auto}
+.toggle{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted);margin-bottom:12px;flex-wrap:wrap}
+.toggle input{accent-color:var(--teal)}
+.voicebox{display:inline-block;margin-bottom:8px}
+.voicebox select{background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 8px;max-width:240px;font:inherit;font-size:13px}
+footer{margin-top:28px;text-align:center;font-size:13px;color:var(--muted)}
+@media (max-width:560px){
+  .opts{grid-template-columns:1fr}
+  .prompt{font-size:32px}.prompt.long{font-size:20px}
+  .kv{grid-template-columns:1fr}
+  .panel{padding:16px;border-radius:18px}
+  .face .big{font-size:34px}
+  .brand h1{font-size:24px}
+  thead{display:none}
+  table,tbody,tr,td{display:block;width:100%}
+  tr{border:1px solid var(--line);border-radius:14px;padding:8px 4px;margin-bottom:10px;background:var(--card)}
+  td{border:none;padding:3px 8px}
+  td.w{white-space:normal}
+  .stats{text-align:left}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand" id="home"><div class="logo">W</div><div><h1>Word Lab</h1><small>Vocabulary trainer · English ⇄ German</small></div></div>
+    <div class="stats" id="stats"></div>
+  </header>
+  <main id="app"></main>
+  <footer><label class="voicebox">🔊 Voice: <select id="voiceSel"></select> <button class="linkbtn" id="voiceTest">Test</button></label><br>Your progress is saved in this browser only. · <button class="linkbtn" id="reset">Reset progress</button></footer>
+</div>
+
+<script>
+// [part, word, pos, ipa, german, extraGerman, synonym/paraphrase, definition, gapSentence, gapAnswer(optional), extraGapAnswers(optional)]
+const RAW = [
+[1,"ability","n","/əˈbɪləti/","Fähigkeit","Können","skill, capability","the power or skill to do something","Her ___ to stay calm under pressure impressed everyone."],
+[1,"abroad","adv","/əˈbrɔːd/","im/ins Ausland","","overseas, in another country","in or to a foreign country","After school, Lena wants to spend a year ___ in Canada."],
+[1,"abruptly","adv","/əˈbrʌptli/","(ganz) plötzlich","abrupt","suddenly, without warning","in a sudden and unexpected way, often a little rudely","The music stopped ___ and everyone looked up."],
+[1,"adventure","n","/ədˈventʃə(r)/","Abenteuer","","an exciting experience","an unusual, exciting and sometimes dangerous experience","Hiking across Iceland was the greatest ___ of my life."],
+[1,"allergy","n","/ˈælədʒi/","Allergie","","a bad reaction of the body to something","a medical condition that makes you ill when you eat, touch or breathe a certain thing","I can't eat this cake – I have a nut ___."],
+[1,"appointment","n","/əˈpɔɪntmənt/","Termin","Verabredung","a meeting arranged for a fixed time","a formal arrangement to see someone at a particular time","I have a dentist's ___ at four o'clock."],
+[1,"appreciative","adj","/əˈpriːʃətɪv/","dankbar","anerkennend","grateful, thankful","showing that you are thankful for something or that you enjoy it","The audience was very ___ and clapped for ten minutes."],
+[1,"ATM","n","/ˌeɪ tiː ˈem/","Geldautomat","Bancomat, Bankomat","cash machine, cashpoint","a machine in a wall where you can take money out of your bank account","I need to get some cash from the ___ before we go."],
+[1,"avoid","v","/əˈvɔɪd/","meiden","vermeiden, ausweichen","stay away from, keep away from","to keep away from someone or something, or to stop something from happening","Try to ___ sugary drinks before a match."],
+[1,"be dying for","idiom","/bi ˈdaɪɪŋ fɔː(r)/","unbedingt brauchen","unbedingt wollen","really want, need very badly","to want something very much (informal)","It's so hot today – I'm ___ an ice cream.","dying for"],
+[1,"be interested in","phr","/bi ˈɪntrəstɪd ɪn/","sich interessieren für","","be keen on, like learning about","to want to know more about something or someone","Are you ___ joining the school choir?","interested in"],
+[1,"bilingual","adj","/ˌbaɪˈlɪŋɡwəl/","zweisprachig","","speaking two languages","able to speak two languages equally well","Mia grew up with a French mother and a German father, so she is ___."],
+[1,"buzz","n","/bʌz/","Summen","Brummen, Surren","humming noise","the low continuous sound that a bee or an insect makes","I could hear the ___ of a mosquito next to my ear."],
+[1,"cancellation","n","/ˌkænsəˈleɪʃn/","Absage","Stornierung, Annullierung","calling something off","a decision that something planned will not happen","Because of the storm, there was a ___ of all flights."],
+[1,"comedian","n","/kəˈmiːdiən/","Komiker(in)","Comedian","comic, funny entertainer","a person whose job is to make people laugh","The ___ told jokes for an hour and we couldn't stop laughing."],
+[1,"commonly","adv","/ˈkɒmənli/","üblicherweise","häufig, gewöhnlich, allgemein","usually, often, widely","in a way that is usual or happens often","Rice is ___ eaten with chopsticks in many Asian countries."],
+[1,"consonant","n","/ˈkɒnsənənt/","Konsonant","Mitlaut","a sound that is not a vowel","a speech sound or letter like b, d or s that is not a vowel","The word 'strength' has only one vowel but seven ___.","consonants"],
+[1,"constantly","adv","/ˈkɒnstəntli/","ständig","dauernd, andauernd, immer","all the time, continuously","all the time or very often","My little brother is ___ asking me questions."],
+[1,"context","n","/ˈkɒntekst/","Kontext","Zusammenhang","situation, background","the situation or words around something that help you understand it","If you don't know a word, try to guess its meaning from the ___."],
+[1,"continent","n","/ˈkɒntɪnənt/","Kontinent","Erdteil","a very large land mass","one of the very large areas of land on Earth, such as Africa or Asia","Australia is both a country and a ___."],
+[1,"converse","v","/kənˈvɜːs/","sich unterhalten","","talk, have a conversation","to talk with someone (formal)","It took me months before I could ___ easily with my host family."],
+[1,"correspondence","n","/ˌkɒrəˈspɒndəns/","Korrespondenz","Schriftverkehr, Briefwechsel","letters and emails","letters or emails that people send to each other","The secretary deals with all the company's ___."],
+[1,"cute","adj","/kjuːt/","süss","niedlich, herzig, härzig","sweet, adorable","attractive in a sweet way, like a baby or a small animal","Look at that little puppy – it's so ___!"],
+[1,"dessert","n","/dɪˈzɜːt/","Nachtisch, Dessert","Nachspeise","pudding, sweet course","sweet food eaten at the end of a meal","For ___ we had chocolate mousse."],
+[1,"disappear","v","/ˌdɪsəˈpɪə(r)/","verschwinden","","vanish","to go somewhere where you cannot be seen or found","My keys always seem to ___ when I'm in a hurry."],
+[1,"drop","v","/drɒp/","aufgeben","abwählen, fallen lassen","give up, stop doing","to stop doing or studying something","She decided to ___ chemistry and take biology instead."],
+[1,"emotions","n pl","/ɪˈməʊʃnz/","Emotionen","Gefühle","feelings","strong feelings such as love, fear or anger","Actors must be able to show their ___ on stage."],
+[1,"enrich","v","/ɪnˈrɪtʃ/","bereichern","","improve, make richer","to make something better by adding something to it","Travelling can really ___ your understanding of other cultures."],
+[1,"filling","n","/ˈfɪlɪŋ/","Zahnfüllung","Füllung, Plombe","a repair in a tooth","material that a dentist puts into a hole in a tooth","The dentist said I need a new ___ in my back tooth."],
+[1,"flawless","adj","/ˈflɔːləs/","fehlerfrei","makellos, perfekt, fehlerlos","perfect, without mistakes","with no mistakes or faults at all","Her performance was ___ – not a single wrong note."],
+[1,"fluency","n","/ˈfluːənsi/","fliessende Beherrschung","Sprachgewandtheit, Flüssigkeit, Redegewandtheit","ease in speaking a language","the ability to speak or write a language easily and well","Living in London for a year improved my ___ enormously."],
+[1,"foreign","adj","/ˈfɒrən/","fremd","ausländisch","from another country","belonging to or coming from a country that is not your own","How many ___ languages do you speak?"],
+[1,"gender","n","/ˈdʒendə(r)/","Geschlecht","Genus","being male or female; grammatical class","the fact of being male or female; in grammar, a class of nouns such as masculine or feminine","In German, every noun has a grammatical ___: der, die or das."],
+[1,"gossip","v","/ˈɡɒsɪp/","tratschen","klatschen, lästern","chat about other people","to talk about other people's private lives","Stop ___ about our neighbours!","gossiping"],
+[1,"grasp","v","/ɡræsp/","verstehen","begreifen, erfassen","understand, get","to understand something, especially something difficult","It took me a while to ___ the rules of cricket."],
+[1,"immersion","n","/ɪˈmɜːʃn/","Immersion, Eintauchen","Sprachbad","total involvement in a language","learning a language by living where it is spoken and using only that language","Two weeks of total ___ in Spain helped more than a year of lessons."],
+[1,"issue","n","/ˈɪʃuː/","Problem","Thema, Frage, Angelegenheit","problem, topic","a problem or subject that people discuss or worry about","Climate change is an important ___ for young people."],
+[1,"matinee","n","/ˈmætɪneɪ/","Matinée, Nachmittagsvorstellung","Matinee","afternoon show","a performance of a play or film in the afternoon","Tickets for the ___ are cheaper than for the evening show."],
+[1,"motivation","n","/ˌməʊtɪˈveɪʃn/","Motivation","Antrieb","drive, reason to do something","the wish or reason to do something","My main ___ for learning Spanish is my trip to Mexico."],
+[1,"native speaker","n","/ˌneɪtɪv ˈspiːkə(r)/","Muttersprachler(in)","","first-language speaker","someone who has spoken a language since they were a baby","Our new English assistant is a ___ from Ireland."],
+[1,"obviously","adv","/ˈɒbviəsli/","offensichtlich","natürlich, selbstverständlich, offenbar","clearly, of course","in a way that is easy to see or understand","He was ___ tired – he kept yawning."],
+[1,"offended","adj","/əˈfendɪd/","beleidigt","gekränkt","hurt, upset","upset because someone has been rude to you","She was ___ when nobody invited her to the party."],
+[1,"official","adj","/əˈfɪʃl/","amtlich, offiziell","","formal, approved","approved by a government or an organisation","Switzerland has four ___ languages."],
+[1,"OMG","abbrev","/əʊ em ˈdʒiː/","OMG","oh mein Gott","Oh my God! (short form)","an abbreviation people write in messages to show surprise","'___, I passed the test!' she texted."],
+[1,"opportunity","n","/ˌɒpə(r)ˈtjuːnəti/","Gelegenheit","Chance, Möglichkeit","chance","a time when it is possible to do something you want to do","The exchange is a great ___ to practise your English."],
+[1,"out loud","phr","/aʊt ˈlaʊd/","laut","hörbar","aloud","in a voice that other people can hear","Please read the first paragraph ___."],
+[1,"parcel","n","/ˈpɑːsl/","Paket","Päckchen","package","something wrapped in paper or in a box and sent by post","The postman left a ___ at the door."],
+[1,"perform","v","/pəˈfɔːm/","auftreten","aufführen, vorführen","act, play, put on a show","to entertain people by acting, singing or playing music","Our school choir will ___ at the Christmas concert."],
+[1,"polite","adj","/pəˈlaɪt/","höflich","","well-mannered, courteous","behaving in a way that shows respect for other people","It's ___ to say 'thank you' when someone helps you."],
+[1,"priest","n","/priːst/","Priester(in)","Pfarrer(in)","clergyman","a person who leads religious ceremonies in a church","The ___ married the couple in a small village church."],
+[1,"profit","n","/ˈprɒfɪt/","Gewinn","Profit","earnings, gain","money you make in business after paying all costs","The bakery made a ___ of 5,000 francs last year."],
+[1,"pronounce","v","/prəˈnaʊns/","aussprechen","","say, articulate","to make the sound of a word","How do you ___ the word 'thorough'?"],
+[1,"recently","adv","/ˈriːsntli/","in letzter Zeit","kürzlich, neulich, vor Kurzem","lately, not long ago","a short time ago","Have you seen any good films ___?"],
+[1,"recite","v","/rɪˈsaɪt/","rezitieren","aufsagen, vortragen","say from memory","to say a poem or text aloud from memory","Each student had to ___ a poem in front of the class."],
+[1,"recording","n","/rɪˈkɔːdɪŋ/","Aufnahme","Aufzeichnung","sound file, track","sounds or pictures that have been stored so you can play them again","We listened to a ___ of the interview."],
+[1,"remote","adj","/rɪˈməʊt/","abgelegen","entlegen","isolated, far away","far away from towns and other people","They live on a ___ farm high up in the mountains."],
+[1,"reputation","n","/ˌrepjuˈteɪʃn/","Ruf","Ansehen, Image","image, good or bad name","the opinion people have about someone or something","This restaurant has a ___ for excellent fish."],
+[1,"rock up","phr v","/rɒk ˈʌp/","auftauchen","aufkreuzen","turn up, arrive","to arrive somewhere, often casually or late (informal)","He ___ two hours late with a pizza.","rocked up"],
+[1,"settle","v","/ˈsetl/","sich niederlassen","sesshaft werden","make your home somewhere","to go and live permanently in a new place","After years of travelling, they decided to ___ in a small town."],
+[1,"side dish","n","/ˈsaɪd dɪʃ/","Beilage","","extra dish","a small amount of food served with the main dish","Would you like salad or chips as a ___?"],
+[1,"silently","adv","/ˈsaɪləntli/","leise","still, lautlos, schweigend","quietly, without a sound","without making any noise","The cat crept ___ towards the bird."],
+[1,"simplify","v","/ˈsɪmplɪfaɪ/","vereinfachen","","make easier","to make something easier to understand or do","The teacher tried to ___ the grammar rule with an example."],
+[1,"sold out","adj","/səʊld ˈaʊt/","ausverkauft","","none left","with no tickets or items left to buy","We couldn't get tickets – the concert was ___."],
+[1,"stand-up","adj","/ˈstænd ʌp/","Stand-up-(Comedy)","Stand-up","solo comedy on stage","describing comedy where one person stands on stage and tells jokes","He started his career doing ___ comedy in small bars."],
+[1,"stint","n","/stɪnt/","Arbeitszeit","Zeit, Einsatz, Phase","period of work","a period of time spent doing a job or activity","After a short ___ as a waiter, he opened his own café."],
+[1,"thunder","n","/ˈθʌndə(r)/","Donner","","rumble in a storm","the loud noise you hear after lightning","The dog hides under the bed whenever it hears ___."],
+[1,"trace","n","/treɪs/","Spur","Hauch, Anflug","hint, sign","a very small amount or sign of something","She has lived here for years but still has a ___ of an American accent."],
+[1,"trilingual","adj","/ˌtraɪˈlɪŋɡw(ə)l/","dreisprachig","","speaking three languages","able to speak three languages well","Many people in Luxembourg are ___."],
+[1,"trim","n","/trɪm/","Haarschnitt","Nachschneiden, Spitzen schneiden","short haircut","a short cut to make hair a little shorter and tidier","I don't want a new style, just a ___, please."],
+[1,"urgent","adj","/ˈɜːdʒənt/","dringend","eilig","pressing, needing quick action","needing to be dealt with immediately","Call the doctor – it's ___!"],
+[1,"well-educated","adj","/ˌwel ˈedʒukeɪtɪd/","gebildet","","knowledgeable, cultured","having had a good education and knowing a lot","Her grandmother was a ___ woman who spoke five languages."],
+
+[2,"A & E","n","/eɪ ənd ˈiː/","Notaufnahme","Notfall, Notfallstation","emergency room (ER)","the hospital department for people who need urgent treatment","After he fell off his bike, they took him to ___."],
+[2,"angry","adj","/ˈæŋɡri/","wütend","verärgert, sauer","furious, cross","feeling strong emotion because something is wrong or unfair","Dad was ___ because I came home late."],
+[2,"announce","v","/əˈnaʊns/","bekannt geben","ankündigen, bekanntgeben, verkünden","declare, make public","to tell people something officially","The school will ___ the winners on Friday."],
+[2,"annual salary","n","/ˌænjuəl ˈsæləri/","Jahresgehalt","Jahreslohn","yearly pay","the money someone earns from their job in one year","Her ___ is about 90,000 francs."],
+[2,"apologies","n pl","/əˈpɒlədʒiz/","Entschuldigung","Entschuldigungen","saying sorry","words that say you are sorry","The manager offered his ___ for the mistake."],
+[2,"attached","adj","/əˈtætʃt/","im Anhang","beigefügt, angehängt, anbei","included with an email","added to an email or a letter","You will find the photos ___ to this email."],
+[2,"average","adj","/ˈævərɪdʒ/","durchschnittlich","","typical, normal, mean","usual or ordinary; calculated by adding numbers and dividing","The ___ age of the students in our class is sixteen."],
+[2,"balance","n","/ˈbæləns/","Gleichgewicht","Balance, Ausgleich","equilibrium","a state where different things have the right amount of importance","It's hard to find a good ___ between school and hobbies."],
+[2,"be in charge of","phr","/ˌbi ɪn ˈtʃɑːdʒ ɒv/","zuständig sein für","verantwortlich sein für, leiten","manage, lead","to have control of something or someone","Ms Meier is ___ the school trip.","in charge of","responsible for"],
+[2,"be in debt","phr","/ˌbi ɪn ˈdet/","Schulden haben","verschuldet sein","owe money","to owe money to someone","After buying the car, he was ___ for years.","in debt"],
+[2,"be moved by","phr","/ˌbi ˈmuːvd baɪ/","gerührt sein von","bewegt sein von","be touched by","to feel strong emotion, often sadness or sympathy, because of something","We were all ___ the old man's story.","moved by"],
+[2,"be responsible for","phr","/ˌbi rɪˈspɒnsəbl fɔː(r)/","verantwortlich sein für","zuständig sein für","be accountable for","to have the duty of taking care of something","Each team member is ___ one part of the project.","responsible for","in charge of"],
+[2,"beneficial","adj","/ˌbenɪˈfɪʃl/","nützlich","vorteilhaft, förderlich, gut","helpful, useful, good for","having a good effect","Regular exercise is ___ to your health."],
+[2,"blame","v","/bleɪm/","die Schuld geben","beschuldigen, Schuld geben","hold responsible","to say that someone caused something bad","Don't ___ me – it wasn't my fault!"],
+[2,"boss","n","/bɒs/","Chef(in)","Vorgesetzte(r)","manager, head","the person who is in charge of you at work","My ___ let me go home early today."],
+[2,"budget","n","/ˈbʌdʒɪt/","Budget","Etat","spending plan","the amount of money you have for something","We have a ___ of 200 francs for the class party."],
+[2,"bunch","n","/bʌntʃ/","Haufen","Gruppe, Bündel, Strauss, Menge","group, lot","a group of people or things (informal)","My classmates are a really friendly ___ of people."],
+[2,"cash flow","n","/kæʃ ˈfləʊ/","Kapitalfluss","Cashflow, Geldfluss","money coming in and going out","the movement of money into and out of a business","The shop closed because it had ___ problems."],
+[2,"CEO","n","/siː iː ˈəʊ/","Firmenchef(in)","Geschäftsführer(in), CEO","chief executive, head of a company","the person with the most important job in a company","The ___ of the company gave a speech to all employees."],
+[2,"chat","v","/tʃæt/","plaudern","sich unterhalten, chatten, quatschen","talk informally","to talk in a friendly, informal way","We ___ for hours on the phone last night.","chatted"],
+[2,"commute","n","/kəˈmjuːt/","Arbeitsweg","Pendelstrecke, Schulweg","daily journey to work","the regular journey between home and work or school","My ___ to school takes twenty minutes by bus."],
+[2,"conference","n","/ˈkɒnfərəns/","Tagung","Konferenz, Kongress","meeting, convention","a large formal meeting where people discuss a topic","Scientists from 30 countries came to the ___ in Geneva."],
+[2,"consideration","n","/kənˌsɪdəˈreɪʃn/","Berücksichtigung","Überlegung, Erwägung","careful thought","careful thought before making a decision","After careful ___, we decided to stay at home."],
+[2,"contract","n","/ˈkɒntrækt/","Vertrag","","written agreement","an official written agreement","The footballer signed a three-year ___ with the club."],
+[2,"convenient","adj","/kənˈviːniənt/","praktisch","günstig, bequem, gelegen","handy, suitable","easy to use or suitable for your plans","The flat is very ___ – the station is just around the corner."],
+[2,"crazy","adj","/ˈkreɪzi/","verrückt","","mad, insane","very silly or strange","Swimming in the lake in December? That's ___!"],
+[2,"dangly","adj","/ˈdæŋɡli/","baumelnd","herabhängend","hanging loosely","hanging down and swinging","The puppet has long ___ arms and legs."],
+[2,"deserve","v","/dɪˈzɜːv/","verdienen","","merit, be worthy of","to have earned something because of what you did","You worked so hard – you ___ a break."],
+[2,"distress","n","/dɪˈstres/","Notlage","Not, Kummer, Leid","suffering, trouble","great worry or unhappiness; a situation of danger","The ship sent a signal that it was in ___."],
+[2,"diver","n","/ˈdaɪvə(r)/","Taucher(in)","","underwater swimmer","a person who swims under water, often with special equipment","The ___ found an old ship at the bottom of the lake."],
+[2,"diving bell","n","/ˈdaɪvɪŋ bel/","Taucherglocke","","underwater chamber","an open-bottomed container in which people are lowered under water","Before modern equipment existed, people explored under water in a ___."],
+[2,"DIY","n","/ˌdiː aɪ ˈwaɪ/","Heimwerken","Do-it-yourself","do-it-yourself","building or repairing things in your home yourself","Our neighbour loves ___ – he built his garden shed himself."],
+[2,"dozen","n","/ˈdʌzn/","Dutzend","","twelve","a group of twelve","I bought a ___ eggs at the market."],
+[2,"drag","v","/dræɡ/","schleppen","ziehen, zerren","pull, haul","to pull something heavy along the ground","We had to ___ the heavy suitcase up the stairs."],
+[2,"dressing room","n","/ˈdresɪŋ ˌruːm/","Ankleideraum","Umkleide, Garderobe, Umkleidekabine","changing room","a room where actors or players change their clothes","The singer was nervously waiting in her ___ before the show."],
+[2,"drill","n","/drɪl/","Bohrer","Bohrmaschine","power tool for making holes","a tool for making holes","You need a ___ to put that shelf on the wall."],
+[2,"earn","v","/ɜːn/","verdienen","","get paid, make money","to get money for the work you do","She ___ some extra money by babysitting.","earns"],
+[2,"employer","n","/ɪmˈplɔɪə(r)/","Arbeitgeber(in)","","company that pays you","a person or company that pays people to work for them","The hospital is the biggest ___ in the town."],
+[2,"encourage","v","/ɪnˈkʌrɪdʒ/","ermutigen","ermuntern, fördern","support, motivate","to give someone confidence to do something","My parents always ___ me to try new things."],
+[2,"escalators","n pl","/ˈeskəleɪtə(r)z/","Rolltreppen","Rolltreppe","moving stairs","stairs that move people up or down in a building","The ___ in the shopping centre are broken, so we have to walk."],
+[2,"excursion","n","/ɪkˈskɜːʃn/","Ausflug","Exkursion","trip, outing","a short trip, usually for pleasure or learning","Our class went on an ___ to a chocolate factory."],
+[2,"experiment","n","/ɪkˈsperɪmənt/","Experiment","Versuch","test, trial","a test done to find out something new","In chemistry we did an ___ with salt and water."],
+[2,"fabulous","adj","/ˈfæbjələs/","fantastisch","fabelhaft, toll, super","wonderful, amazing","extremely good","We had a ___ time on holiday."],
+[2,"face","v","/feɪs/","umgehen können mit","sich stellen, ertragen","deal with, cope with","to accept and deal with a difficult situation","I can't ___ another maths test today!"],
+[2,"glamorous","adj","/ˈɡlæmərəs/","glanzvoll","glamourös, glamurös","exciting and attractive","attractive and exciting, often connected with fame or money","Being a film star seems ___, but it's hard work."],
+[2,"grateful","adj","/ˈɡreɪtfl/","dankbar","","thankful","feeling thanks to someone for something they have done","I'm really ___ for your help."],
+[2,"greedy","adj","/ˈɡriːdi/","gierig","gefrässig, habgierig","selfish, wanting too much","wanting more money, food or things than you need","Don't be ___ – leave some cake for the others!"],
+[2,"headset","n","/ˈhedset/","Kopfhörer","Headset","headphones with a microphone","headphones, often with a microphone attached","Gamers often wear a ___ to talk to their team."],
+[2,"helmet","n","/ˈhelmɪt/","Helm","","hard hat","a hard hat that protects your head","Always wear a ___ when you ride your bike."],
+[2,"household","n","/ˈhaʊshəʊld/","Haushalt","","home, family","all the people who live together in one house or flat","In our ___, everyone helps with the cooking."],
+[2,"huge","adj","/hjuːdʒ/","riesig","enorm, gewaltig","enormous, gigantic","very large","The new stadium is ___ – it holds 80,000 people."],
+[2,"human resources","n pl","/ˌhjuːmən rɪˈsɔːsɪz/","HR, Personal","Personalabteilung","HR, staff department","the department of a company that deals with employing and training people","If you want to apply for a job here, contact ___."],
+[2,"import","v","/ɪmˈpɔːt/","importieren","einführen","bring in from abroad","to bring goods into a country from another country","Switzerland ___ most of its coffee from South America.","imports"],
+[2,"income","n","/ˈɪnkʌm/","Einkommen","Einkünfte","earnings, pay","money that you get from work or investments","Many students have a small ___ from part-time jobs."],
+[2,"industrial estate","n","/ɪnˈdʌstriəl ɪˌsteɪt/","Industriegebiet","Gewerbegebiet","business park","an area where there are a lot of factories and businesses","The new factory is on the ___ outside town."],
+[2,"inequality","n","/ˌɪnɪˈkwɒləti/","Ungleichheit","","unfairness, imbalance","an unfair situation in which some people have more than others","There is still ___ between the pay of men and women."],
+[2,"install","v","/ɪnˈstɔːl/","installieren","einbauen, einrichten","fit, set up","to put a machine or program in place so it can be used","A technician came to ___ the new heating system."],
+[2,"jumper","n","/ˈdʒʌmpə(r)/","Pullover","Pulli","sweater, pullover","a warm piece of clothing with sleeves for the upper body","It's cold outside – take a ___."],
+[2,"knit","v","/nɪt/","stricken","","make with wool and needles","to make clothes from wool using two long needles","My grandmother ___ me a scarf for my birthday.","knitted","knit"],
+[2,"lie in","phr v","/laɪ ˈɪn/","ausschlafen","","sleep late","to stay in bed later than usual in the morning","On Sundays I love to ___ until ten."],
+[2,"loan","n","/ləʊn/","Darlehen","Kredit","borrowed money","money that you borrow and must pay back","They took out a ___ to buy a house."],
+[2,"loneliness","n","/ˈləʊnlinəs/","Einsamkeit","","isolation","the sad feeling of being alone","Many people feel ___ when they move to a new city."],
+[2,"look after","phr v","/lʊk ˈɑːftə(r)/","sich kümmern um","aufpassen auf, betreuen","take care of","to take care of someone or something","Can you ___ my cat while I'm away?"],
+[2,"lunatic","n","/ˈluːnətɪk/","Irre(r)","Verrückte(r), Wahnsinnige(r)","madman","a person who behaves in a crazy or dangerous way (informal)","He drives like a ___ – far too fast!"],
+[2,"manner","n","/ˈmænə(r)/","Verhalten","Art, Umgangsform, Auftreten","way of behaving","the way a person behaves towards other people","The nurse had a calm and friendly ___."],
+[2,"mat","n","/mæt/","Matte","Fussmatte, Unterlage","small rug","a small piece of thick material that covers part of a floor","Please wipe your feet on the ___ before you come in."],
+[2,"meditation","n","/ˌmedɪˈteɪʃn/","Meditation","","quiet reflection","the practice of sitting quietly to relax your mind","Ten minutes of ___ every morning helps me feel calm."],
+[2,"minimum wage","n","/ˌmɪnɪməm ˈweɪdʒ/","Mindestlohn","","lowest legal pay","the lowest amount of pay per hour that is allowed by law","Some workers earn only the ___."],
+[2,"miserably","adv","/ˈmɪzrəbli/","unglücklich","kläglich, elend","unhappily, very badly","in a very unhappy way, or very badly","Our team failed ___ and lost 7–0."],
+[2,"needle","n","/ˈniːdl/","Nadel","Nähnadel","sharp sewing tool","a thin pointed piece of metal used for sewing","Can you put the thread through the eye of the ___ for me?"],
+[2,"negotiate","v","/nɪˈɡəʊʃieɪt/","verhandeln","aushandeln","bargain, discuss terms","to discuss something in order to reach an agreement","The workers want to ___ a higher salary."],
+[2,"nursery nurse","n","/ˈnɜːsəri nɜːs/","Erzieher(in)","Kinderbetreuer(in), Fachperson Betreuung","childcare worker","a person trained to look after young children","A ___ looks after babies and toddlers at the day-care centre."],
+[2,"on hold","phr","/ɒn ˈhəʊld/","auf Eis liegen","auf Eis gelegt, auf Eis","postponed, paused","delayed until a later time","Our holiday plans are ___ until Dad's new job starts."],
+[2,"owe","v","/əʊ/","schulden","schuldig sein","need to pay back","to have to pay money back to someone","You still ___ me ten francs!"],
+[2,"patient","n","/ˈpeɪʃnt/","Patient(in)","","sick person","a person who is getting medical treatment","The doctor sees about thirty ___ every day.","patients"],
+[2,"personnel","n","/ˌpɜːsəˈnel/","Personal","Belegschaft, Mitarbeitende","staff, employees","the people who work for an organisation","Only authorised ___ may enter this room."],
+[2,"pocket money","n","/ˈpɒkɪt ˌmʌni/","Taschengeld","","allowance","money that parents give their children regularly","I save my ___ to buy a new bike."],
+[2,"previous","adj","/ˈpriːviəs/","vorherig","früher, vorig","earlier, former","happening or existing before","The ___ owner of the house left all the furniture."],
+[2,"proficient","adj","/prəˈfɪʃnt/","bewandert","kompetent, geübt, versiert, fähig","skilled, expert","able to do something very well","You need to be ___ in Excel for this job."],
+[2,"racket","n","/ˈrækɪt/","Schläger","Racket","bat with strings","a piece of equipment with strings used in tennis, badminton or squash","I forgot my tennis ___, so I borrowed one."],
+[2,"rare","adj","/reə(r)/","aussergewöhnlich","selten","unusual, uncommon","not seen or found very often","This bird is very ___ – there are only a few left."],
+[2,"rarely","adv","/ˈreəli/","selten","","seldom, hardly ever","not often","My brother ___ cleans his room."],
+[2,"reappear","v","/ˌriːəˈpɪə(r)/","wieder auftauchen","wiederauftauchen, wieder erscheinen","come back, show up again","to appear again after not being seen","The sun ___ after the storm.","reappeared"],
+[2,"recruit","v","/rɪˈkruːt/","anwerben","einstellen, rekrutieren","hire, take on","to find new people to work for a company","The hotel needs to ___ more staff for the summer."],
+[2,"redecorate","v","/ˌriːˈdekəreɪt/","renovieren","neu streichen, neu gestalten","repaint, refurbish","to paint a room or put new paper on the walls","We're going to ___ my bedroom in blue."],
+[2,"referee","n","/ˌrefəˈriː/","Schiedsrichter(in)","Schiri","umpire","the person who makes sure players follow the rules in a game","The ___ blew the whistle and the match began."],
+[2,"reference","n","/ˈrefrəns/","Zeugnis","Referenz, Empfehlungsschreiben, Arbeitszeugnis","letter of recommendation","a letter from someone who knows you, saying you are suitable for a job","My old teacher wrote me a ___ for my summer job."],
+[2,"regret","v","/rɪˈɡret/","bedauern","bereuen","be sorry about","to feel sorry about something you did or did not do","I ___ not learning to play an instrument when I was younger."],
+[2,"rural","adj","/ˈrʊərəl/","ländlich","","country, countryside","connected with the countryside, not the town","Life in ___ areas is often quieter than in cities."],
+[2,"saddle","n","/ˈsædl/","Sattel","","seat on a horse or bike","the seat you sit on when riding a horse or a bicycle","My bike ___ is too high – I can't reach the pedals."],
+[2,"sailing","n","/ˈseɪlɪŋ/","Segeln","","boating with sails","the sport of travelling on water in a boat with sails","In summer we go ___ on Lake Constance."],
+[2,"sales assistant","n","/ˈseɪlz əˌsɪstənt/","Verkäufer(in)","","shop assistant","a person who helps customers in a shop","The ___ helped me find the right size."],
+[2,"scarf","n","/skɑːf/","Schal","Halstuch","neck warmer","a long piece of cloth you wear around your neck","Wear a warm ___ – it's freezing outside."],
+[2,"screwdriver","n","/ˈskruːdraɪvə(r)/","Schraubenzieher","Schraubendreher","tool for screws","a tool for turning screws","I need a ___ to fix this loose door handle."],
+[2,"sea bed","n","/siː ˈbed/","Meeresgrund","Meeresboden","ocean floor","the ground at the bottom of the sea","Divers found an old coin on the ___."],
+[2,"sew","v","/səʊ/","nähen","","stitch","to join pieces of cloth with a needle and thread","Can you ___ this button back on my shirt?"],
+[2,"shorts","n pl","/ʃɔːts/","Shorts","kurze Hose, kurze Hosen","short trousers","trousers that end above the knees","It's so hot – I'm wearing ___ today."],
+[2,"shout","v","/ʃaʊt/","schreien","rufen, brüllen","yell, call out loudly","to say something very loudly","You don't need to ___ – I can hear you!"],
+[2,"silk","n","/sɪlk/","Seide","","fine smooth fabric","a soft, smooth cloth made from threads produced by silkworms","This expensive dress is made of ___."],
+[2,"sip","v","/sɪp/","nippen","schlürfen","drink slowly","to drink in very small amounts","She ___ her tea slowly because it was hot.","sipped"],
+[2,"sleeping bag","n","/ˈsliːpɪŋ ˌbæɡ/","Schlafsack","","warm bag for camping","a warm bag that you sleep in when camping","Don't forget your ___ for the scout camp."],
+[2,"store card","n","/ˈstɔː(r) ˌkɑːd/","Kundenkarte","","loyalty card","a card from a shop that lets you collect points or pay later","With my ___ I get 10% off at this supermarket."],
+[2,"stressful","adj","/ˈstresfl/","stressig","anstrengend, belastend","tense, demanding","making you feel worried and under pressure","Exam week is always very ___."],
+[2,"striped","adj","/straɪpt/","gestreift","","with stripes","having lines of different colours","He was wearing a blue and white ___ T-shirt."],
+[2,"suburb","n","/ˈsʌbɜːb/","Vorort","Vorstadt","outskirts","an area where people live at the edge of a city","They live in a quiet ___ of Zurich."],
+[2,"suit","n","/suːt/","Anzug","","jacket and trousers","a jacket and trousers or skirt made of the same material","He wore a dark ___ to the wedding."],
+[2,"supervise","v","/ˈsuːpəvaɪz/","beaufsichtigen","überwachen, betreuen","oversee, watch over","to be in charge of people and watch what they do","Two teachers ___ the students during the exam."],
+[2,"switch off","v","/swɪtʃ ˈɒf/","ausruhen","abschalten, sich entspannen","relax, stop thinking about work","to stop thinking about work or problems and relax","On holiday I can finally ___ and forget about school."],
+[2,"target","n","/ˈtɑːɡɪt/","Ziel","Zielvorgabe","goal, aim","a result you try to achieve","Our ___ is to raise 1,000 francs for charity."],
+[2,"tax","n","/tæks/","Steuern","Steuer","money paid to the government","money that people and companies must pay to the state","Everyone who earns money has to pay ___."],
+[2,"tent","n","/tent/","Zelt","","shelter for camping","a shelter made of cloth that you sleep in when camping","It took us an hour to put up the ___."],
+[2,"thread","n","/θred/","Faden","Garn","thin string for sewing","a long thin piece of cotton or silk used for sewing","I need some red ___ to fix my jacket."],
+[2,"tie","n","/taɪ/","Krawatte","Schlips","necktie","a long piece of cloth worn around the neck with a shirt","Boys at that school have to wear a ___."],
+[2,"time-consuming","adj","/ˈtaɪm kənˌsjuːmɪŋ/","zeitaufwendig","zeitaufwändig, zeitraubend","taking a lot of time","needing a lot of time","Writing a good essay is very ___."],
+[2,"track","v","/træk/","verfolgen","aufzeichnen, nachverfolgen","follow, monitor","to follow the progress or movement of something","This app can ___ how many steps you walk each day."],
+[2,"tracksuit","n","/ˈtræksuːt/","Trainingsanzug","","sports suit","loose, warm trousers and jacket for doing sport","He wears a ___ for football training in winter."],
+[2,"trainers","n pl","/ˈtreɪnə(r)z/","Trainingsschuhe","Turnschuhe, Sneakers, Sportschuhe","sneakers, sports shoes","shoes for doing sport","I need new ___ for running."],
+[2,"tricky","adj","/ˈtrɪki/","schwierig","knifflig, heikel","difficult, complicated","difficult to deal with","The last question in the test was really ___."],
+[2,"triplets","n pl","/ˈtrɪpləts/","Drillinge","","three babies born together","three children born to the same mother at the same time","Our neighbours just had ___ – three baby girls!"],
+[2,"underwriter","n","/ˈʌndəraɪtə(r)/","Risikoprüfer(in)","Versicherer","insurance risk assessor","a person who decides whether an insurance company should accept a risk, and at what price","The ___ decided that the old house was too risky to insure."],
+[2,"unkempt","adj","/ˌʌnˈkempt/","zerzaust","ungepflegt, verwahrlost","messy, untidy","untidy and not cared for, especially hair","After two weeks of camping, his hair was long and ___."],
+[2,"unusual","adj","/ʌnˈjuːʒuəl/","ungewöhnlich","","strange, uncommon","different from what is normal","It's ___ to see snow in May."],
+[2,"violent","adj","/ˈvaɪələnt/","gewalttätig","heftig, brutal, gewaltsam","aggressive, brutal","using force to hurt people; also: very strong","The film was too ___ for young children."],
+[2,"workforce","n","/ˈwɜːkfɔːs/","Erwerbsbevölkerung","Belegschaft, Arbeitskräfte","workers, labour force","all the people who work in a company or a country","Half of the company's ___ works part-time."],
+[2,"worried","adj","/ˈwʌrid/","beunruhigt","besorgt","anxious, concerned","unhappy because you think something bad may happen","My mum gets ___ if I don't answer my phone."]
+];
+
+
+// ---------- data ----------
+const WORDS = RAW.map((r,i)=>({id:i,part:r[0],w:r[1],pos:r[2],ipa:r[3],de:r[4],alt:r[5]||"",syn:r[6],def:r[7],gap:r[8],ans:r[9]||r[1],acc:(r[10]||"").split("|").filter(Boolean)}));
+const PARTS = {1:"Part 1",2:"Part 2"};
+function chunk(arr,size){const n=Math.max(1,Math.round(arr.length/size));const out=[];let s=0;for(let i=0;i<n;i++){const len=Math.floor(arr.length/n)+(i<arr.length%n?1:0);out.push(arr.slice(s,s+len));s+=len}return out}
+const PACKS=[];
+[1,2].forEach(p=>{chunk(WORDS.filter(w=>w.part===p),20).forEach((ws,i)=>PACKS.push({id:`p${p}-${i+1}`,part:p,no:i+1,words:ws}))});
+
+// ---------- storage ----------
+const KEY="wordlab_vocab_v1";
+let store={};
+try{store=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){store={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}}
+function st(id){return store[id]||{s:0,m:false}}
+function mark(id,ok,full){const o=st(id);if(ok){if(full)o.s=Math.min(3,o.s+1);if(o.s>=2)o.m=false}else{o.s=0;o.m=true}store[id]=o;save()}
+const mastered=ws=>ws.filter(w=>st(w.id).s>=3).length;
+const basket=()=>WORDS.filter(w=>st(w.id).m);
+
+// ---------- helpers ----------
+const $=s=>document.querySelector(s);
+const app=$("#app");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const speakIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+let voice=null,VOICES=[];
+function rankVoice(v){let r=0;const n=v.name;
+  if(/natural|neural|online/i.test(n))r+=100; if(/premium|enhanced|siri/i.test(n))r+=80; if(/google/i.test(n))r+=60;
+  if(/^en[-_]GB/i.test(v.lang))r+=20; else if(/^en[-_](US|IE|AU)/i.test(v.lang))r+=10;
+  if(/Sonia|Libby|Ryan|Maisie|Thomas|Daniel|Serena|Kate|Arthur|Martha|Jenny|Aria|Guy|Samantha/i.test(n))r+=10;
+  if(/espeak|compact|eloquence|zarvox|whisper|bad news|bells|jester|trinoids|organ|bubbles|cellos|boing|albert|fred|junior|ralph|superstar|wobble/i.test(n))r-=200;
+  return r}
+function pickVoice(){try{VOICES=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)).sort((a,b)=>rankVoice(b)-rankVoice(a));
+  let saved=null;try{saved=localStorage.getItem(KEY+"_voice")}catch(e){}
+  voice=VOICES.find(v=>v.name===saved)||VOICES[0]||null;fillVoiceSelect()}catch(e){}}
+function fillVoiceSelect(){const sel=document.getElementById("voiceSel");if(!sel)return;
+  sel.innerHTML=VOICES.length?VOICES.map(v=>`<option value="${esc(v.name)}" ${voice&&v.name===voice.name?"selected":""}>${esc(v.name)} (${esc(v.lang)})</option>`).join(""):'<option>No English voice found</option>'}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice;setTimeout(pickVoice,800)}catch(e){}
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/&/g," and "));if(voice){u.voice=voice;u.lang=voice.lang}else u.lang="en-GB";u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
+const spk=t=>`<button class="speak" title="Listen" data-say="${esc(t)}">${speakIcon}</button>`;
+document.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b){e.stopPropagation();say(b.dataset.say)}});
+
+function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,i)=>i);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]}
+function normDe(s){return s.toLowerCase().replace(/ß/g,"ss").replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/é/g,"e")
+  .replace(/[.,!?;:'"«»()]/g," ").replace(/-/g," ").replace(/\s+/g," ").trim()
+  .replace(/^(der|die|das|ein|eine|to) /,"").replace(/^sich /,"").replace(/\s/g,"")}
+function normEn(s){return s.toLowerCase().replace(/&/g," and ").replace(/[’']/g,"'").replace(/[.,!?;:"()]/g," ").replace(/-/g," ").replace(/\s+/g," ").trim()
+  .replace(/^(to|a|an|the) /,"").replace(/\s/g,"")}
+function expandParens(s){const m=s.match(/\(([^)]*)\)/);if(!m)return [s];return [...expandParens(s.replace(m[0],m[1])),...expandParens(s.replace(m[0],""))]}
+function expandSlash(s){const toks=s.trim().split(/\s+/);let out=[""];toks.forEach(t=>{const alts=t.split("/");const n=[];out.forEach(o=>alts.forEach(a=>n.push((o?o+" ":"")+a)));out=n});return out}
+function deVariants(w){const items=(w.de+", "+w.alt).split(",").map(x=>x.trim()).filter(Boolean);const v=new Set();items.forEach(it=>expandParens(it).forEach(p=>expandSlash(p).forEach(x=>v.add(normDe(x)))));return [...v].filter(Boolean)}
+function enVariants(w){const v=new Set([w.w,w.w.replace(/^be /,""),w.ans]);return [...v].map(normEn)}
+const DE_INDEX={};WORDS.forEach(w=>{const k=normDe(w.de);(DE_INDEX[k]=DE_INDEX[k]||[]).push(w)});
+
+// ---------- state ----------
+let S={screen:"home",part:1,pack:null,level:"easy"};
+try{const l=localStorage.getItem(KEY+"_level");if(l)S.level=l}catch(e){}
+
+function renderStats(){const m=mastered(WORDS);$("#stats").innerHTML=`<b>${m}</b> / ${WORDS.length} words mastered<br><b>${basket().length}</b> in your mistakes basket`}
+$("#home").onclick=()=>go("home");
+fillVoiceSelect();
+$("#voiceSel").onchange=e=>{voice=VOICES.find(v=>v.name===e.target.value)||voice;try{localStorage.setItem(KEY+"_voice",voice.name)}catch(err){}say("Welcome to Word Lab.")};
+$("#voiceTest").onclick=()=>say("Welcome to Word Lab. Let's practise some vocabulary.");
+$("#reset").onclick=()=>{if(window.confirm("Delete all your progress in this browser?")){store={};save();go("home")}};
+function go(screen,extra){Object.assign(S,{screen},extra||{});renderStats();window.scrollTo(0,0);({home:renderHome,modes:renderModes,list:renderList}[screen]||renderHome)()}
+
+// ---------- home ----------
+function renderHome(){
+  const packs=PACKS.filter(p=>p.part===S.part);const b=basket();
+  app.innerHTML=`<div class="panel">
+   <h2>Choose a pack</h2><p class="sub">Each pack has about 20 words. Start with the flashcards, then test yourself.</p>
+   <div class="tabs">${[1,2].map(p=>`<button class="tab ${S.part===p?"on":""}" data-part="${p}">${PARTS[p]} · ${WORDS.filter(w=>w.part===p).length} words</button>`).join("")}
+     <button class="tab" data-allpart>All words of ${PARTS[S.part]}</button></div>
+   <div class="grid">
+    ${packs.map(p=>{const m=mastered(p.words);return `<button class="pack" data-pack="${p.id}">
+      <div class="no">Pack ${p.no}</div><div class="range">${esc(p.words[0].w)} – ${esc(p.words[p.words.length-1].w)}</div>
+      <div class="bar"><i style="width:${Math.round(m/p.words.length*100)}%"></i></div>
+      <div class="meta"><span>${p.words.length} words</span><span>${m} mastered</span></div></button>`}).join("")}
+    <button class="pack basket" data-basket ${b.length?"":"disabled"}>
+      <div class="no">Mistakes basket</div><div class="range">${b.length?b.length+" word"+(b.length>1?"s":"")+" to repeat":"Empty – well done!"}</div>
+      <div class="meta"><span>Words you got wrong</span><span>${b.length?"Practise now →":""}</span></div></button>
+   </div></div>`;
+  app.querySelectorAll("[data-part]").forEach(x=>x.onclick=()=>go("home",{part:+x.dataset.part}));
+  app.querySelector("[data-allpart]").onclick=()=>{const ws=WORDS.filter(w=>w.part===S.part);go("modes",{pack:{id:"all"+S.part,title:`${PARTS[S.part]} – all words`,words:ws}})};
+  app.querySelectorAll("[data-pack]").forEach(x=>x.onclick=()=>{const p=PACKS.find(q=>q.id===x.dataset.pack);go("modes",{pack:{id:p.id,title:`${PARTS[p.part]} · Pack ${p.no}`,words:p.words}})});
+  const bb=app.querySelector("[data-basket]");if(b.length)bb.onclick=()=>go("modes",{pack:{id:"basket",title:"Mistakes basket",words:basket(),isBasket:true}});
+}
+
+// ---------- modes ----------
+const MODES=[
+ {k:"flash",tag:"LEARN",t:"Flashcards",d:"Look at the word, flip the card, check what you know."},
+ {k:"ende",tag:"EN → DE",t:"English to German",d:"Translate the English word into German."},
+ {k:"deen",tag:"DE → EN",t:"German to English",d:"Translate the German word into English."},
+ {k:"syn",tag:"SYNONYM",t:"Synonyms",d:"Read a synonym or short explanation – find the word."},
+ {k:"def",tag:"DEFINITION",t:"Definitions",d:"Read the definition – which word is it?"},
+ {k:"gap",tag:"GAP FILL",t:"Fill the gap",d:"Complete the sentence with the right word in the right form."},
+ {k:"mix",tag:"TEST",t:"Mixed test",d:"All task types mixed. Can you get 100%?"}
+];
+function renderModes(){
+  const P=S.pack;
+  app.innerHTML=`<div class="panel"><button class="back" id="bk">← All packs</button>
+   <h2>${esc(P.title)}</h2>
+   <p class="sub">${P.words.length} words: ${esc(P.words.slice(0,6).map(w=>w.w).join(", "))}${P.words.length>6?" …":""} · <button class="linkbtn" id="showlist">Show word list</button></p>
+   <div class="level"><button data-lv="easy" class="${S.level==="easy"?"on":""}">Easy · multiple choice</button><button data-lv="pro" class="${S.level==="pro"?"on":""}">Pro · type the answer</button></div>
+   <div class="modes">${MODES.map(m=>`<button class="mode ${m.k==="mix"?"test":""}" data-mode="${m.k}"><div class="tag">${m.tag}</div><b>${m.t}</b><span>${m.d}</span></button>`).join("")}</div></div>`;
+  $("#bk").onclick=()=>go("home");
+  $("#showlist").onclick=()=>go("list");
+  app.querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>{S.level=b.dataset.lv;try{localStorage.setItem(KEY+"_level",S.level)}catch(e){}renderModes()});
+  app.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>b.dataset.mode==="flash"?startFlash():startQuiz(b.dataset.mode));
+}
+
+// ---------- word list ----------
+function filledGap(w,hl){return esc(w.gap).replace("___",hl?`<mark>${esc(w.ans)}</mark>`:esc(w.ans))}
+function renderList(){
+  const P=S.pack;
+  app.innerHTML=`<div class="panel"><button class="back" id="bk">← Back</button><h2>Word list · ${esc(P.title)}</h2>
+   <div class="toggle"><label><input type="checkbox" id="hideDe"> Hide German (test yourself)</label></div>
+   <div class="tablewrap"><table><thead><tr><th>Word</th><th>German</th><th>Synonym / explanation</th><th>Definition</th><th>Example</th></tr></thead><tbody>
+   ${P.words.map(w=>`<tr><td class="w">${esc(w.w)} ${spk(w.w)}<br><span class="ipa">${esc(w.ipa)}</span> <span class="pos">${esc(w.pos)}</span></td><td class="de">${esc(w.de)}</td><td>${esc(w.syn)}</td><td>${esc(w.def)}</td><td>${filledGap(w,true)}</td></tr>`).join("")}
+   </tbody></table></div></div>`;
+  $("#bk").onclick=()=>go("modes");
+  $("#hideDe").onchange=e=>app.querySelectorAll("td.de").forEach(td=>td.style.color=e.target.checked?"transparent":"");
+}
+
+// ---------- flashcards ----------
+function startFlash(){
+  let deck=shuffle(S.pack.words),i=0,known=0,dir="en";
+  function draw(){
+    if(i>=deck.length){app.innerHTML=`<div class="panel"><h2>Deck finished!</h2><p class="sub">You knew ${known} card${known===1?"":"s"} at first go. Ready to test yourself?</p>
+      <div class="row"><button class="btn" id="again">Flashcards again</button><button class="btn y" id="test">Start a test</button><button class="btn light" id="bk">Back</button></div></div>`;
+      $("#again").onclick=startFlash;$("#test").onclick=()=>go("modes");$("#bk").onclick=()=>go("modes");return}
+    const w=deck[i];
+    const front=dir==="en"?`<div class="big">${esc(w.w)}</div><div class="ipa" style="margin-top:8px">${esc(w.ipa)} <span class="pos">${esc(w.pos)}</span> ${spk(w.w)}</div>`:`<div class="big">${esc(w.de)}</div>`;
+    app.innerHTML=`<div class="panel"><div class="qtop"><button class="back" id="bk" style="margin:0">← Back</button><div class="bar"><i style="width:${i/deck.length*100}%"></i></div><span>${i+1} / ${deck.length}</span></div>
+      <div class="toggle">Front side: <button class="tab ${dir==="en"?"on":""}" data-dir="en">English</button><button class="tab ${dir==="de"?"on":""}" data-dir="de">German</button></div>
+      <div class="flash"><div class="fcard" id="fc"><div class="face">${front}<div class="tap">Tap the card to flip it</div></div>
+        <div class="face backside"><div style="font-family:var(--serif);font-size:28px;margin-bottom:12px">${esc(w.w)} ${spk(w.w)}</div>
+          <dl class="kv"><dt>German</dt><dd>${esc(w.de)}${w.alt?` <span class="ipa">(also: ${esc(w.alt)})</span>`:""}</dd><dt>Synonym</dt><dd>${esc(w.syn)}</dd><dt>Definition</dt><dd>${esc(w.def)}</dd><dt>Example</dt><dd>${filledGap(w,true)}</dd></dl></div></div></div>
+      <div class="row" style="justify-content:center"><button class="btn light" id="no">↺ Again later</button><button class="btn" id="yes">✓ I knew it</button></div></div>`;
+    $("#fc").onclick=()=>$("#fc").classList.toggle("flip");
+    $("#bk").onclick=()=>go("modes");
+    app.querySelectorAll("[data-dir]").forEach(b=>b.onclick=()=>{dir=b.dataset.dir;draw()});
+    $("#yes").onclick=()=>{if(!w._seen)known++;i++;draw()};
+    $("#no").onclick=()=>{w._seen=true;deck.push(w);i++;draw()};
+  }
+  deck.forEach(w=>delete w._seen);draw();
+}
+
+// ---------- quiz ----------
+const KIND_LABEL={ende:"English → German",deen:"German → English",syn:"Find the word · synonym",def:"Find the word · definition",gap:"Fill the gap"};
+function makeQ(w,kind){
+  const q={w,kind};
+  if(kind==="ende"){q.html=`<div class="prompt">${esc(w.w)}<span class="pos">${esc(w.pos)}</span>${spk(w.w)}</div><div class="ipa">${esc(w.ipa)}</div>`;q.solution=w.de;q.lang="de"}
+  if(kind==="deen"){q.html=`<div class="prompt">${esc(w.de)}</div><div class="ipa">Word type: ${esc(w.pos)}</div>`;q.solution=w.w;q.lang="en"}
+  if(kind==="syn"){q.html=`<div class="prompt long">“${esc(w.syn)}”<span class="pos">${esc(w.pos)}</span></div>`;q.solution=w.w;q.lang="en"}
+  if(kind==="def"){q.html=`<div class="prompt long">${esc(w.def)}<span class="pos">${esc(w.pos)}</span></div>`;q.solution=w.w;q.lang="en"}
+  if(kind==="gap"){q.html=`<div class="prompt long">${esc(w.gap).replace("___",'<span class="gapline">?</span>')}</div>${w.ans!==w.w?`<div class="ipa">Careful: you may need to change the form of the word.</div>`:""}`;q.solution=w.ans;q.lang="en"}
+  return q;
+}
+function optionsFor(q,pool){
+  const w=q.w;const label=x=>q.lang==="de"?x.de:x.w;
+  let cands=pool.filter(x=>x.id!==w.id&&label(x)!==label(w)&&!(q.lang==="en"&&q.kind==="deen"&&x.de===w.de));
+  if(cands.length<3)cands=WORDS.filter(x=>x.id!==w.id&&label(x)!==label(w));
+  const same=shuffle(cands.filter(x=>x.pos===w.pos)),other=shuffle(cands.filter(x=>x.pos!==w.pos));
+  const ds=[...same,...other].slice(0,3);
+  return shuffle([w,...ds]).map(x=>({w:x,label:label(x)}));
+}
+function check(q,input){
+  const w=q.w;
+  if(q.lang==="de"){const n=normDe(input);const vs=deVariants(w);if(vs.includes(n))return {ok:true};
+    const near=vs.find(v=>lev(v,n)<=(v.length>=9?2:1)&&v.length>=4);if(near)return {ok:true,typo:true};return {ok:false}}
+  const n=normEn(input);let acc;
+  if(q.kind==="gap")acc=[w.ans,...w.acc].map(normEn);
+  else if(q.kind==="deen"){acc=[];(DE_INDEX[normDe(w.de)]||[w]).forEach(x=>acc.push(...enVariants(x)))}
+  else acc=enVariants(w);
+  if(acc.includes(n))return {ok:true};
+  if(acc.some(a=>lev(a,n)<=1&&a.length>=4))return {ok:false,close:true};
+  return {ok:false};
+}
+function startQuiz(mode){
+  const P=S.pack;
+  const words=shuffle(P.words).slice(0,P.isBasket?20:P.words.length);
+  const kinds=["ende","deen","syn","def","gap"];
+  let queue=words.map(w=>makeQ(w,mode==="mix"?pick(kinds):mode));
+  let idx=0,first=0,firstTotal=queue.length,missed=[],retried=new Set();
+  function draw(){
+    if(idx>=queue.length)return result();
+    const q=queue[idx];const isRetry=retried.has(q.w.id)&&q.retry;
+    let hintUsed=false,done=false;
+    const easy=S.level==="easy";
+    app.innerHTML=`<div class="panel">
+      <div class="qtop"><button class="back" id="bk" style="margin:0">← Stop</button><div class="bar"><i style="width:${Math.min(100,idx/queue.length*100)}%"></i></div><span>${Math.min(idx+1,queue.length)} / ${queue.length}</span></div>
+      <div class="kind">${KIND_LABEL[q.kind]}${isRetry?" · second try":""}</div>
+      ${q.html}
+      ${easy?`<div class="opts" id="opts"></div>`:`<form class="answer" id="f" autocomplete="off"><input id="inp" placeholder="${q.lang==="de"?"Type the German word…":"Type the English word…"}" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn">Check</button><button type="button" class="btn light" id="hint">Hint</button></form><div class="hintline" id="hl"></div>`}
+      <div class="fb" id="fb"></div>
+      <div class="nextrow" id="nr" style="display:none"><span id="override"></span><button class="btn" id="next">Next →</button></div></div>`;
+    $("#bk").onclick=()=>go("modes");
+    function finish(res,given){
+      if(done)return;done=true;
+      const w=q.w;
+      if(!q.retry){if(res.ok)first++;else missed.push(w)}
+      mark(w.id,res.ok,res.ok&&!hintUsed&&!easy);
+      if(easy&&res.ok)mark(w.id,true,false);
+      if(!res.ok&&!q.retry){const r=makeQ(w,q.kind);r.retry=true;retried.add(w.id);queue.push(r)}
+      const fb=$("#fb");
+      const extra=`<div class="detail"><em>${esc(w.w)}</em> ${esc(w.ipa)} = ${esc(w.de)}${q.kind==="gap"?`<br>${filledGap(w,false)}`:""}${q.lang==="de"&&w.alt?`<br>Also correct: ${esc(w.alt)}`:""}</div>`;
+      if(res.ok){fb.className="fb ok";fb.innerHTML=`<div class="head">${res.typo?"Correct – but watch the spelling: "+esc(q.solution):pick(["Correct!","Well done!","Great!","Spot on!","Exactly!"])}</div>${extra}`}
+      else{fb.className="fb no";fb.innerHTML=`<div class="head">${res.close?"So close – check the spelling! ":"Not quite. "}The answer is: ${esc(q.solution)}</div>${given?`<div class="detail">You wrote: ${esc(given)}</div>`:""}${extra}`;
+        if(given)$("#override").innerHTML=`<button class="linkbtn" id="ovr">My answer was right, too</button>`}
+      $("#nr").style.display="flex";
+      const ovr=$("#ovr");if(ovr)ovr.onclick=()=>{if(!q.retry){first++;missed=missed.filter(x=>x.id!==w.id)}queue=queue.filter(x=>!(x.retry&&x.w.id===w.id));const o=st(w.id);o.m=false;store[w.id]=o;save();fb.className="fb ok";fb.querySelector(".head").textContent="OK – counted as correct.";ovr.remove()};
+      $("#next").onclick=()=>{idx++;draw()};$("#next").focus();
+      if(q.lang==="en"||q.kind==="ende")say(w.w);
+    }
+    if(easy){
+      const opts=optionsFor(q,P.isBasket?WORDS.filter(x=>x.part===q.w.part):P.words);
+      const box=$("#opts");
+      box.innerHTML=opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="k">${i+1}</span>${esc(o.label)}</button>`).join("");
+      box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+        if(done)return;const o=opts[+b.dataset.i];const ok=o.w.id===q.w.id;
+        box.querySelectorAll(".opt").forEach((x,i)=>{x.disabled=true;if(opts[i].w.id===q.w.id)x.classList.add("right")});
+        if(!ok)b.classList.add("wrong");finish({ok},null)});
+    }else{
+      const inp=$("#inp");inp.focus();
+      $("#f").onsubmit=e=>{e.preventDefault();if(done){idx++;draw();return}const v=inp.value.trim();if(!v)return;inp.disabled=true;finish(check(q,v),v)};
+      $("#hint").onclick=()=>{hintUsed=true;const s=q.solution;$("#hl").innerHTML=`Hint: <code>${esc(s.split("").map((c,i)=>i===0||c===" "||c==="-"?c:"_").join(""))}</code> (${s.replace(/[\s-]/g,"").length} letters)`;inp.focus()};
+    }
+  }
+  function onKey(e){
+    if(S.screen!=="modes"||!document.getElementById("fb"))return document.removeEventListener("keydown",onKey);
+    const nr=$("#nr");
+    if(nr&&nr.style.display==="flex"&&e.key==="Enter"&&document.activeElement.id!=="next"){e.preventDefault();idx++;draw();return}
+    if(S.level==="easy"&&/^[1-4]$/.test(e.key)){const b=document.querySelector(`.opt[data-i="${+e.key-1}"]`);if(b&&!b.disabled)b.click()}
+  }
+  document.addEventListener("keydown",onKey);
+  function result(){
+    document.removeEventListener("keydown",onKey);
+    const pct=Math.round(first/firstTotal*100);renderStats();
+    const msg=pct===100?"Perfect! 🎉":pct>=80?"Very good!":pct>=60?"Good work – keep practising.":"Keep going – practise the missed words.";
+    app.innerHTML=`<div class="panel"><div class="kind">${mode==="mix"?"Mixed test":KIND_LABEL[mode]} · ${esc(P.title)}</div>
+      <div class="score">${pct}%</div><p class="sub">${first} of ${firstTotal} correct at the first try. ${msg}</p>
+      <div class="row"><button class="btn" id="again">Try again</button>${missed.length?`<button class="btn y" id="bask">Practise mistakes basket</button>`:""}<button class="btn light" id="bk">Choose another mode</button></div>
+      ${missed.length?`<div class="missed"><b>Words to repeat:</b><ul>${missed.map(w=>`<li><b>${esc(w.w)}</b> – ${esc(w.de)} <span class="ipa">· ${esc(w.syn)}</span></li>`).join("")}</ul></div>`:""}</div>`;
+    $("#again").onclick=()=>startQuiz(mode);$("#bk").onclick=()=>go("modes");
+    const b=$("#bask");if(b)b.onclick=()=>go("modes",{pack:{id:"basket",title:"Mistakes basket",words:basket(),isBasket:true}});
+  }
+  draw();
+}
+
+go("home");
+</script>
+</body>
+</html>
