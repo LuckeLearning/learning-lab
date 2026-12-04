@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Operation 42 · Training für die 2. Runde der Mathematik-Olympiade</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --bg:#0E1013;--panel:#15181D;--panel2:#1B1F26;--line:#2A2F38;--ink:#ECEFF4;--mute:#8C95A5;
+  --base:#9BE36B;--geo:#5CE1E6;--zt:#F5D547;--kombi:#FF6B5B;--probe:#C59BFF;--log:#FFA94D;
+  --ok:#9BE36B;--bad:#FF6B5B;
+  --sans:"Space Grotesk",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:32px 32px}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+.mono{font-family:var(--mono)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+
+/* Top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(14,16,19,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:18px;height:62px}
+.brand{font:700 18px var(--mono);letter-spacing:.04em;text-decoration:none;white-space:nowrap}
+.brand b{color:var(--base)}
+.xp{flex:1;display:flex;align-items:center;gap:12px;min-width:0}
+.xp .bar{flex:1;height:8px;background:var(--panel2);border:1px solid var(--line);max-width:320px}
+.xp .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--geo),var(--zt),var(--kombi));transition:width .5s}
+.xp .lvl{font:12px var(--mono);color:var(--mute);white-space:nowrap}
+.xp .lvl strong{color:var(--ink)}
+.toplink{font:13px var(--mono);color:var(--mute);text-decoration:none;border:1px solid var(--line);padding:6px 10px}
+.toplink:hover{color:var(--ink);border-color:var(--mute)}
+
+/* Hero */
+.hero{position:relative;padding:72px 0 56px;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero svg.deco{position:absolute;right:-60px;top:10px;width:560px;max-width:70vw;opacity:.55;pointer-events:none}
+.deco .d{fill:none;stroke-width:1.4;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 3.5s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.kicker{font:13px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--base)}
+h1{font:700 clamp(46px,8vw,92px)/.95 var(--sans);margin:14px 0 18px;letter-spacing:-.02em}
+h1 span{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.lead{max-width:600px;font-size:19px;color:#C9CFD9}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.stat{border:1px solid var(--line);background:var(--panel);padding:12px 16px;min-width:150px}
+.stat b{display:block;font:700 30px var(--mono)}
+.stat span{font:12px var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.08em}
+.quote{margin-top:26px;font:15px var(--mono);color:var(--zt);min-height:24px}
+
+/* Module grid */
+.sec{padding:52px 0}
+.sec h2{font:700 30px var(--sans);margin:0 0 8px}
+.sec .sub{color:var(--mute);margin:0 0 26px;max-width:680px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.mod{position:relative;display:block;text-decoration:none;background:var(--panel);border:1px solid var(--line);padding:22px 20px 20px;transition:transform .15s,border-color .15s}
+.mod:hover{transform:translate(-3px,-3px);border-color:var(--c);box-shadow:6px 6px 0 var(--c)}
+.mod .tag{font:12px var(--mono);color:var(--c);letter-spacing:.1em}
+.mod h3{font:700 24px var(--sans);margin:8px 0 6px}
+.mod p{margin:0 0 16px;color:var(--mute);font-size:15px}
+.mod .mbar{height:4px;background:var(--panel2)}
+.mod .mbar i{display:block;height:100%;background:var(--c)}
+.mod .mcount{font:12px var(--mono);color:var(--mute);margin-top:8px}
+.mod .glyph{position:absolute;right:16px;top:14px;font:700 34px var(--mono);color:var(--c);opacity:.85}
+
+/* Module page */
+.mhead{padding:44px 0 30px;border-bottom:1px solid var(--line)}
+.mhead .tag{font:13px var(--mono);color:var(--c);letter-spacing:.12em}
+.mhead h1{font-size:clamp(38px,6vw,64px);margin:10px 0 12px}
+.mhead p{max-width:700px;color:#C9CFD9;margin:0}
+.layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:40px;padding:34px 0 80px}
+.side{position:sticky;top:84px;align-self:start;display:flex;flex-direction:column;gap:4px}
+.side a{font:13px var(--mono);color:var(--mute);text-decoration:none;padding:7px 10px;border-left:2px solid var(--line)}
+.side a:hover{color:var(--ink);border-color:var(--c)}
+.content{min-width:0}
+.block{margin-bottom:54px;scroll-margin-top:84px}
+.block>h2{font:700 26px var(--sans);margin:0 0 6px;display:flex;align-items:baseline;gap:12px}
+.block>h2 .n{font:13px var(--mono);color:var(--c)}
+.block>.intro{color:var(--mute);margin:0 0 20px}
+
+/* Flip cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{perspective:1000px;height:240px;cursor:pointer}
+.card .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.card.on .in{transform:rotateY(180deg)}
+.card .f,.card .b{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;overflow:auto}
+.card .f{background:var(--panel)}
+.card .f h4{font:700 19px var(--sans);margin:6px 0 10px}
+.card .f small{font:11px var(--mono);color:var(--c);letter-spacing:.1em;text-transform:uppercase}
+.card .f p{margin:0;color:var(--mute);font-size:14px}
+.card .f .hint{margin-top:auto;font:11px var(--mono);color:var(--mute)}
+.card .b{background:var(--panel2);transform:rotateY(180deg);font-size:14.5px;border-color:var(--c)}
+.card .b .alt{margin-top:auto;padding-top:8px;font:11.5px var(--mono);color:var(--c)}
+
+/* Method steps */
+.steps{counter-reset:s;display:grid;gap:10px}
+.step{display:grid;grid-template-columns:54px 1fr;border:1px solid var(--line);background:var(--panel)}
+.step:before{counter-increment:s;content:counter(s,decimal-leading-zero);font:700 20px var(--mono);color:var(--c);display:flex;align-items:center;justify-content:center;border-right:1px solid var(--line)}
+.step div{padding:13px 16px}
+.step b{display:block;margin-bottom:2px}
+.warn{margin-top:14px;border:1px dashed var(--kombi);padding:12px 16px;font-size:15px}
+.warn b{color:var(--kombi)}
+
+/* Tasks */
+.task{background:var(--panel);border:1px solid var(--line);margin-bottom:16px}
+.task.done{border-color:var(--ok)}
+.task .th{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);font:13px var(--mono)}
+.task .th .id{color:var(--c)}
+.task .th .lvl{color:var(--mute)}
+.task .th .xpv{margin-left:auto;color:var(--mute)}
+.task.done .th .xpv{color:var(--ok)}
+.task .tb{padding:18px 20px}
+.task .q{margin:0 0 14px}
+.task .fig{float:right;width:240px;max-width:42%;margin:0 0 10px 16px;border:1px solid var(--line);background:#0B0D10}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;clear:both}
+input[type=text],input[type=number],input[type=date],textarea,select{font:16px var(--mono);background:#0B0D10;color:var(--ink);border:1px solid var(--line);padding:9px 12px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--c,var(--base))}
+input.right{border-color:var(--ok)}input.wrong{border-color:var(--bad)}
+.btn{background:var(--ink);color:var(--bg);border:0;padding:10px 16px;font:700 14px var(--mono);letter-spacing:.03em}
+.btn:hover{background:var(--c,var(--base))}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--ink)}
+.fb{margin-top:12px;font:14px var(--mono);min-height:0}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.hints .h{display:none;margin-top:10px;border-left:3px solid var(--zt);padding:6px 12px;background:rgba(245,213,71,.06);font-size:15px}
+.hints .h.show{display:block}
+.sol{display:none;margin-top:14px;border:1px solid var(--ok);padding:14px 16px;background:rgba(155,227,107,.05);font-size:15.5px}
+.sol.show{display:block}
+.sol h5{margin:0 0 6px;font:700 12px var(--mono);color:var(--ok);letter-spacing:.1em;text-transform:uppercase}
+.mc label{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);padding:9px 12px;margin-bottom:8px;cursor:pointer;background:#0B0D10}
+.mc label:hover{border-color:var(--mute)}
+.mc input{margin-top:5px;accent-color:var(--c)}
+.order li{display:flex;gap:10px;align-items:center;border:1px solid var(--line);background:#0B0D10;padding:8px 10px;margin-bottom:6px;list-style:none}
+.order ol{padding:0;margin:0 0 6px}
+.order li span{flex:1}
+.order li button{background:var(--panel2);color:var(--ink);border:1px solid var(--line);width:32px;height:30px}
+.order li.right{border-color:var(--ok)}.order li.wrong{border-color:var(--bad)}
+
+/* Alt problems */
+.alt{display:grid;gap:8px}
+.altrow{display:grid;grid-template-columns:28px 110px 1fr;gap:12px;align-items:center;border:1px solid var(--line);background:var(--panel);padding:10px 14px;cursor:pointer}
+.altrow .box{width:20px;height:20px;border:1.5px solid var(--mute)}
+.altrow.on .box{background:var(--c);border-color:var(--c)}
+.altrow.on{border-color:var(--c)}
+.altrow .who{font:700 14px var(--mono);color:var(--c)}
+.altrow .tip{font-size:15px;color:#C9CFD9}
+.src{font:13px var(--mono);color:var(--mute);margin-top:12px}
+
+/* Basislager */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.panel{background:var(--panel);border:1px solid var(--line);padding:20px}
+.panel h3{margin:0 0 10px;font:700 19px var(--sans)}
+.big{font:700 64px/1 var(--mono);color:var(--base)}
+.plan .pi{display:grid;grid-template-columns:28px 120px 1fr;gap:12px;align-items:start;border-bottom:1px solid var(--line);padding:11px 4px;cursor:pointer}
+.plan .pi:last-child{border-bottom:0}
+.plan .pi .box{width:20px;height:20px;border:1.5px solid var(--mute);margin-top:3px}
+.plan .pi.on .box{background:var(--base);border-color:var(--base)}
+.plan .pi.on .what{opacity:.55}
+.plan .when{font:700 13px var(--mono);color:var(--base);padding-top:2px}
+.plan .what b{display:block}
+.plan .what span{color:var(--mute);font-size:15px}
+.tl{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line)}
+.tl div{padding:14px;border-right:1px solid var(--line);background:var(--panel)}
+.tl div:last-child{border-right:0}
+.tl b{font:700 14px var(--mono);color:var(--base);display:block}
+.tl span{font-size:14.5px}
+
+/* Probe */
+.exams{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.exam{background:var(--panel);border:1px solid var(--line);padding:18px}
+.exam.done{border-color:var(--probe)}
+.exam h3{margin:0;font:700 22px var(--mono)}
+.exam small{color:var(--mute);font:12px var(--mono)}
+.exam .sc{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:14px 0}
+.exam .sc label{font:11px var(--mono);color:var(--mute);text-align:center}
+.exam .sc input{width:100%;padding:7px 2px;text-align:center}
+.exam .tot{font:700 26px var(--mono)}
+.timer{display:flex;flex-wrap:wrap;align-items:center;gap:16px;background:var(--panel);border:1px solid var(--probe);padding:18px 20px;margin-bottom:20px}
+.timer .clock{font:700 52px/1 var(--mono);color:var(--probe);min-width:250px}
+.timer .lbl{font:12px var(--mono);color:var(--mute)}
+
+/* Log */
+.logform{display:grid;grid-template-columns:150px 1fr 1fr auto;gap:10px}
+table.log{width:100%;border-collapse:collapse;margin-top:18px}
+table.log th,table.log td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top;font-size:15px}
+table.log th{font:12px var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.08em;background:var(--panel)}
+table.log td:first-child{font-family:var(--mono);color:var(--log);white-space:nowrap}
+table.log button{background:none;border:0;color:var(--mute)}
+
+/* Toast & confetti */
+.toast{opacity:0;position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--bg);font:700 14px var(--mono);padding:12px 18px;transition:transform .3s;z-index:50}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.conf{position:fixed;width:8px;height:8px;z-index:60;pointer-events:none;animation:fall 1.1s ease-out forwards}
+@keyframes fall{to{transform:translate(var(--dx),var(--dy)) rotate(540deg);opacity:0}}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mute);font:13px var(--mono)}
+footer textarea{width:100%;height:70px;margin:8px 0;font-size:12px}
+
+@media (max-width:860px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:0}
+  .side{position:static;flex-direction:row;flex-wrap:wrap;margin-bottom:24px}
+  .side a{border-left:0;border-bottom:2px solid var(--line)}
+  .split,.exams{grid-template-columns:1fr}
+  .tl{grid-template-columns:1fr 1fr}
+  .logform{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .toplink{display:none}
+  .task .fig{float:none;width:100%;max-width:100%;margin:0 0 12px}
+  .plan .pi{grid-template-columns:28px 1fr}.plan .when{grid-column:2}.plan .what{grid-column:2}
+  .altrow{grid-template-columns:28px 1fr}.altrow .tip{grid-column:2}
+  .timer .clock{font-size:40px;min-width:0}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#/">OPERATION&nbsp;<b>42</b></a>
+  <div class="xp"><div class="bar"><i id="xpbar"></i></div><div class="lvl"><strong id="lvlname">–</strong> · <span id="xpnum">0</span> XP</div></div>
+  <a class="toplink" href="#/basis">Basislager</a>
+</div></header>
+<main id="app"></main>
+<footer><div class="wrap">
+  <div>Dein Fortschritt wird in diesem Browser gespeichert. Für ein anderes Gerät: Code kopieren und dort einfügen.</div>
+  <textarea id="code" placeholder="Fortschrittscode"></textarea>
+  <button class="btn ghost" id="exp">Code erzeugen</button>
+  <button class="btn ghost" id="imp">Code laden</button>
+  <button class="btn ghost" id="rst">Alles zurücksetzen</button>
+  <p>Eigene Übungen des LuckeLearningHub. Die Altaufgaben werden nur mit Jahr und Nummer genannt; die Originale stehen auf der offiziellen Webseite der Schweizer Mathematik-Olympiade.</p>
+</div></footer>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= Konfiguration ================= */
+const OFFICIAL_URL = 'https://mathematical.olympiad.ch';
+const DEFAULT_EXAM = '2026-12-12';
+
+/* ================= Zustand ================= */
+const KEY = 'op42-v1';
+let state;
+function fresh(){return {solved:{},alt:{},plan:{},exams:{},log:[],examDate:DEFAULT_EXAM,timer:{start:null,elapsed:0},last:'#/'};}
+try{state = JSON.parse(localStorage.getItem(KEY)) || fresh();}catch(e){state = fresh();}
+state = Object.assign(fresh(), state);
+function save(){try{localStorage.setItem(KEY, JSON.stringify(state));}catch(e){}}
+
+/* ================= Inhalte ================= */
+const LEVELS = [[0,'Skizzen-Zeichner'],[60,'Winkeljäger'],[140,'Fallunterscheider'],[240,'Beweis-Architekt'],[340,'Olympionike']];
+const QUOTES = [
+  'Jeder Punkt zählt: Eine richtige Behauptung kann schon 1 von 7 Punkten bringen.',
+  'Grosse Skizze, zweite Skizze, dann erst rechnen.',
+  'Kleine Fälle zuerst. Das Muster kommt von allein.',
+  'p = 2 separat behandeln. Immer.',
+  'Steckst du fest? Schreib auf, was du weisst. Das sind Teilpunkte.',
+  '42 Punkte sind das Maximum. Jeder Schritt bringt dich näher.',
+  'Parallel? Senkrecht? Such das Sehnenviereck.',
+  'Die Probe am Schluss kostet zwei Minuten und rettet einen Punkt.'
+];
+
+const MODS = {
+ geo:{name:'Geometrie',short:'G',c:'var(--geo)',glyph:'∠',
+  desc:'Winkeljagd, Sehnenvierecke, Tangenten und Inkreis: die Werkzeuge, mit denen fast jede G-Aufgabe der 2. Runde fällt.',
+  cards:[
+   ['Sehnenviereck','Vier Punkte auf einem Kreis',String.raw`Gegenüberliegende Winkel ergänzen sich zu \(180^\circ\). Umgekehrt: Gilt das, liegen die vier Punkte auf einem Kreis.`,'2026 G1 · 2025 G1 · 2021 G1'],
+   ['Peripheriewinkel','Gleiche Sehne, gleicher Bogen',String.raw`Alle Peripheriewinkel über derselben Sehne (auf derselben Seite) sind gleich gross. Der Zentriwinkel ist doppelt so gross: \(\angle AOB = 2\angle ACB\).`,'2026 G1 · 2026 G2'],
+   ['Sehnen-Tangenten-Winkel','Eine Tangente kommt vor',String.raw`Der Winkel zwischen Tangente in \(A\) und Sehne \(AB\) ist gleich dem Peripheriewinkel über \(AB\) auf der anderen Seite.`,'2025 G1 · 2025 G2 · 2024 G1'],
+   ['Parallel über Winkel','«Zeige, dass … parallel ist»','Parallelität über gleiche Stufen- oder Wechselwinkel zeigen. Meist braucht man dafür ein Sehnenviereck als Zwischenschritt.','2026 G1 · 2025 G1 · 2023 G1'],
+   ['Inkreis','Inkreis, Winkelhalbierende',String.raw`Berührstrecken von einer Ecke aus sind gleich lang. Für den Inkreismittelpunkt gilt \(\angle BIC = 90^\circ + \tfrac{\alpha}{2}\).`,'2026 G2 · 2025 G2'],
+   ['Potenz eines Punktes','Zwei Kreise, gemeinsame Sehne',String.raw`Für Sekanten durch \(P\): \(PA\cdot PB = PC\cdot PD\). Die gemeinsame Sehne zweier Kreise liegt auf ihrer Potenzlinie.`,'2022 G2 · 2021 G2']
+  ],
+  steps:[
+   ['Grosse Skizze','Mit Zirkel, mindestens eine halbe A4-Seite. Dann eine zweite mit anderer Lage, damit du keinen Spezialfall siehst.'],
+   ['Ziel übersetzen','«Parallel» oder «90°» in «dieses Viereck ist ein Sehnenviereck» umformulieren. Schon das bringt oft einen Punkt.'],
+   ['Winkel benennen',String.raw`Einen Winkel \(\alpha\) wählen und alle anderen durch \(\alpha, \beta, \gamma\) ausdrücken.`],
+   ['Kreis testen','Mit dem Zirkel prüfen, welche vier Punkte auf einem Kreis liegen. Dieses Sehnenviereck ist meistens der Schlüssel.'],
+   ['Sauber aufschreiben','Behauptung → Winkelgleichungen mit Begründung → Schluss. Jeder Winkel bekommt einen Grund.']
+  ],
+  warn:'Konfiguration beachten (liegt ein Punkt innen oder aussen?), keine Winkel ohne Begründung, «sieht man in der Skizze» ist kein Argument.',
+  tasks:[
+   {id:'G1',lvl:'★',type:'num',ans:68,fig:'cyc4',
+    q:String.raw`\(ABCD\) ist ein Sehnenviereck mit \(\angle ABC = 112^\circ\). Wie gross ist \(\angle CDA\) in Grad?`,
+    hints:['Welche Winkel in einem Sehnenviereck hängen zusammen?','Gegenüberliegende Winkel ergänzen sich zu 180°.'],
+    sol:String.raw`\(B\) und \(D\) liegen sich gegenüber, also \(\angle CDA = 180^\circ - 112^\circ = 68^\circ\).`},
+   {id:'G2',lvl:'★',type:'num',ans:74,fig:'center',
+    q:String.raw`\(A, B, C\) liegen auf einem Kreis mit Mittelpunkt \(O\), und \(\angle ACB = 37^\circ\). Wie gross ist \(\angle AOB\)?`,
+    hints:['Zentriwinkel und Peripheriewinkel stehen über derselben Sehne AB.','Der Zentriwinkel ist doppelt so gross.'],
+    sol:String.raw`\(\angle AOB = 2\cdot\angle ACB = 74^\circ\).`},
+   {id:'G3',lvl:'★',type:'num',ans:50,fig:'tangent',
+    q:String.raw`Die Gerade \(t\) berührt den Kreis in \(A\). \(B\) und \(C\) liegen auf dem Kreis, und \(\angle ACB = 50^\circ\). Wie gross ist der Winkel zwischen \(t\) und der Sehne \(AB\) (auf der Seite, die \(C\) nicht enthält)?`,
+    hints:['Hier hilft der Sehnen-Tangenten-Winkel.'],
+    sol:String.raw`Nach dem Sehnen-Tangenten-Winkelsatz ist der Winkel zwischen \(t\) und \(AB\) gleich dem Peripheriewinkel über \(AB\), also \(50^\circ\).`},
+   {id:'G4',lvl:'★★',type:'num',ans:120,fig:'incenter',
+    q:String.raw`Im Dreieck \(ABC\) ist \(\alpha = 60^\circ\) und \(\beta = 70^\circ\). \(I\) ist der Inkreismittelpunkt. Wie gross ist \(\angle BIC\)?`,
+    hints:[String.raw`Berechne zuerst \(\gamma\).`,String.raw`\(I\) liegt auf den Winkelhalbierenden. Im Dreieck \(BIC\) sind die Winkel bei \(B\) und \(C\) also \(\tfrac{\beta}{2}\) und \(\tfrac{\gamma}{2}\).`],
+    sol:String.raw`\(\gamma = 50^\circ\). Im Dreieck \(BIC\): \(\angle BIC = 180^\circ - 35^\circ - 25^\circ = 120^\circ\). Allgemein gilt \(\angle BIC = 90^\circ + \tfrac{\alpha}{2}\).`},
+   {id:'G5',lvl:'★★',type:'num',ans:105,fig:'diag',
+    q:String.raw`\(ABCD\) ist ein Sehnenviereck. Es gilt \(\angle BAC = 40^\circ\) und \(\angle DBC = 35^\circ\). Wie gross ist \(\angle BCD\)?`,
+    hints:[String.raw`Welcher Winkel bei \(A\) ist gleich gross wie \(\angle DBC\)? Beide stehen über der Sehne \(DC\).`,String.raw`Berechne \(\angle BAD\) und nutze dann die gegenüberliegenden Winkel.`],
+    sol:String.raw`Über der Sehne \(CD\) gilt \(\angle DAC = \angle DBC = 35^\circ\). Also \(\angle BAD = 40^\circ + 35^\circ = 75^\circ\) und \(\angle BCD = 180^\circ - 75^\circ = 105^\circ\).`},
+   {id:'G6',lvl:'★★',type:'mc',ans:0,fig:'alt',
+    q:String.raw`Im spitzwinkligen Dreieck \(ABC\) ist \(D\) der Fusspunkt der Höhe von \(A\) auf \(BC\) und \(E\) der Fusspunkt der Höhe von \(B\) auf \(CA\). Welche vier Punkte liegen sicher auf einem Kreis?`,
+    opts:['A, B, D, E','A, C, D, E','B, C, D, E','A, B, C, D'],
+    hints:[String.raw`Welche Winkel sind \(90^\circ\)? Über welcher Strecke stehen sie?`,'Thaleskreis: Wer eine Strecke unter 90° sieht, liegt auf dem Kreis mit dieser Strecke als Durchmesser.'],
+    sol:String.raw`\(\angle ADB = \angle AEB = 90^\circ\). Also liegen \(D\) und \(E\) auf dem Thaleskreis über \(AB\): \(A, B, D, E\) sind konzyklisch. In den anderen Varianten liegen drei Punkte auf einer Geraden.`},
+   {id:'G7',lvl:'★★★',type:'order',fig:null,
+    q:String.raw`Zwei Kreise \(k_1, k_2\) schneiden sich in \(P\) und \(Q\). Eine Gerade durch \(P\) trifft \(k_1\) in \(A\) und \(k_2\) in \(C\). Eine Gerade durch \(Q\) trifft \(k_1\) in \(B\) und \(k_2\) in \(D\). Zu zeigen: \(AB \parallel CD\). Bring die Beweisschritte in die richtige Reihenfolge.`,
+    items:[
+     String.raw`\(ABQP\) ist ein Sehnenviereck auf \(k_1\), also \(\angle BAP + \angle PQB = 180^\circ\).`,
+     String.raw`Da \(B, Q, D\) auf einer Geraden liegen, gilt \(\angle PQD = 180^\circ - \angle PQB = \angle BAP\).`,
+     String.raw`\(PQDC\) ist ein Sehnenviereck auf \(k_2\), also \(\angle PQD + \angle PCD = 180^\circ\).`,
+     String.raw`Zusammen: \(\angle BAP + \angle PCD = 180^\circ\).`,
+     String.raw`Da \(A, P, C\) auf einer Geraden liegen, sind das Ko-Innenwinkel an \(AC\). Also \(AB \parallel CD\).`
+    ],
+    hints:['Starte mit dem Kreis, auf dem A und B liegen.','Der Schluss braucht beide Kreise.'],
+    sol:'Das ist der «Satz von Reim». Genau dieses Muster (zwei Kreise, zwei Sehnenvierecke, Parallele) steckt in 2026 G1.'}
+  ],
+  alt:[['2021 G1','Sehnenviereck ABOS nutzen, dann Winkel bei S berechnen.'],['2022 G1','Tangente → Sehnen-Tangenten-Winkel einzeichnen.'],['2023 G1','Die Winkelbedingung macht gleiche Winkel: Sehnenviereck finden.'],['2021 G2','Mittelpunkt M von AB einführen; Winkeljagd mit Sehnenvierecken.'],['2022 G2','Zuerst P, A, M, T als Sehnenviereck erkennen.'],['2023 G2','Zeige, dass F auf dem Umkreis von JYU liegt.']]
+ },
+ zt:{name:'Zahlentheorie',short:'Z',c:'var(--zt)',glyph:'|',
+  desc:'Primzahlen, Teilbarkeit, Reste und Abschätzungen. Z1 ist die zuverlässigste Punktequelle der 2. Runde.',
+  cards:[
+   ['Primzahl teilt','p | ab',String.raw`Ist \(p\) prim und \(p \mid ab\), dann \(p \mid a\) oder \(p \mid b\). Aus \(p \mid a^2\) folgt \(p \mid a\). Dann \(a = pk\) einsetzen und kürzen.`,'2025 Z2 · 2022 Z1 · 2023 Z2'],
+   ['Parität und Reste','Gleichung mit Quadraten oder Primzahlen',String.raw`Beide Seiten modulo 2, 3, 4 oder 5 vergleichen. Quadrate: mod 4 nur 0, 1; mod 3 nur 0, 1; mod 5 nur 0, 1, 4.`,'2026 Z1 · 2024 Z2 · 2023 Z1'],
+   ['Teilbarkeit → Ungleichung','a | b',String.raw`Aus \(a \mid b\) und \(b > 0\) folgt \(a \le b\). Zwei solche Ungleichungen kombinieren, dann bleiben nur kleine Fälle.`,'2024 Z1 · 2025 Z2 · 2022 Z2'],
+   ['ggT-Technik','ggT kommt vor',String.raw`\(d = \operatorname{ggT}(a,b)\), \(a = dx\), \(b = dy\) mit \(\operatorname{ggT}(x,y)=1\). Aufeinanderfolgende Zahlen sind immer teilerfremd.`,'2025 Z1 · 2024 Z1'],
+   ['Teiler eines Polynoms','n | (n+1)(n+2)…',String.raw`Ausmultiplizieren: alle Terme ausser dem konstanten enthalten \(n\). Also \(n \mid\) Konstante, z. B. \(n \mid 6!\).`,'2026 Z2 · 2021 Z2'],
+   ['Konstruktion','«Zeige, dass es gibt» / «alle Werte»','Kleine Fälle probieren, Muster erraten, als Formel in n aufschreiben und nachrechnen.','2025 Z1 · 2021 Z1 · 2024 Z2']
+  ],
+  steps:[
+   ['Kleine Werte','p = 2, 3, 5 und n = 1 bis 10 durchprobieren. Alle Lösungen notieren: Die richtige Antwort bringt oft schon einen Punkt.'],
+   ['p = 2 separat','Den Fall p = 2 zuerst erledigen, dann ist p ungerade.'],
+   ['Teilbarkeit nutzen','Was teilt was? Einsetzen, kürzen, wiederholen.'],
+   ['Schranke finden','Aus Teilbarkeit eine Ungleichung machen, restliche Fälle von Hand prüfen.'],
+   ['Probe','Gefundene Lösungen einsetzen. Symmetrische Lösungen (a und b vertauscht) nicht vergessen.']
+  ],
+  warn:'Häufigster Punktverlust: vergessene Lösungen, fehlende Probe, nur «durch Probieren gefunden» ohne Beweis, dass es keine weiteren gibt.',
+  tasks:[
+   {id:'Z1',lvl:'★',type:'mc',ans:0,
+    q:'Welche Reste kann eine Quadratzahl bei Division durch 4 lassen?',
+    opts:['nur 0 und 1','0, 1 und 2','nur 1 und 3','alle vier Reste'],
+    hints:['Teste gerade und ungerade Zahlen getrennt.',String.raw`\((2k)^2 = 4k^2\) und \((2k+1)^2 = 4k^2+4k+1\).`],
+    sol:String.raw`Gerade: \((2k)^2 = 4k^2 \equiv 0\). Ungerade: \((2k+1)^2 = 4(k^2+k)+1 \equiv 1 \pmod 4\).`},
+   {id:'Z2',lvl:'★',type:'set',ans:[3],
+    q:String.raw`Bestimme alle Primzahlen \(p\), für die auch \(p^2 + 2\) eine Primzahl ist. (Zahlen mit Komma trennen.)`,
+    hints:['Probiere p = 2, 3, 5, 7. Was fällt dir bei den Ergebnissen auf?','Rechne modulo 3.'],
+    sol:String.raw`Nur \(p = 3\) (dann \(11\)). Ist \(p \ne 3\), so ist \(p^2 \equiv 1 \pmod 3\) und \(p^2 + 2\) durch 3 teilbar und grösser als 3.`},
+   {id:'Z3',lvl:'★★',type:'order',
+    q:String.raw`Bring den Beweis zu Aufgabe Z2 in die richtige Reihenfolge.`,
+    items:[
+     String.raw`Für \(p = 3\) ist \(p^2 + 2 = 11\) prim. Also ist \(p = 3\) eine Lösung.`,
+     String.raw`Sei nun \(p \ne 3\). Dann ist \(p\) nicht durch 3 teilbar.`,
+     String.raw`Also \(p \equiv 1\) oder \(p \equiv 2 \pmod 3\), und in beiden Fällen \(p^2 \equiv 1 \pmod 3\).`,
+     String.raw`Dann ist \(p^2 + 2 \equiv 0 \pmod 3\), also durch 3 teilbar.`,
+     String.raw`Da \(p^2 + 2 > 3\), ist es keine Primzahl. Also ist \(p = 3\) die einzige Lösung.`
+    ],
+    hints:['Ein guter Beweis nennt zuerst die Lösung und zeigt dann, dass es keine weiteren gibt.'],
+    sol:'Dieser Aufbau (Lösung zeigen, dann alle anderen Fälle ausschliessen) ist das Grundgerüst jeder «Bestimme alle»-Aufgabe.'},
+   {id:'Z4',lvl:'★★',type:'set',ans:[1,2,5],
+    q:String.raw`Bestimme alle natürlichen Zahlen \(n \ge 1\), für die \(n + 1\) ein Teiler von \(n^2 + 5\) ist.`,
+    hints:[String.raw`Ersetze \(n\) durch \(-1\): Welchen Rest lässt \(n^2 + 5\) bei Division durch \(n+1\)?`,String.raw`\(n^2 + 5 = (n+1)(n-1) + 6\).`],
+    sol:String.raw`Wegen \(n^2 + 5 = (n+1)(n-1) + 6\) gilt \(n+1 \mid n^2+5 \iff n+1 \mid 6\). Also \(n + 1 \in \{2, 3, 6\}\) und \(n \in \{1, 2, 5\}\).`},
+   {id:'Z5',lvl:'★★',type:'set',ans:[1,2],
+    q:String.raw`Welche Werte kann \(\operatorname{ggT}(n^2 + 1,\; n + 1)\) für natürliche Zahlen \(n\) annehmen? Gib alle an.`,
+    hints:[String.raw`Ein gemeinsamer Teiler \(d\) teilt auch \(n^2 + 1 - (n-1)(n+1)\).`],
+    sol:String.raw`\(d\) teilt \(n^2+1-(n^2-1) = 2\). Also \(d \in \{1,2\}\). Beide kommen vor: \(n = 2\) gibt 1, \(n = 1\) gibt 2.`},
+   {id:'Z6',lvl:'★★',type:'num',ans:5,
+    q:String.raw`Wie viele Paare \((a, b)\) natürlicher Zahlen gibt es mit \(a \mid b + 1\) und \(b \mid a + 1\)?`,
+    hints:['Aus Teilbarkeit wird Ungleichung: a ≤ b + 1 und b ≤ a + 1.',String.raw`Ohne Einschränkung \(a \le b\). Dann ist \(b = a\) oder \(b = a + 1\). Prüfe beide Fälle.`],
+    sol:String.raw`Aus \(a \le b+1\), \(b \le a+1\) folgt \(|a-b| \le 1\). Fall \(a=b\): \(a \mid a+1\) gibt \(a = 1\). Fall \(b = a+1\): \(a+1 \mid a+1\) stimmt, \(a \mid a+2\) gibt \(a \in \{1,2\}\). Lösungen: \((1,1), (1,2), (2,1), (2,3), (3,2)\), also 5 Paare.`},
+   {id:'Z7',lvl:'★★★',type:'set',ans:[1,2,3,6],
+    q:String.raw`Bestimme alle natürlichen Zahlen \(n\) mit \(n \mid (n+1)(n+2)(n+3)\).`,
+    hints:['Multipliziere aus. Welcher Term enthält kein n?'],
+    sol:String.raw`\((n+1)(n+2)(n+3) = n\cdot(\ldots) + 6\). Also \(n \mid 6\), d. h. \(n \in \{1,2,3,6\}\), und alle vier funktionieren. Die gleiche Idee, nur mit \(n^3\) statt \(n\), steckt in 2026 Z2.`}
+  ],
+  alt:[['2022 Z1','m teilt p², also nur drei Fälle.'],['2023 Z1','Parität: Was passiert, wenn p und q beide ungerade sind?'],['2021 Z2','Was folgt für d = n? Für Primzahlen nachrechnen.'],['2021 Z1','Konstruktion mit Induktion: von n auf n+1.'],['2022 Z2','n = kd einsetzen und abschätzen.'],['2023 Z2','Fall a = b und a ≠ b trennen; p-te Potenzen.']]
+ },
+ kombi:{name:'Kombinatorik',short:'K',c:'var(--kombi)',glyph:'#',
+  desc:'Zählen mit System: Stars and Bars, Rekursion, Bijektion und Schubfachprinzip.',
+  cards:[
+   ['Stars and Bars','Gleiche Objekte auf Kisten verteilen',String.raw`\(n\) gleiche Objekte auf \(k\) Kisten: \(\binom{n+k-1}{k-1}\). Jede Kiste mindestens eins: \(\binom{n-1}{k-1}\). Mindestmengen vorverteilen!`,'2026 K1 · 2024 K1'],
+   ['Rekursion','Antwort hängt von n ab',String.raw`Grösstes oder kleinstes Element entfernen und schauen, wo es wieder hinpasst. So entsteht \(f(n)\) aus \(f(n-1)\).`,'2026 K2 · 2023 K2 · 2025 K1'],
+   ['Bijektion und Paarung','Symmetrie, Komplemente','Objekte paarweise zusammenfassen: Komplement, i und n − i, Kette k, 2k, 4k … So wird Zählen einfach.','2025 K1 · 2022 K1 · 2021 K1'],
+   ['Schubfachprinzip','«Zeige, dass es immer …»','Mehr Objekte als Fächer: Zwei landen im selben Fach. Die Kunst ist, die richtigen Fächer zu wählen.','2024 K2 · 2023 K1 · 2022 K2'],
+   ['Extremalprinzip','Rand, grösstes Element','Das grösste Element oder den Rand zuerst betrachten. Oft ist dort alles erzwungen.','2023 K2 · 2025 K2'],
+   ['Konstruktion + Schranke','Minimum oder Maximum gesucht','(i) Beispiel, das die Zahl erreicht. (ii) Beweis, dass es nicht besser geht. Beide Teile geben getrennt Punkte.','2023 K1 · 2022 K1']
+  ],
+  steps:[
+   ['Kleine Fälle','n = 1, 2, 3, 4 von Hand ausrechnen und in eine Tabelle schreiben. Eine richtige Einzelzahl kann schon Punkte geben.'],
+   ['Muster erraten',String.raw`Ist es \(2^n\), \(n!\), ein Binomialkoeffizient, Fibonacci?`],
+   ['Beweisidee','Rekursion (was passiert mit dem grössten Element?) oder Bijektion.'],
+   ['Induktion aufschreiben','Verankerung und Induktionsschritt. Die Verankerung zu vergessen, kostet einen Punkt.'],
+   ['Antwort kontrollieren','Formel für die kleinen Fälle aus Schritt 1 nachrechnen.']
+  ],
+  warn:'Doppelt gezählt oder vergessen? Bei Fallunterscheidungen prüfen, dass sich die Fälle nicht überschneiden und zusammen alles abdecken.',
+  tasks:[
+   {id:'K1',lvl:'★',type:'num',ans:84,
+    q:'10 gleiche Bonbons werden an 4 Kinder verteilt, jedes Kind bekommt mindestens eins. Wie viele Möglichkeiten gibt es?',
+    hints:['Gib jedem Kind zuerst ein Bonbon. Wie viele bleiben?',String.raw`6 Bonbons beliebig auf 4 Kinder: \(\binom{6+3}{3}\).`],
+    sol:String.raw`\(\binom{9}{3} = 84\).`},
+   {id:'K2',lvl:'★',type:'num',ans:286,
+    q:'Und wenn ein Kind auch leer ausgehen darf?',
+    hints:['10 Sterne und 3 Striche in eine Reihe legen.'],
+    sol:String.raw`\(\binom{13}{3} = 286\).`},
+   {id:'K3',lvl:'★',type:'num',ans:13,
+    q:'Wie viele Personen braucht man mindestens, damit sicher zwei im selben Monat Geburtstag haben?',
+    hints:['Die Monate sind die Fächer.'],
+    sol:'Mit 12 Personen kann jeder Monat genau einmal vorkommen. Mit 13 sind es mehr Personen als Monate: 13.'},
+   {id:'K4',lvl:'★★',type:'num',ans:34,
+    q:String.raw`Auf wie viele Arten kann man ein \(2 \times 8\)-Rechteck mit \(1 \times 2\)-Dominosteinen pflastern?`,
+    hints:[String.raw`Rechne \(2\times1\), \(2\times2\), \(2\times3\), \(2\times4\) aus.`,'Ganz links steht entweder ein senkrechter Stein oder zwei waagrechte übereinander.'],
+    sol:String.raw`\(f(n) = f(n-1) + f(n-2)\) mit \(f(1)=1\), \(f(2)=2\): 1, 2, 3, 5, 8, 13, 21, 34.`},
+   {id:'K5',lvl:'★★',type:'num',ans:144,
+    q:String.raw`Wie viele Teilmengen von \(\{1, 2, \ldots, 10\}\) enthalten keine zwei aufeinanderfolgenden Zahlen? (Die leere Menge zählt mit.)`,
+    hints:['Kleine Fälle: {1} hat 2 solche Teilmengen, {1,2} hat 3, {1,2,3} hat 5.','Enthält die Teilmenge die 10 oder nicht?'],
+    sol:String.raw`\(a(n) = a(n-1) + a(n-2)\): Ohne 10 bleiben \(a(9)\) Möglichkeiten, mit 10 darf 9 nicht vorkommen: \(a(8)\). Mit \(a(1)=2\), \(a(2)=3\) ergibt sich \(a(10) = 144\).`},
+   {id:'K6',lvl:'★★',type:'mc',ans:0,
+    q:String.raw`Aus \(\{1, 2, \ldots, 100\}\) werden 51 Zahlen ausgewählt. Was gilt dann sicher?`,
+    opts:['Zwei der gewählten Zahlen haben die Summe 101.','Zwei der gewählten Zahlen sind gerade.','Zwei der gewählten Zahlen sind Primzahlen.'],
+    hints:['Bilde 50 Fächer aus Paaren von Zahlen.'],
+    sol:String.raw`Fächer: \(\{1,100\}, \{2,99\}, \ldots, \{50,51\}\). 51 Zahlen auf 50 Fächer: Ein Fach enthält beide Zahlen, ihre Summe ist 101. (Gegenbeispiel zu b: alle 50 ungeraden Zahlen und die 2.)`},
+   {id:'K7',lvl:'★★★',type:'num',ans:18,
+    q:String.raw`Wie viele Wörter aus 3 Buchstaben M und 4 Buchstaben O enthalten genau zweimal die Buchstabenfolge «MO»? (Beispiel: MOOMMOO enthält sie zweimal.)`,
+    hints:['Denke in Blöcken: Blöcke aus M und Blöcke aus O wechseln sich ab.','Jedes «MO» ist ein M-Block, direkt gefolgt von einem O-Block. Am Anfang darf ein O-Block stehen, am Ende ein M-Block.',String.raw`Die allgemeine Formel bei \(a\) M, \(b\) O und genau \(k\)-mal MO ist \(\binom{a}{k}\binom{b}{k}\).`],
+    sol:String.raw`\(\binom{3}{2}\cdot\binom{4}{2} = 3\cdot 6 = 18\). Das ist genau die Struktur von 2026 K1.`}
+  ],
+  alt:[['2021 K1','Ketten k, 2k, 4k … bilden.'],['2023 K1','(i) Konstruktion, (ii) jedem Tisch einen Sticker zuordnen.'],['2022 K2','Binomialkoeffizient berechnen, dann Schubfach.'],['2022 K1','Jedes Foto mit seinem Komplement paaren.'],['2021 K2','Erst Kreis «aufschneiden», am kleinsten besetzten Stuhl.'],['2023 K2','Die vier grössten Beete zuerst; Induktion.']]
+ }
+};
+
+const PLAN = [
+ ['Sa, 5. Dez.','Diagnose-Probeprüfung','Runde 2024 komplett, 3 Stunden, danach selbst bewerten (Probeprüfungen).'],
+ ['So, 6. Dez.','Geometrie','Werkzeuge und Übungen G1–G7, dann Altaufgaben 2021 G1, 2022 G1, 2023 G1.'],
+ ['Mo, 7. Dez.','Zahlentheorie','Übungen Z1–Z7, dann 2022 Z1, 2023 Z1, 2021 Z2.'],
+ ['Di, 8. Dez.','Kombinatorik','Übungen K1–K7, dann 2021 K1, 2023 K1, 2022 K2.'],
+ ['Mi, 9. Dez.','Die schwereren Aufgaben','2021 G2 und 2022 Z2, je 45 Minuten. Teilresultate notieren.'],
+ ['Do, 10. Dez.','Zweite Probeprüfung','Runde 2025 komplett, 3 Stunden, danach bewerten.'],
+ ['Fr, 11. Dez.','Wiederholen','Fehlerprotokoll durchgehen, Methoden lesen, Material packen, früh schlafen.'],
+ ['Sa, 12. Dez.','Prüfung','Du bist bereit. Strategie unten nochmals lesen.']
+];
+const EXAMS = [['2024','16. Dezember 2023'],['2025','21. Dezember 2024'],['2026','13. Dezember 2025 · Reserve']];
+const PROBS = ['G1','G2','K1','K2','Z1','Z2'];
+
+/* ================= XP ================= */
+function xp(){
+  let x = 0;
+  for(const k in state.solved) if(state.solved[k]) x += 10;
+  for(const k in state.alt) if(state.alt[k]) x += 5;
+  for(const k in state.plan) if(state.plan[k]) x += 5;
+  for(const k in state.exams) if(state.exams[k] && state.exams[k].done) x += 30;
+  return x;
+}
+function updateXP(){
+  const x = xp(); let i = 0;
+  LEVELS.forEach((l,j)=>{ if(x >= l[0]) i = j; });
+  const lo = LEVELS[i][0], hi = LEVELS[i+1] ? LEVELS[i+1][0] : lo + 100;
+  document.getElementById('xpnum').textContent = x;
+  document.getElementById('lvlname').textContent = LEVELS[i][1];
+  document.getElementById('xpbar').style.width = Math.min(100, (x-lo)/(hi-lo)*100) + '%';
+  if(state.lvl !== undefined && i > state.lvl){ toast('Neuer Rang: ' + LEVELS[i][1] + '!'); confetti(); }
+  state.lvl = i; save();
+}
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2400);}
+function confetti(){
+  const cols=['#5CE1E6','#F5D547','#FF6B5B','#9BE36B','#C59BFF'];
+  for(let i=0;i<36;i++){const d=document.createElement('div');d.className='conf';
+    d.style.left=(innerWidth/2)+'px';d.style.top=(innerHeight*0.6)+'px';d.style.background=cols[i%5];
+    d.style.setProperty('--dx',(Math.random()*600-300)+'px');d.style.setProperty('--dy',(-Math.random()*420-60)+'px');
+    document.body.appendChild(d);setTimeout(()=>d.remove(),1200);}
+}
+function modProgress(m){const M=MODS[m];const n=M.tasks.length+M.alt.length;
+  const d=M.tasks.filter(t=>state.solved[m+t.id]).length+M.alt.filter(a=>state.alt[m+a[0]]).length;return [d,n];}
+function daysLeft(){const d=new Date(state.examDate+'T08:00:00');return Math.max(0,Math.ceil((d-new Date())/86400000));}
+
+/* ================= Figuren (SVG) ================= */
+function P(a,r=100,cx=130,cy=130){const t=a*Math.PI/180;return [cx+r*Math.cos(t),cy-r*Math.sin(t)];}
+function svgWrap(inner){return `<svg class="fig" viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">${inner}</svg>`;}
+const S='stroke="#ECEFF4" stroke-width="1.6" fill="none"', SC='stroke="currentColor"';
+function lab(p,t,dx=0,dy=0,col='#ECEFF4'){return `<circle cx="${p[0]}" cy="${p[1]}" r="3.2" fill="${col}"/><text x="${p[0]+dx}" y="${p[1]+dy}" fill="${col}" font-family="JetBrains Mono" font-size="15" text-anchor="middle" dominant-baseline="middle">${t}</text>`;}
+function seg(a,b,col='#ECEFF4',w=1.6,dash=''){return `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${col}" stroke-width="${w}" ${dash?`stroke-dasharray="${dash}"`:''}/>`;}
+function circ(cx=130,cy=130,r=100,col='#5CE1E6'){return `<circle cx="${cx}" cy="${cy}" r="${r}" stroke="${col}" stroke-width="1.4" fill="none" opacity=".8"/>`;}
+const FIGS = {
+ cyc4(){const A=P(215),B=P(310),C=P(25),D=P(120);return svgWrap(circ()+seg(A,B)+seg(B,C)+seg(C,D)+seg(D,A)+lab(A,'A',-12,6)+lab(B,'B',10,12)+lab(C,'C',14,0)+lab(D,'D',-6,-14));},
+ center(){const A=P(200),B=P(340),C=P(95),O=[130,130];return svgWrap(circ()+seg(A,C)+seg(B,C)+seg(A,O,'#F5D547')+seg(B,O,'#F5D547')+seg(A,B,'#8C95A5',1,'4 4')+lab(A,'A',-14,4)+lab(B,'B',14,4)+lab(C,'C',0,-15)+lab(O,'O',0,-14,'#F5D547'));},
+ tangent(){const A=P(270),B=P(30),C=P(150);const t1=[A[0]-120,A[1]],t2=[A[0]+120,A[1]];
+   return svgWrap(circ(130,120,100)+seg([t1[0],230],[t2[0],230],'#F5D547')+seg([130,220],P(30,100,130,120))+seg(P(150,100,130,120),[130,220])+seg(P(150,100,130,120),P(30,100,130,120))+lab([130,220],'A',0,-16)+lab(P(30,100,130,120),'B',14,-4)+lab(P(150,100,130,120),'C',-14,-4)+`<text x="236" y="246" fill="#F5D547" font-family="JetBrains Mono" font-size="14">t</text>`);},
+ incenter(){const A=[150,40],B=[30,220],C=[235,220];
+   const a=Math.hypot(B[0]-C[0],B[1]-C[1]),b=Math.hypot(A[0]-C[0],A[1]-C[1]),c=Math.hypot(A[0]-B[0],A[1]-B[1]);
+   const I=[(a*A[0]+b*B[0]+c*C[0])/(a+b+c),(a*A[1]+b*B[1]+c*C[1])/(a+b+c)];
+   const s=(a+b+c)/2,area=Math.abs((B[0]-A[0])*(C[1]-A[1])-(C[0]-A[0])*(B[1]-A[1]))/2,r=area/s;
+   return svgWrap(seg(A,B)+seg(B,C)+seg(C,A)+circ(I[0],I[1],r)+seg(B,I,'#F5D547')+seg(C,I,'#F5D547')+lab(A,'A',0,-14)+lab(B,'B',-12,8)+lab(C,'C',12,8)+lab(I,'I',0,-14,'#F5D547'));},
+ diag(){const A=P(200),B=P(290),C=P(350),D=P(100);return svgWrap(circ()+seg(A,B)+seg(B,C)+seg(C,D)+seg(D,A)+seg(A,C,'#F5D547',1.2)+seg(B,D,'#F5D547',1.2)+lab(A,'A',-14,2)+lab(B,'B',6,14)+lab(C,'C',14,4)+lab(D,'D',0,-14));},
+ alt(){const A=[110,35],B=[25,225],C=[235,225];
+   const foot=(P,Q,R)=>{const dx=R[0]-Q[0],dy=R[1]-Q[1],t=((P[0]-Q[0])*dx+(P[1]-Q[1])*dy)/(dx*dx+dy*dy);return [Q[0]+t*dx,Q[1]+t*dy];};
+   const D=foot(A,B,C),E=foot(B,C,A);
+   return svgWrap(seg(A,B)+seg(B,C)+seg(C,A)+seg(A,D,'#F5D547',1.2,'5 4')+seg(B,E,'#F5D547',1.2,'5 4')+lab(A,'A',0,-14)+lab(B,'B',-12,8)+lab(C,'C',12,8)+lab(D,'D',0,15,'#F5D547')+lab(E,'E',14,-4,'#F5D547'));}
+};
+
+/* ================= Seiten ================= */
+const app = document.getElementById('app');
+function route(){
+  const h = location.hash || '#/';
+  state.last = h; save();
+  const [,page,anchor] = h.split('/');
+  if(!page) home();
+  else if(MODS[page]) modPage(page);
+  else if(page==='basis') basis();
+  else if(page==='probe') probe();
+  else if(page==='protokoll') protokoll();
+  else home();
+  if(anchor){const el=document.getElementById(anchor);if(el)setTimeout(()=>el.scrollIntoView(),30);} else scrollTo(0,0);
+  math(); updateXP();
+}
+function math(){ if(window.renderMathInElement) renderMathInElement(app,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false}); }
+
+function home(){
+  const solved = Object.values(state.solved).filter(Boolean).length;
+  const total = Object.values(MODS).reduce((s,m)=>s+m.tasks.length,0);
+  const tiles = [
+    ['basis','00 · START','Basislager','Format, Countdown, Tagesplan und die Strategie für den Prüfungstag.','var(--base)','▲',null],
+    ...Object.entries(MODS).map(([k,m],i)=>[k,`0${i+1} · ${m.short}`,m.name,m.desc,m.c,m.glyph,modProgress(k)]),
+    ['probe','04 · ERNSTFALL','Probeprüfungen','3 Stunden auf Zeit, danach selbst bewerten. Mit Punktetabelle.','var(--probe)','⏱',[EXAMS.filter(e=>state.exams[e[0]]&&state.exams[e[0]].done).length,3]],
+    ['protokoll','05 · LERNEN','Fehlerprotokoll','Jeder Fehler einmal aufschreiben. Am Tag vor der Prüfung nur noch das lesen.','var(--log)','✎',null]
+  ];
+  app.innerHTML = `
+  <section class="hero"><div class="wrap">
+    <svg class="deco" viewBox="0 0 560 420"><circle class="d" cx="300" cy="210" r="170" stroke="#5CE1E6"/><polyline class="d" points="160,110 440,120 360,360 160,110" stroke="#F5D547"/><line class="d" x1="40" y1="374" x2="560" y2="374" stroke="#FF6B5B"/><circle class="d" cx="300" cy="210" r="4" stroke="#ECEFF4"/><path class="d" d="M300 210 L440 120 M300 210 L160 110" stroke="#8C95A5"/></svg>
+    <div class="kicker">Mathematik-Olympiade · 2. Runde</div>
+    <h1>Operation<br><span>42 Punkte</span></h1>
+    <p class="lead">Sechs Aufgaben, drei Stunden, 42 Punkte. Hier trainierst du die Werkzeuge, die in den letzten Jahren immer wieder gebraucht wurden, und schreibst Probeprüfungen auf Zeit.</p>
+    <div class="stats">
+      <div class="stat"><b>${daysLeft()}</b><span>Tage bis zur Prüfung</span></div>
+      <div class="stat"><b>${solved}/${total}</b><span>Übungen gelöst</span></div>
+      <div class="stat"><b>${xp()}</b><span>Erfahrungspunkte</span></div>
+    </div>
+    <div class="quote mono" id="quote"></div>
+  </div></section>
+  <section class="sec"><div class="wrap">
+    <h2>Deine Module</h2>
+    <p class="sub">Beginne im Basislager. Danach je ein Gebiet pro Tag, und zwischendurch eine Probeprüfung.</p>
+    <div class="grid">${tiles.map(t=>`
+      <a class="mod" href="#/${t[0]}" style="--c:${t[4]}">
+        <span class="glyph">${t[5]}</span><div class="tag">${t[1]}</div><h3>${t[2]}</h3><p>${t[3]}</p>
+        ${t[6]?`<div class="mbar"><i style="width:${t[6][0]/t[6][1]*100}%"></i></div><div class="mcount">${t[6][0]} / ${t[6][1]} erledigt</div>`:''}
+      </a>`).join('')}</div>
+  </div></section>`;
+  const q = document.getElementById('quote'); let qi = Math.floor(Math.random()*QUOTES.length);
+  const show = ()=>{ q.textContent = '> ' + QUOTES[qi % QUOTES.length]; qi++; };
+  show(); clearInterval(home.t); home.t = setInterval(()=>{ if(document.getElementById('quote')) show(); else clearInterval(home.t); }, 6000);
+}
+
+function head(tag,title,text,c){return `<section class="mhead" style="--c:${c}"><div class="wrap"><div class="tag">${tag}</div><h1>${title}</h1><p>${text}</p></div></section>`;}
+
+function modPage(m){
+  const M = MODS[m];
+  app.innerHTML = head(`MODUL · ${M.name.toUpperCase()}`, M.name, M.desc, M.c) + `
+  <div class="wrap layout" style="--c:${M.c}">
+    <nav class="side"><a href="#/${m}/werkzeuge">01 Werkzeuge</a><a href="#/${m}/methode">02 Methode</a><a href="#/${m}/uebungen">03 Übungen</a><a href="#/${m}/alt">04 Altaufgaben</a><a href="#/">← Übersicht</a></nav>
+    <div class="content">
+      <div class="block" id="werkzeuge"><h2><span class="n">01</span>Werkzeuge</h2><p class="intro">Karte anklicken zum Umdrehen. Unten auf jeder Karte steht, in welchen Altaufgaben das Werkzeug vorkommt.</p>
+        <div class="cards">${M.cards.map(c=>`<div class="card"><div class="in"><div class="f"><small>Erkennungszeichen</small><h4>${c[0]}</h4><p>${c[1]}</p><span class="hint">↻ umdrehen</span></div><div class="b"><div>${c[2]}</div><div class="alt">${c[3]}</div></div></div></div>`).join('')}</div></div>
+      <div class="block" id="methode"><h2><span class="n">02</span>Methode</h2><p class="intro">So gehst du bei jeder ${M.name}-Aufgabe vor.</p>
+        <div class="steps">${M.steps.map(s=>`<div class="step"><div><b>${s[0]}</b>${s[1]}</div></div>`).join('')}</div>
+        <div class="warn"><b>Typische Fallen:</b> ${M.warn}</div></div>
+      <div class="block" id="uebungen"><h2><span class="n">03</span>Übungen</h2><p class="intro">Eigene Aufwärmaufgaben, von ★ bis ★★★. Jede gelöste Aufgabe gibt 10 XP. Tipps kosten nichts.</p>
+        ${M.tasks.map(t=>taskHTML(m,t)).join('')}</div>
+      <div class="block" id="alt"><h2><span class="n">04</span>Altaufgaben</h2><p class="intro">Diese Originalaufgaben aus früheren 2. Runden passen zum Modul. Mindestens 30 Minuten selbst versuchen, dann die Lösung lesen. Abhaken gibt 5 XP.</p>
+        <div class="alt">${M.alt.map(a=>`<div class="altrow ${state.alt[m+a[0]]?'on':''}" data-alt="${m+a[0]}"><span class="box"></span><span class="who">${a[0]}</span><span class="tip">Ansatz: ${a[1]}</span></div>`).join('')}</div>
+        <p class="src">Aufgaben und Lösungen: <a href="${OFFICIAL_URL}" target="_blank" rel="noopener">offizielle Webseite der Mathematik-Olympiade</a></p></div>
+    </div>
+  </div>`;
+  app.querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('on')));
+  app.querySelectorAll('.altrow').forEach(r=>r.addEventListener('click',()=>{const k=r.dataset.alt;state.alt[k]=!state.alt[k];r.classList.toggle('on');save();updateXP();if(state.alt[k])toast('+5 XP');}));
+  M.tasks.forEach(t=>bindTask(m,t));
+}
+
+function shuffled(n,seed){const a=[...Array(n).keys()];let s=seed;for(let i=n-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  if(a.every((v,i)=>v===i)) a.reverse(); return a;}
+
+function taskHTML(m,t){
+  const key=m+t.id, done=state.solved[key];
+  let body='';
+  if(t.type==='num'||t.type==='set') body=`<div class="row"><input type="text" id="in-${key}" placeholder="${t.type==='set'?'z. B. 1, 4, 7':'Zahl'}" style="width:200px"><button class="btn" data-check="${key}">Prüfen</button><button class="btn ghost" data-hint="${key}">Tipp</button><button class="btn ghost" data-sol="${key}">Lösung</button></div>`;
+  if(t.type==='mc') body=`<div class="mc">${t.opts.map((o,i)=>`<label><input type="radio" name="mc-${key}" value="${i}"><span>${String.fromCharCode(97+i)}) ${o}</span></label>`).join('')}</div><div class="row"><button class="btn" data-check="${key}">Prüfen</button><button class="btn ghost" data-hint="${key}">Tipp</button><button class="btn ghost" data-sol="${key}">Lösung</button></div>`;
+  if(t.type==='order'){const ord=shuffled(t.items.length,key.length*31+t.items[0].length);
+    body=`<div class="order"><ol id="ord-${key}">${ord.map(i=>`<li data-i="${i}"><span>${t.items[i]}</span><button data-up>↑</button><button data-dn>↓</button></li>`).join('')}</ol></div><div class="row"><button class="btn" data-check="${key}">Prüfen</button><button class="btn ghost" data-hint="${key}">Tipp</button><button class="btn ghost" data-sol="${key}">Lösung</button></div>`;}
+  return `<div class="task ${done?'done':''}" id="task-${key}">
+    <div class="th"><span class="id">${t.id}</span><span class="lvl">${t.lvl}</span><span class="xpv">${done?'✓ gelöst · +10 XP':'10 XP'}</span></div>
+    <div class="tb">${t.fig&&FIGS[t.fig]?FIGS[t.fig]():''}<p class="q">${t.q}</p>${body}
+      <div class="fb" id="fb-${key}"></div>
+      <div class="hints">${t.hints.map(h=>`<div class="h">💡 ${h}</div>`).join('')}</div>
+      <div class="sol" id="sol-${key}"><h5>Lösung</h5>${t.sol}</div></div></div>`;
+}
+
+function nums(s){return (s.match(/-?\d+/g)||[]).map(Number);}
+function bindTask(m,t){
+  const key=m+t.id, box=document.getElementById('task-'+key), fb=document.getElementById('fb-'+key);
+  let tries=0;
+  if(t.type==='order') box.querySelectorAll('.order li').forEach(li=>{
+    li.querySelector('[data-up]').onclick=()=>{const p=li.previousElementSibling;if(p)li.parentNode.insertBefore(li,p);};
+    li.querySelector('[data-dn]').onclick=()=>{const n=li.nextElementSibling;if(n)li.parentNode.insertBefore(n,li);};
+  });
+  box.querySelector('[data-check]').onclick=()=>{
+    let ok=false, msg='';
+    if(t.type==='num'){const v=nums(document.getElementById('in-'+key).value);ok=v.length===1&&v[0]===t.ans;
+      document.getElementById('in-'+key).className=ok?'right':'wrong';}
+    if(t.type==='set'){const v=[...new Set(nums(document.getElementById('in-'+key).value))].sort((a,b)=>a-b);
+      ok=JSON.stringify(v)===JSON.stringify([...t.ans].sort((a,b)=>a-b));
+      document.getElementById('in-'+key).className=ok?'right':'wrong';
+      if(!ok&&v.length&&v.every(x=>t.ans.includes(x))) msg='Alles, was du hast, stimmt – aber es fehlt noch etwas.';
+      else if(!ok&&v.length&&t.ans.every(x=>v.includes(x))) msg='Alle Lösungen sind dabei, aber auch etwas Falsches. Probe machen!';}
+    if(t.type==='mc'){const c=box.querySelector(`input[name="mc-${key}"]:checked`);if(!c){fb.className='fb no';fb.textContent='Wähle zuerst eine Antwort.';return;}ok=+c.value===t.ans;}
+    if(t.type==='order'){const lis=[...box.querySelectorAll('.order li')];let r=0;
+      lis.forEach((li,i)=>{const good=+li.dataset.i===i;li.className=good?'right':'wrong';if(good)r++;});ok=r===lis.length;
+      if(!ok) msg=`${r} von ${lis.length} Schritten stehen am richtigen Platz.`;}
+    tries++;
+    if(ok){fb.className='fb ok';fb.textContent='✓ Richtig! Stark.';document.getElementById('sol-'+key).classList.add('show');
+      if(!state.solved[key]){state.solved[key]=true;save();box.classList.add('done');box.querySelector('.xpv').textContent='✓ gelöst · +10 XP';toast('+10 XP');confetti();updateXP();}}
+    else{fb.className='fb no';fb.textContent='✗ '+(msg||'Noch nicht. ')+(tries>=2?' Nimm einen Tipp dazu.':'');}
+  };
+  box.querySelector('[data-hint]').onclick=()=>{const h=box.querySelector('.hints .h:not(.show)');if(h)h.classList.add('show');else toast('Keine weiteren Tipps');};
+  box.querySelector('[data-sol]').onclick=()=>{
+    if(tries===0&&!state.solved[key]){fb.className='fb no';fb.textContent='Erst einmal selbst probieren – dann gibt es die Lösung.';return;}
+    document.getElementById('sol-'+key).classList.add('show');math();};
+}
+
+function basis(){
+  app.innerHTML = head('00 · BASISLAGER','Basislager','Alles, was du vor dem Start wissen musst: wie die Prüfung abläuft, wie viel Zeit bleibt und was du an welchem Tag trainierst.','var(--base)') + `
+  <div class="wrap layout" style="--c:var(--base)">
+    <nav class="side"><a href="#/basis/format">01 Format</a><a href="#/basis/plan">02 Tagesplan</a><a href="#/basis/strategie">03 Prüfungstag</a><a href="#/">← Übersicht</a></nav>
+    <div class="content">
+      <div class="block" id="format"><h2><span class="n">01</span>Das Format</h2><p class="intro">Ziel: die drei 1er-Aufgaben sichern und bei den 2ern Teilpunkte holen.</p>
+        <div class="split">
+          <div class="panel"><h3>Countdown</h3><div class="big" id="days">${daysLeft()}</div><p class="mono" style="color:var(--mute);font-size:13px">Tage bis zur Prüfung am</p>
+            <input type="date" id="edate" value="${state.examDate}"><p style="font-size:14px;color:var(--mute)">Datum aus der Einladung eintragen. Die letzten Runden fanden jeweils an einem Samstag Mitte Dezember statt.</p></div>
+          <div class="panel"><h3>So läuft die 2. Runde</h3>
+            <p>3 Stunden · 6 Aufgaben · je 7 Punkte</p>
+            <p><b style="color:var(--geo)">2 × Geometrie</b> · <b style="color:var(--kombi)">2 × Kombinatorik</b> · <b style="color:var(--zt)">2 × Zahlentheorie</b></p>
+            <p>Innerhalb eines Gebiets ist Aufgabe 1 leichter als Aufgabe 2. Auch für richtige Zwischenschritte gibt es Teilpunkte: Alles Richtige gehört aufs Blatt.</p></div>
+        </div></div>
+      <div class="block" id="plan"><h2><span class="n">02</span>Tagesplan</h2><p class="intro">Abhaken, was erledigt ist (je 5 XP). Ist die Prüfung erst am 19. Dezember, hängst du eine zweite Woche an und schreibst die Runde 2026 als dritte Probe.</p>
+        <div class="panel plan">${PLAN.map((p,i)=>`<div class="pi ${state.plan[i]?'on':''}" data-p="${i}"><span class="box"></span><span class="when">${p[0]}</span><span class="what"><b>${p[1]}</b><span>${p[2]}</span></span></div>`).join('')}</div></div>
+      <div class="block" id="strategie"><h2><span class="n">03</span>Der Prüfungstag</h2><p class="intro">Nie eine Stunde in eine einzige Aufgabe versenken.</p>
+        <div class="tl"><div><b>0:00–0:10</b><span>Alle Aufgaben lesen. Skizzen zeichnen, kleine Fälle notieren.</span></div><div><b>0:10–1:40</b><span>G1, Z1, K1 lösen, je ca. 30 Minuten. Gelöst? Sofort sauber aufschreiben.</span></div><div><b>1:40–2:40</b><span>Die 2er-Aufgabe mit der besten Idee. Teilresultate aufschreiben.</span></div><div><b>2:40–3:00</b><span>Kontrolle: p = 2? Symmetrische Lösungen? Induktionsverankerung? Probe?</span></div></div>
+        <div class="steps" style="margin-top:16px">
+          <div class="step"><div><b>Pro Aufgabe ein neues Blatt</b>Oben die Aufgabennummer. Zuerst Antwort oder Behauptung, dann der Beweis.</div></div>
+          <div class="step"><div><b>Jeden Schritt begründen</b>«nach dem Peripheriewinkelsatz über AB», «da p prim ist und p | a²».</div></div>
+          <div class="step"><div><b>Teilresultate markieren</b>Nicht gelöste Aufgaben trotzdem abgeben, z. B. «Behauptung: … (nicht bewiesen)».</div></div>
+          <div class="step"><div><b>Mitnehmen</b>Zirkel, Geodreieck, mehrere Stifte, Uhr ohne Internet, Wasser und etwas zu essen.</div></div>
+        </div></div>
+    </div></div>`;
+  document.getElementById('edate').onchange=e=>{if(e.target.value){state.examDate=e.target.value;save();document.getElementById('days').textContent=daysLeft();}};
+  app.querySelectorAll('.pi').forEach(r=>r.onclick=()=>{const i=r.dataset.p;state.plan[i]=!state.plan[i];r.classList.toggle('on');save();updateXP();if(state.plan[i])toast('+5 XP');});
+}
+
+function fmt(ms){const s=Math.max(0,Math.round(ms/1000));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return `${h}:${String(m).padStart(2,'0')}:${String(x).padStart(2,'0')}`;}
+function elapsed(){const t=state.timer;return t.elapsed+(t.start?Date.now()-t.start:0);}
+function probe(){
+  const LIM=3*3600*1000;
+  app.innerHTML = head('04 · ERNSTFALL','Probeprüfungen','Eine Probeprüfung zählt nur, wenn sie wie die echte läuft: 3 Stunden am Stück, Handy weg, nur Stift, Zirkel, Geodreieck und Papier.','var(--probe)') + `
+  <div class="wrap" style="--c:var(--probe);padding:34px 22px 80px">
+    <div class="timer"><div><div class="lbl">VERBLEIBENDE ZEIT</div><div class="clock" id="clock">${fmt(LIM-elapsed())}</div></div>
+      <button class="btn" id="tgo">${state.timer.start?'Pause':'Start'}</button><button class="btn ghost" id="trs">Zurücksetzen</button></div>
+    <p class="sub" style="color:var(--mute)">Aufgabenblatt öffnen (<a href="${OFFICIAL_URL}" target="_blank" rel="noopener">offizielle Webseite</a>), Timer starten, schreiben. Danach mit den offiziellen Lösungen und dem Korrekturschema streng bewerten (lieber einen Punkt zu wenig) und die Punkte hier eintragen.</p>
+    <div class="exams">${EXAMS.map(e=>{const s=state.exams[e[0]]||{scores:[]};const tot=PROBS.reduce((a,_,i)=>a+(+s.scores[i]||0),0);
+      return `<div class="exam ${s.done?'done':''}" data-y="${e[0]}"><h3>Runde ${e[0]}</h3><small>${e[1]}</small>
+        <div class="sc">${PROBS.map((p,i)=>`<label>${p}<input type="number" min="0" max="7" value="${s.scores[i]??''}" data-i="${i}"></label>`).join('')}</div>
+        <div class="row"><span class="tot"><span data-tot>${tot}</span>/42</span><button class="btn ${s.done?'ghost':''}" data-done style="margin-left:auto">${s.done?'✓ abgeschlossen':'Abschliessen (+30 XP)'}</button></div></div>`;}).join('')}</div>
+    <div class="block" style="margin-top:40px"><h2>Teilpunkte-Check nach jeder Probe</h2>
+      <div class="steps">
+        <div class="step"><div><b>Antwort genannt?</b>Bei «Bestimme alle»-Aufgaben gibt die richtige Antwort oft schon einen Punkt.</div></div>
+        <div class="step"><div><b>Behauptung notiert?</b>In Geometrie zählt z. B. «XPYQ ist ein Sehnenviereck» schon, auch ohne Beweis.</div></div>
+        <div class="step"><div><b>Kleine Fälle ausgerechnet?</b>Eine richtige Einzelzahl gibt in Kombinatorik oft Teilpunkte.</div></div>
+        <div class="step"><div><b>Fehler protokolliert?</b>Was ist schiefgegangen? Ab ins <a href="#/protokoll">Fehlerprotokoll</a>.</div></div>
+      </div></div>
+  </div>`;
+  const clock=document.getElementById('clock'), go=document.getElementById('tgo');
+  clearInterval(probe.t); probe.t=setInterval(()=>{if(!document.getElementById('clock'))return clearInterval(probe.t);const r=LIM-elapsed();clock.textContent=fmt(r);if(r<=0&&state.timer.start){state.timer.elapsed=LIM;state.timer.start=null;save();go.textContent='Start';toast('Zeit ist um! Stifte weg.');}},500);
+  go.onclick=()=>{const t=state.timer;if(t.start){t.elapsed+=Date.now()-t.start;t.start=null;go.textContent='Start';}else{t.start=Date.now();go.textContent='Pause';}save();};
+  document.getElementById('trs').onclick=()=>{state.timer={start:null,elapsed:0};save();go.textContent='Start';clock.textContent=fmt(LIM);};
+  app.querySelectorAll('.exam').forEach(ex=>{const y=ex.dataset.y;
+    ex.querySelectorAll('input').forEach(inp=>inp.oninput=()=>{let v=inp.value===''?'':Math.min(7,Math.max(0,parseInt(inp.value)||0));if(inp.value!==''&&String(v)!==inp.value)inp.value=v;
+      const s=state.exams[y]=state.exams[y]||{scores:[]};s.scores[+inp.dataset.i]=v;save();
+      ex.querySelector('[data-tot]').textContent=PROBS.reduce((a,_,i)=>a+(+s.scores[i]||0),0);});
+    ex.querySelector('[data-done]').onclick=e=>{const s=state.exams[y]=state.exams[y]||{scores:[]};if(s.done)return;s.done=true;save();ex.classList.add('done');e.target.textContent='✓ abgeschlossen';e.target.classList.add('ghost');toast('+30 XP · Probe geschafft!');confetti();updateXP();};
+  });
+}
+
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function protokoll(){
+  app.innerHTML = head('05 · LERNEN','Fehlerprotokoll','Nach jeder Übungsaufgabe eine Zeile: Was ging schief, und was machst du nächstes Mal anders? Am Tag vor der Prüfung liest du nur noch diese Liste.','var(--log)') + `
+  <div class="wrap" style="--c:var(--log);padding:34px 22px 80px">
+    <div class="logform"><input type="text" id="lt" placeholder="Aufgabe, z. B. 2022 G1"><input type="text" id="lw" placeholder="Was ging schief?"><input type="text" id="ln" placeholder="Was ich nächstes Mal tue"><button class="btn" id="ladd">Eintragen</button></div>
+    <table class="log"><thead><tr><th>Aufgabe</th><th>Was schiefging</th><th>Nächstes Mal</th><th></th></tr></thead><tbody id="lb"></tbody></table>
+  </div>`;
+  const draw=()=>{const rows=state.log.length?state.log:[{t:'Beispiel: 2022 G1',w:'Tangente gesehen, aber den Sehnen-Tangenten-Winkel nicht benutzt',n:'Bei jeder Tangente sofort diesen Winkel einzeichnen',ex:1}];
+    document.getElementById('lb').innerHTML=rows.map((r,i)=>`<tr><td>${esc(r.t)}</td><td>${esc(r.w)}</td><td>${esc(r.n)}</td><td>${r.ex?'':`<button data-del="${i}" title="Löschen">✕</button>`}</td></tr>`).join('');
+    document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{state.log.splice(+b.dataset.del,1);save();draw();});};
+  draw();
+  document.getElementById('ladd').onclick=()=>{const L=id=>document.getElementById(id);const t=L('lt').value.trim(),w=L('lw').value.trim(),n=L('ln').value.trim();if(!t&&!w)return;state.log.unshift({t,w,n});save();L('lt').value=L('lw').value=L('ln').value='';draw();toast('Eingetragen. Aus Fehlern wird Erfahrung.');};
+}
+
+/* ================= Fortschrittscode ================= */
+document.getElementById('exp').onclick=()=>{document.getElementById('code').value=btoa(unescape(encodeURIComponent(JSON.stringify(state))));toast('Code erzeugt – jetzt kopieren');};
+document.getElementById('imp').onclick=()=>{try{const s=JSON.parse(decodeURIComponent(escape(atob(document.getElementById('code').value.trim()))));state=Object.assign(fresh(),s);save();route();toast('Fortschritt geladen');}catch(e){toast('Der Code ist ungültig');}};
+document.getElementById('rst').onclick=()=>{if(confirm('Wirklich den ganzen Fortschritt löschen?')){state=fresh();save();location.hash='#/';route();}};
+
+window.addEventListener('hashchange',route);
+window.addEventListener('load',()=>{ if(!location.hash && state.last && state.last!=='#/') location.hash=state.last; route(); });
+</script>
+</body>
+</html>
