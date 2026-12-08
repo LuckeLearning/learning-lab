@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Present Continuous Trainer</title>
+<style>
+:root{--bg1:#04111f;--bg2:#0b2a4a;--sky:#5cc6f0;--yellow:#ffd60a;--green:#3ddc84;--red:#ff5a6e;--text:#eaf4ff;--muted:#8fb3d1;--card:rgba(255,255,255,.05);--line:rgba(143,179,209,.22)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text);
+  background:radial-gradient(1100px 650px at 12% -10%,#164a78 0%,transparent 60%),radial-gradient(900px 600px at 110% 115%,#0e4566 0%,transparent 55%),linear-gradient(160deg,var(--bg2),var(--bg1));
+  min-height:100dvh;overflow:hidden}
+.wrap{height:100dvh;display:flex;flex-direction:column;max-width:980px;margin:0 auto;padding:clamp(10px,2.2vh,22px) clamp(12px,3vw,28px);gap:clamp(8px,1.5vh,14px)}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.kicker{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--sky);font-weight:700}
+h1{margin:3px 0 0;font-size:clamp(1.6rem,4.4vw,2.5rem);line-height:1;font-weight:800;letter-spacing:-.01em;
+  background:linear-gradient(180deg,#fff 0%,#e4ecf4 30%,#9fb1c4 52%,#f6f9fc 72%,#b8c6d4 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 10px rgba(92,198,240,.35))}
+h1 span{background:linear-gradient(180deg,#fff6c2,#ffd60a 50%,#e0a800);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats{display:flex;gap:8px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:5px 12px;text-align:center;min-width:62px}
+.chip b{display:block;font-size:1.05rem}
+.chip small{font-size:.62rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.progress{height:6px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;flex:none}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sky),var(--green));transition:width .4s}
+main{flex:1;min-height:0;display:flex}
+.card{flex:1;min-height:0;background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:22px;
+  padding:clamp(14px,3vh,30px) clamp(14px,3.5vw,40px);display:flex;flex-direction:column;gap:clamp(8px,1.8vh,16px);
+  box-shadow:0 20px 50px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08);overflow:auto}
+h2{margin:0;font-size:clamp(1.05rem,2.6vw,1.35rem)}
+.lead{margin:0;color:var(--muted);line-height:1.5;font-size:clamp(.9rem,2.1vw,1rem)}
+ol.steps{margin:0;padding-left:1.3em;line-height:1.6;font-size:clamp(.9rem,2.1vw,1rem)}
+ol.steps b{color:var(--yellow)}
+.group{display:flex;flex-direction:column;gap:8px}
+.group .lbl{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);font-weight:700}
+.toggles{display:flex;flex-wrap:wrap;gap:8px}
+.toggle{font:inherit;font-weight:700;font-size:clamp(.88rem,2.1vw,1rem);color:var(--muted);background:rgba(4,17,31,.45);border:2px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer;transition:.15s}
+.toggle:hover{border-color:var(--sky)}
+.toggle[aria-pressed="true"]{color:#04111f;border-color:transparent;background:linear-gradient(180deg,#bfeaff,var(--sky))}
+.toggle.t-neg[aria-pressed="true"]{background:linear-gradient(180deg,#ffc2ca,var(--red))}
+.toggle.t-aff[aria-pressed="true"]{background:linear-gradient(180deg,#c4f7da,var(--green))}
+details.rules{background:rgba(4,17,31,.4);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+details.rules summary{cursor:pointer;font-weight:700;color:var(--sky)}
+.rules table{width:100%;border-collapse:collapse;margin-top:8px;font-size:clamp(.82rem,1.9vw,.95rem)}
+.rules td{padding:6px 6px;border-top:1px solid rgba(255,255,255,.07);vertical-align:top;line-height:1.45}
+.rules td:first-child{font-weight:800;width:2.2em;text-align:center;font-size:1.1em}
+.rules .ex{color:var(--yellow);font-weight:600}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{font:inherit;font-weight:800;font-size:clamp(.95rem,2.3vw,1.08rem);border:none;border-radius:14px;padding:12px 22px;cursor:pointer;transition:transform .1s,filter .15s}
+.btn:active{transform:translateY(1px) scale(.98)}
+.btn.primary{color:#1a1300;background:linear-gradient(180deg,#fff3a6 0%,#ffd60a 45%,#e6ac00 100%);box-shadow:0 6px 20px rgba(255,214,10,.35),inset 0 1px 0 rgba(255,255,255,.7)}
+.btn.primary.pulse{animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 6px 20px rgba(255,214,10,.3),0 0 0 0 rgba(255,214,10,.45)}50%{box-shadow:0 6px 26px rgba(255,214,10,.5),0 0 0 10px rgba(255,214,10,0)}}
+.btn.ghost{color:var(--text);background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--sky)}
+.btn:disabled{opacity:.4;cursor:default;animation:none}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.badge{font-weight:800;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px;color:#04111f}
+.badge.t-aff{background:var(--green)}.badge.t-neg{background:var(--red)}.badge.t-q{background:var(--sky)}
+.count{color:var(--muted);font-weight:700;font-size:.9rem}
+.review{color:var(--yellow);font-weight:700;font-size:.85rem}
+.instr{margin:0;color:var(--muted);font-size:clamp(.92rem,2.2vw,1.05rem)}
+.instr b{color:var(--text)}
+.sentence{font-size:clamp(1.25rem,3.8vw,2.05rem);line-height:2.05;font-weight:650;margin:clamp(4px,2vh,20px) 0}
+.gap{font:inherit;color:var(--yellow);background:rgba(4,17,31,.65);border:none;border-bottom:3px solid var(--sky);border-radius:8px 8px 4px 4px;
+  padding:.05em .3em;margin:0 .05em;text-align:center;outline:none;min-width:3.5ch;max-width:58vw;transition:.15s;line-height:1.3;height:auto;vertical-align:baseline}
+.gap:focus{border-bottom-color:var(--yellow);box-shadow:0 0 0 3px rgba(255,214,10,.18)}
+.gap.ok{border-bottom-color:var(--green);color:var(--green)}
+.gap.bad{border-bottom-color:var(--red);color:var(--red);text-decoration:line-through;text-decoration-thickness:2px}
+.gap.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.hint{color:var(--muted);font-weight:500;font-size:.72em;white-space:nowrap}
+.fb{border-radius:16px;padding:12px 16px;line-height:1.5;font-size:clamp(.9rem,2.1vw,1.02rem);display:flex;flex-direction:column;gap:6px}
+.fb.ok{background:rgba(61,220,132,.12);border:1px solid rgba(61,220,132,.45)}
+.fb.bad{background:rgba(255,90,110,.12);border:1px solid rgba(255,90,110,.45)}
+.fb.almost{background:rgba(255,214,10,.1);border:1px solid rgba(255,214,10,.45)}
+.fb .head{font-weight:800;font-size:1.08em}
+.fb.ok .head{color:var(--green)}.fb.bad .head{color:var(--red)}.fb.almost .head{color:var(--yellow)}
+.fb .full{font-weight:600}
+.fb mark{background:none;color:var(--yellow);font-weight:800}
+.fb .tip{color:#cfe6f8}
+.fb .tip::before{content:"💡 "}
+.fb .note{color:#ffd0d6;font-weight:600}
+.fb .note::before{content:"⚠️ "}
+.listen{font:inherit;font-size:.85rem;font-weight:700;color:var(--sky);background:none;border:1px solid var(--line);border-radius:999px;padding:3px 12px;cursor:pointer;align-self:flex-start}
+.listen:hover{border-color:var(--sky)}
+.actions{margin-top:auto;display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.result{text-align:center;align-items:center;justify-content:center}
+.big{font-size:clamp(3rem,10vw,5rem);font-weight:900;line-height:1;background:linear-gradient(180deg,#fff6c2,#ffd60a 50%,#e0a800);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stars{font-size:clamp(1.6rem,5vw,2.4rem);letter-spacing:.15em}
+[hidden]{display:none !important}
+@media (max-height:560px){.sentence{line-height:1.8}.lead{display:none}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
+/* --- v2 additions --- */
+.head-right{display:flex;gap:8px;align-items:stretch}
+.gbtn{font:inherit;font-weight:800;font-size:.85rem;color:#1a1300;background:linear-gradient(180deg,#fff3a6,#ffd60a 50%,#e6ac00);border:none;border-radius:12px;padding:6px 14px;cursor:pointer;box-shadow:0 4px 14px rgba(255,214,10,.3)}
+.gbtn.big{font-size:clamp(.95rem,2.3vw,1.05rem);padding:11px 18px;align-self:flex-start;color:var(--text);background:rgba(255,255,255,.06);border:1px solid var(--line);box-shadow:none}
+.gbtn.big:hover{border-color:var(--yellow)}
+.bank{background:rgba(4,17,31,.5);border:1px dashed rgba(92,198,240,.5);border-radius:16px;padding:10px 12px}
+.bank .lbl{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);font-weight:700;margin-bottom:8px}
+.verbs{display:flex;flex-wrap:wrap;gap:8px}
+.verb{font-weight:700;font-size:clamp(.95rem,2.4vw,1.15rem);padding:6px 14px;border-radius:999px;background:linear-gradient(180deg,#f4f8fc,#c9d6e3);color:#0b2a4a;box-shadow:inset 0 1px 0 #fff,0 2px 6px rgba(0,0,0,.3)}
+.verb.right{background:linear-gradient(180deg,#c4f7da,var(--green));color:#04111f}
+.verb.dim{opacity:.35}
+.glink{font:inherit;font-size:.85rem;font-weight:700;color:var(--yellow);background:none;border:1px solid rgba(255,214,10,.4);border-radius:999px;padding:3px 12px;cursor:pointer}
+.fb .btns{display:flex;gap:8px;flex-wrap:wrap}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(2,8,16,.82);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:clamp(6px,2vw,24px);z-index:50}
+.modal .panel{position:relative;width:min(1150px,100%);max-height:100%;overflow:auto;border-radius:16px;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.modal img{display:block;width:100%;height:auto}
+.modal .close{position:sticky;top:8px;float:right;margin:8px 8px -48px 0;z-index:2;width:40px;height:40px;border-radius:50%;border:none;background:#0b2a4a;color:#fff;font-size:1.3rem;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+/* present simple poster (same look as the past simple poster) */
+.poster{font-family:"Segoe UI",system-ui,Arial,sans-serif;color:#1d2433;background:#fffdf5;padding:clamp(8px,1.6vw,18px);display:flex;flex-direction:column;gap:clamp(8px,1.4vw,14px)}
+.poster .ban{background:linear-gradient(180deg,#ffd84d,#f5b800);border-radius:10px;text-align:center;padding:6px 10px;font-weight:900;font-size:clamp(1.05rem,3vw,2rem);color:#0b2350;box-shadow:inset 0 -3px 0 rgba(0,0,0,.08)}
+.poster .ban span{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.poster table{width:100%;border-collapse:collapse;border:2px solid #e9c25a;background:#fff;font-size:clamp(.66rem,1.45vw,1rem)}
+.poster th{background:#e6e8fb;color:#123a8c;font-weight:800;padding:6px 4px;border:1px solid #e3d9b8;font-size:1.08em}
+.poster td{padding:6px 8px;border:1px solid #eadfbf;text-align:center;line-height:1.45;vertical-align:middle}
+.poster tr:nth-child(odd) td{background:#fffbea}
+.poster td.rule{text-align:left;background:#fff6d6 !important;width:24%}
+.poster .bl{color:#1f4fd1;font-weight:700}
+.poster .rd{color:#e0201b;font-weight:800}
+.poster .ok{color:#14963c;font-weight:800}
+.poster .no{color:#e0201b;text-decoration:line-through}
+
+/* --- present continuous additions --- */
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mode{font:inherit;text-align:left;color:var(--text);background:rgba(4,17,31,.45);border:2px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer;transition:.15s;display:flex;flex-direction:column;gap:4px}
+.mode:hover{border-color:var(--sky)}
+.mode b{font-size:clamp(.98rem,2.3vw,1.12rem)}
+.mode small{color:var(--muted);font-size:clamp(.78rem,1.8vw,.88rem);line-height:1.35}
+.mode[aria-pressed="true"]{border-color:var(--yellow);background:linear-gradient(180deg,rgba(255,214,10,.16),rgba(255,214,10,.04));box-shadow:0 0 0 3px rgba(255,214,10,.12)}
+.mode[aria-pressed="true"] b{color:var(--yellow)}
+.toggle.t-short[aria-pressed="true"]{background:linear-gradient(180deg,#ffe9a3,var(--yellow))}
+.badge.t-short{background:var(--yellow)}
+.tense{font-weight:800;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.sentence .vh{color:var(--muted);font-weight:500;font-size:.72em;white-space:nowrap}
+.sentence .q{color:var(--text)}
+.fb .sig,.sentence .sig{color:var(--sky);font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.fb .why{color:#cfe6f8;font-weight:600}
+.fb .why::before{content:"🔎 "}
+@media (max-width:560px){.modes{grid-template-columns:1fr}}
+/* theory */
+.gbtn.ghostb{color:var(--text);background:rgba(255,255,255,.06);border:1px solid var(--line);box-shadow:none}
+.gbtn.big.theoryb{color:#1a1300;background:linear-gradient(180deg,#fff3a6,#ffd60a 50%,#e6ac00);border:none;box-shadow:0 4px 14px rgba(255,214,10,.3)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px}
+.tab{font:inherit;font-weight:700;font-size:clamp(.85rem,2vw,.98rem);color:var(--muted);background:none;border:1px solid transparent;border-radius:999px;padding:6px 14px 6px 6px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.tab i{font-style:normal;display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:rgba(255,255,255,.08);font-size:.85em}
+.tab[aria-selected="true"]{color:var(--text);border-color:var(--line);background:rgba(255,255,255,.06)}
+.tab[aria-selected="true"] i{background:var(--yellow);color:#1a1300}
+.tpage{display:flex;flex-direction:column;gap:clamp(10px,2vh,18px)}
+.tpage h2 span{color:var(--yellow)}
+.tl{--past:#ff8a4c;--ps:#b5f23d;--fut:#5ce1f0;--pc:#ff6ec7}
+.tl-axis{position:relative;height:34px;margin:4px 2% 0}
+.tl-axis .line{position:absolute;left:0;right:12px;top:16px;height:3px;border-radius:3px;background:linear-gradient(90deg,#ffd166,var(--past) 20%,#ff4f7b 45%,#a66bff 65%,#4f8cff 82%,#4ee6a8)}
+.tl-axis .arrow{position:absolute;right:0;top:9px;width:0;height:0;border-left:16px solid #4ee6a8;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.tl-axis .pt{position:absolute;top:17px;transform:translate(-50%,-50%)}
+.tl-axis .p1{left:16.6%;width:18px;height:18px;border-radius:50%;background:var(--past);box-shadow:0 0 0 4px var(--bg1)}
+.tl-axis .p2{left:50%;display:flex;gap:9px;padding:0 6px;background:var(--bg1)}
+.tl-axis .p2 b{width:10px;height:10px;border-radius:50%;background:var(--ps)}
+.tl-axis .p3{left:83.3%;width:20px;height:20px;border-radius:50%;border:3px solid var(--fut);background:var(--bg1)}
+.tl-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tl-col{text-align:center;padding:10px 8px;border-radius:16px;background:rgba(4,17,31,.35);border:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.tl-col .when{font-weight:900;letter-spacing:.06em;text-transform:uppercase;font-size:.85rem}
+.tl-col .sig{color:var(--muted);font-size:.9rem}
+.tl-col h3{margin:4px 0 0;font-size:clamp(1rem,2.4vw,1.25rem)}
+.tl-col .use{color:var(--muted);font-size:clamp(.82rem,1.9vw,.95rem)}
+.tl-col .ex{font-size:clamp(.92rem,2.1vw,1.08rem);font-weight:600;margin-top:4px}
+.c-past .when,.c-past .ex b{color:var(--past)} .c-ps .when,.c-ps .ex b{color:var(--ps)} .c-fut .when,.c-fut .ex b{color:var(--fut)}
+.tl-pc{margin:0 auto;width:min(560px,100%);text-align:center;border-radius:16px;padding:12px 16px;background:linear-gradient(180deg,rgba(255,110,199,.14),rgba(255,110,199,.04));border:1px solid rgba(255,110,199,.5);border-top:4px solid var(--pc);display:flex;flex-direction:column;gap:6px}
+.tl-pc h3{margin:0;font-size:clamp(1.1rem,2.8vw,1.4rem)}
+.tl-pc .use{color:var(--muted)}
+.tl-pc .ex{font-size:clamp(.98rem,2.3vw,1.15rem);font-weight:600}
+.tl-pc .ex b{color:var(--pc)}
+.nowbar{position:relative;height:22px;margin:20px auto 4px;width:min(300px,80%)}
+.nowbar::before{content:"";position:absolute;left:0;right:0;top:10px;height:2px;background:rgba(255,255,255,.18)}
+.nowbar span{position:absolute;left:20%;right:20%;top:6px;height:10px;border-radius:5px;background:var(--pc);animation:grow 2.4s ease-in-out infinite alternate}
+.nowbar i{position:absolute;left:50%;top:0;width:3px;height:22px;background:#fff;border-radius:2px;transform:translateX(-50%)}
+.nowbar em{position:absolute;left:50%;top:-18px;transform:translateX(-50%);font-style:normal;font-size:.7rem;font-weight:800;letter-spacing:.12em;color:var(--pc)}
+@keyframes grow{from{left:32%;right:32%}to{left:12%;right:12%}}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cbox{border-radius:16px;padding:12px 14px;background:rgba(4,17,31,.4);border:1px solid var(--line);line-height:1.5}
+.cbox h4{margin:0 0 4px;font-size:1.02rem}
+.cbox.ps h4{color:#b5f23d}.cbox.pc h4{color:#ff6ec7}
+.cbox .ex b{color:var(--yellow)}
+.formula{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:clamp(1rem,2.6vw,1.3rem)}
+.formula .f{padding:8px 14px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.formula .f small{display:block;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.formula .f.be{border-color:rgba(92,198,240,.6);color:var(--sky)}
+.formula .f.ing{border-color:rgba(255,110,199,.6);color:#ff6ec7}
+.formula .op{color:var(--muted)}
+.ttable{width:100%;border-collapse:collapse;font-size:clamp(.82rem,1.95vw,1rem)}
+.ttable th{color:var(--sky);text-align:left;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;padding:6px 8px}
+.ttable td{padding:7px 8px;border-top:1px solid rgba(255,255,255,.08);vertical-align:top;line-height:1.45}
+.ttable td:first-child{font-weight:800;white-space:nowrap}
+.ttable .be{color:var(--sky);font-weight:800}.ttable .ing{color:#ff6ec7;font-weight:800}
+.ttable .no{color:var(--red);text-decoration:line-through;opacity:.85}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chips span{font-weight:700;font-size:.9rem;padding:4px 11px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+.cbox.ps .chips span{border-color:rgba(181,242,61,.45)} .cbox.pc .chips span{border-color:rgba(255,110,199,.5)}
+.note2{border-radius:14px;padding:10px 14px;background:rgba(255,214,10,.08);border:1px solid rgba(255,214,10,.4);line-height:1.5}
+.note2 b{color:var(--yellow)}
+@media (max-width:480px){.head-right{flex-wrap:wrap;gap:6px}.head-right .gbtn{padding:6px 10px}.chip{min-width:52px;padding:5px 8px}}
+@media (max-width:640px){.tl-cols,.compare{grid-template-columns:1fr}.tl-axis{display:none}.tab{padding-right:10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="kicker">English · Grammar Trainer</div>
+      <h1>Present <span>Continuous</span></h1>
+    </div>
+    <div class="head-right">
+      <button class="gbtn" id="btnTheoryTop" title="Theory">📖 Theory</button>
+      <div class="stats">
+        <div class="chip"><b id="sScore">0/0</b><small>Score</small></div>
+        <div class="chip"><b id="sStreak">0</b><small>Streak</small></div>
+        <div class="chip"><b id="sBest">0</b><small>Best</small></div>
+      </div>
+    </div>
+  </header>
+  <div class="progress"><i id="bar"></i></div>
+
+  <main>
+    <!-- START -->
+    <section class="card" id="vStart">
+      <div class="group">
+        <div class="lbl">Choose a game</div>
+        <div class="modes" id="modes">
+          <button class="mode" data-mode="pc" aria-pressed="true"><b>🔄 Present Continuous</b><small>What is happening now? Practise am / is / are + -ing.</small></button>
+          <button class="mode" data-mode="cmp" aria-pressed="false"><b>⚖️ Simple or Continuous?</b><small>Present simple or present continuous? Look for the signal words!</small></button>
+        </div>
+      </div>
+      <h2>How it works</h2>
+      <ol class="steps" id="steps"></ol>
+      <button class="gbtn big theoryb" id="btnTheoryStart">📖 Learn the theory first</button>
+      <div class="group">
+        <div class="lbl">What do you want to practise?</div>
+        <div class="toggles" id="typeToggles">
+          <button class="toggle t-aff" data-type="aff" aria-pressed="true">+ Positive</button>
+          <button class="toggle t-neg" data-type="neg" aria-pressed="true">– Negative</button>
+          <button class="toggle t-q" data-type="q" aria-pressed="true">? Questions</button>
+          <button class="toggle t-short" data-type="short" aria-pressed="true">✓ Short answers</button>
+        </div>
+      </div>
+      <div class="actions"><button class="btn primary pulse" id="btnStart">Start ▶</button></div>
+    </section>
+
+    <!-- THEORY -->
+    <section class="card" id="vTheory" hidden>
+      <div class="tabs" id="tabs">
+        <button class="tab" data-p="0" aria-selected="true"><i>1</i> When?</button>
+        <button class="tab" data-p="1" aria-selected="false"><i>2</i> How?</button>
+        <button class="tab" data-p="2" aria-selected="false"><i>3</i> Signal words</button>
+      </div>
+      
+<div class="tpage tl" data-p="0">
+  <h2>When does it <span>happen</span>?</h2>
+  <p class="lead">English has different tenses for different times. Here are the tenses you know – and the new one: the <b>present continuous</b>.</p>
+  <div class="tl-axis" aria-hidden="true"><div class="line"></div><div class="arrow"></div>
+    <div class="pt p1"></div><div class="pt p2"><b></b><b></b><b></b><b></b><b></b></div><div class="pt p3"></div></div>
+  <div class="tl-cols">
+    <div class="tl-col c-past"><div class="when">Past</div><div class="sig">yesterday</div><h3>📅 Past Simple</h3><div class="use">a finished action in the past</div><div class="ex">She <b>played</b> football yesterday.</div></div>
+    <div class="tl-col c-ps"><div class="when">Present</div><div class="sig">every Saturday</div><h3>🔁 Present Simple</h3><div class="use">habits and routines – again and again</div><div class="ex">She <b>plays</b> football every Saturday.</div></div>
+    <div class="tl-col c-fut"><div class="when">Future</div><div class="sig">tomorrow</div><h3>🔮 Will-future</h3><div class="use">a prediction about the future</div><div class="ex">I think she <b>will play</b> tomorrow.</div></div>
+  </div>
+  <div class="tl-pc">
+    <h3>✨ Present Continuous</h3>
+    <div class="use">an action that is happening <b>now</b> – it has started, but it has not finished yet</div>
+    <div class="nowbar" aria-hidden="true"><em>NOW</em><span></span><i></i></div>
+    <div class="ex">She <b>is playing</b> football right now.</div>
+  </div>
+  <div class="compare">
+    <div class="cbox ps"><h4>🔁 Present Simple</h4>It happens <b>again and again</b> (a habit) or it is <b>always true</b>.<div class="ex">Tom <b>reads</b> comics every evening.<br>Mia <b>lives</b> in Vaduz.</div></div>
+    <div class="cbox pc"><h4>✨ Present Continuous</h4>It is happening <b>now</b> – or only for a <b>short time</b>.<div class="ex">Look! Tom <b>is reading</b> a comic.<br>Mia <b>is staying</b> with her cousins this week.</div></div>
+  </div>
+</div>
+
+<div class="tpage" data-p="1" hidden>
+  <h2>How do you <span>make</span> the present continuous?</h2>
+  <div class="formula"><span class="f">subject</span><span class="op">+</span><span class="f be"><small>be</small>am / is / are</span><span class="op">+</span><span class="f ing"><small>verb</small>-ing</span></div>
+  <table class="ttable">
+    <tr><th>Who?</th><th>+ Positive</th><th>– Negative</th><th>? Question</th><th>✓ Short answer</th></tr>
+    <tr><td>I</td><td>I <span class="be">am</span> read<span class="ing">ing</span>.<br>I<span class="be">'m</span> read<span class="ing">ing</span>.</td><td>I<span class="be">'m not</span> read<span class="ing">ing</span>.</td><td><span class="be">Am</span> I read<span class="ing">ing</span>?</td><td>Yes, you are.<br>No, you aren't.</td></tr>
+    <tr><td>he / she / it</td><td>She <span class="be">is</span> read<span class="ing">ing</span>.<br>She<span class="be">'s</span> read<span class="ing">ing</span>.</td><td>She <span class="be">isn't</span> read<span class="ing">ing</span>.</td><td><span class="be">Is</span> she read<span class="ing">ing</span>?</td><td>Yes, she is.<br>No, she isn't.</td></tr>
+    <tr><td>you / we / they</td><td>We <span class="be">are</span> read<span class="ing">ing</span>.<br>We<span class="be">'re</span> read<span class="ing">ing</span>.</td><td>We <span class="be">aren't</span> read<span class="ing">ing</span>.</td><td><span class="be">Are</span> we read<span class="ing">ing</span>?</td><td>Yes, you are.<br>No, you aren't.</td></tr>
+    <tr><td>Question words</td><td colspan="4"><b>What</b> <span class="be">are</span> you do<span class="ing">ing</span>? · <b>Where</b> <span class="be">is</span> Tom go<span class="ing">ing</span>? · <b>Why</b> <span class="be">are</span> they laugh<span class="ing">ing</span>?</td></tr>
+  </table>
+  <h2 style="margin-top:4px">Spelling: verb + <span>-ing</span></h2>
+  <table class="ttable">
+    <tr><th>Rule</th><th>Examples</th></tr>
+    <tr><td>Most verbs</td><td>just add <span class="ing">-ing</span>: play → play<span class="ing">ing</span>, read → read<span class="ing">ing</span>, watch → watch<span class="ing">ing</span></td></tr>
+    <tr><td>Verb ends in -e</td><td>drop the <b>e</b>: make → mak<span class="ing">ing</span>, ride → rid<span class="ing">ing</span>, dance → danc<span class="ing">ing</span>, have → hav<span class="ing">ing</span></td></tr>
+    <tr><td>Short verb: consonant + vowel + consonant</td><td>double the last letter: sit → sit<span class="ing">ting</span>, swim → swim<span class="ing">ming</span>, run → run<span class="ing">ning</span>, get → get<span class="ing">ting</span>, stop → stop<span class="ing">ping</span></td></tr>
+    <tr><td>Verb ends in -y</td><td>the <b>y stays</b>: cry → cry<span class="ing">ing</span>, study → study<span class="ing">ing</span>, carry → carry<span class="ing">ing</span> &nbsp;<span style="color:var(--muted)">(not like he cr<b>ies</b> / he stud<b>ies</b>!)</span></td></tr>
+    <tr><td>Verb ends in -ie</td><td><b>ie → y</b>: lie → l<span class="ing">ying</span>, die → d<span class="ing">ying</span></td></tr>
+  </table>
+</div>
+
+<div class="tpage" data-p="2" hidden>
+  <h2>Signal <span>words</span></h2>
+  <p class="lead">Signal words help you to choose the right tense. Look for them in the sentence!</p>
+  <div class="compare">
+    <div class="cbox pc"><h4>✨ Present Continuous – now / for a short time</h4>
+      <div class="chips"><span>now</span><span>right now</span><span>at the moment</span><span>today</span><span>tonight</span><span>this week</span><span>this month</span><span>this year</span></div>
+      <div style="margin-top:8px">Also when someone says:</div>
+      <div class="chips"><span>Look!</span><span>Listen!</span><span>Be quiet!</span><span>Hurry up!</span><span>Where's …?</span></div>
+      <div class="ex" style="margin-top:8px"><b>Listen!</b> The baby <b>is crying</b>.<br>I'm not working <b>at the moment</b>.</div>
+    </div>
+    <div class="cbox ps"><h4>🔁 Present Simple – again and again</h4>
+      <div class="chips"><span>always</span><span>usually</span><span>often</span><span>sometimes</span><span>never</span></div>
+      <div class="chips"><span>every day</span><span>every week</span><span>on Mondays</span><span>at the weekend</span><span>once a week</span><span>in the morning</span></div>
+      <div class="ex" style="margin-top:8px">We <b>often</b> play cards.<br>She walks to school <b>every day</b>.</div>
+    </div>
+  </div>
+  <table class="ttable">
+    <tr><th>Where do they go?</th><th>Examples</th></tr>
+    <tr><td>now, at the moment, today …</td><td>usually at the <b>end</b> of the sentence: We are watching a film <b>at the moment</b>.</td></tr>
+    <tr><td>Look! Listen! …</td><td>at the <b>beginning</b>: <b>Look!</b> It's snowing.</td></tr>
+    <tr><td>always, often, never …</td><td><b>before</b> the verb: Tom <b>never</b> eats fish.</td></tr>
+  </table>
+  <div class="note2"><b>State verbs – no -ing!</b> Some verbs are not actions. They are <b>always present simple</b>, even with <i>now</i>:<br>
+    like · love · hate · want · need · know · understand · remember · believe · belong to<br>
+    ✓ I <b>want</b> a drink now. <span style="color:var(--red);text-decoration:line-through">I am wanting a drink now.</span><br>
+    <b>have</b>: Mia <b>has</b> a dog (= owns). But: Mia <b>is having</b> lunch / a shower (= an action).</div>
+</div>
+
+      <div class="actions">
+        <button class="btn ghost" id="btnTPrev">← Back</button>
+        <button class="btn primary" id="btnTNext">Next →</button>
+        <button class="btn primary pulse" id="btnTGo" hidden>Start practising ▶</button>
+      </div>
+    </section>
+
+    <!-- TASK -->
+    <section class="card" id="vTask" hidden>
+      <div class="meta">
+        <span class="badge" id="badge"></span>
+        <span class="review" id="reviewInfo" hidden>🔁 Try your mistakes again</span>
+        <span class="count" id="count"></span>
+      </div>
+      <p class="instr" id="instr"></p>
+      <div class="bank" id="bankBox"><div class="lbl">Choose the right verb</div><div class="verbs" id="bank"></div></div>
+      <div class="sentence" id="sentence"></div>
+      <div class="fb" id="fb" hidden></div>
+      <div class="actions">
+        <button class="btn ghost" id="btnShow">Show answer</button>
+        <button class="btn primary" id="btnCheck">Check ✓</button>
+        <button class="btn primary pulse" id="btnNext" hidden>Next →</button>
+      </div>
+    </section>
+
+    <!-- RESULT -->
+    <section class="card result" id="vResult" hidden>
+      <div class="stars" id="rStars"></div>
+      <div class="big" id="rScore"></div>
+      <h2 id="rMsg"></h2>
+      <p class="lead" id="rInfo"></p>
+      <div class="row" style="justify-content:center">
+        <button class="btn ghost" id="btnSettings">⚙ Change settings</button>
+        <button class="btn primary pulse" id="btnAgain">Play again ↻</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+
+<script>
+const D = {"key": "present-continuous-trainer", "subjects": [{"t": "I", "p": "1s"}, {"t": "you", "p": "2"}, {"t": "he", "p": "3s"}, {"t": "she", "p": "3s"}, {"t": "we", "p": "1p"}, {"t": "they", "p": "3p", "pr": "they"}, {"t": "Tom", "p": "3s", "pr": "he"}, {"t": "Mia", "p": "3s", "pr": "she"}, {"t": "my brother", "p": "3s", "pr": "he"}, {"t": "my sister", "p": "3s", "pr": "she"}, {"t": "my friends", "p": "3p", "pr": "they"}, {"t": "Lisa and Sam", "p": "3p", "pr": "they"}], "pc": [{"v": "play", "r": "football in the park right now.", "alt": ["watch"]}, {"v": "play", "r": "the piano in the music room.", "f": "t"}, {"v": "read", "r": "a comic in bed.", "f": "t"}, {"v": "watch", "r": "a funny video on the tablet.", "f": "t"}, {"v": "eat", "r": "an apple at the moment.", "f": "t"}, {"v": "drink", "r": "a glass of milk in the kitchen.", "f": "t"}, {"v": "write", "r": "a birthday card for Grandpa.", "f": "t"}, {"v": "make", "r": "pancakes for breakfast.", "f": "t"}, {"v": "cook", "r": "spaghetti for the whole family.", "f": "t"}, {"v": "ride", "r": "a horse on the farm today.", "f": "t", "alt": ["watch", "wash", "help"]}, {"v": "dance", "r": "to the music at the school party.", "f": "i"}, {"v": "sing", "r": "a song for the school concert.", "f": "t", "alt": ["write", "learn", "play"]}, {"v": "swim", "r": "in the lake this afternoon.", "f": "i"}, {"v": "run", "r": "to the bus stop because the bus is coming.", "f": "i"}, {"v": "sit", "r": "on the sofa next to the cat.", "f": "i"}, {"v": "lie", "r": "in the sun on the beach.", "f": "i"}, {"v": "sleep", "r": "in a tent this week.", "f": "i"}, {"v": "wait", "r": "for the bus in the rain.", "f": "i"}, {"v": "stop", "r": "at the traffic lights.", "f": "i", "s": {"t": "the bus", "p": "3s", "pr": "it"}}, {"v": "travel", "r": "to Scotland by train this week.", "f": "i"}, {"v": "get", "r": "ready for school.", "f": "i"}, {"v": "put", "r": "the plates on the table.", "f": "t"}, {"v": "plan", "r": "a surprise party for Mum.", "f": "t"}, {"v": "shop", "r": "for new trainers in town.", "f": "i"}, {"v": "chat", "r": "with friends online.", "f": "i"}, {"v": "cry", "r": "because it is hungry.", "f": "i", "s": {"t": "the baby", "p": "3s", "pr": "it"}, "pre": "Listen!", "ty": "aqs"}, {"v": "rain", "r": "outside.", "f": "i", "alt": ["snow"], "s": {"t": "it", "p": "3s", "pr": "it"}}, {"v": "snow", "r": "in the mountains today.", "f": "i", "alt": ["rain"], "s": {"t": "it", "p": "3s", "pr": "it"}}, {"v": "study", "r": "for the maths test.", "f": "i"}, {"v": "learn", "r": "a new song for the concert.", "f": "t", "alt": ["sing", "write", "play"]}, {"v": "help", "r": "Dad in the garden.", "f": "t", "alt": ["watch"]}, {"v": "clean", "r": "the windows today.", "f": "t"}, {"v": "wash", "r": "the car in front of the house.", "f": "t"}, {"v": "carry", "r": "a big box upstairs.", "f": "t"}, {"v": "wear", "r": "a red jumper today.", "f": "t"}, {"v": "take", "r": "photos of the mountains.", "f": "t"}, {"v": "have", "r": "breakfast in the kitchen.", "f": "t", "alt": ["eat", "make", "cook"]}, {"v": "do", "r": "homework in the library.", "f": "t"}, {"v": "look", "r": "for the keys.", "f": "i"}, {"v": "listen", "r": "to the teacher.", "f": "i"}, {"v": "talk", "r": "on the phone.", "f": "i"}, {"v": "laugh", "r": "at a funny joke.", "f": "i"}, {"v": "smile", "r": "at the camera.", "f": "i"}, {"v": "fly", "r": "south for the winter.", "f": "i", "s": {"t": "the birds", "p": "3p", "pr": "they"}}, {"v": "build", "r": "a snowman in the garden.", "f": "t"}, {"v": "paint", "r": "a picture of a horse.", "f": "t"}, {"v": "tidy", "r": "the classroom after the lesson.", "f": "t"}, {"v": "try", "r": "on new shoes in the shop.", "f": "t"}, {"v": "come", "r": "round the corner.", "f": "i", "s": {"t": "the bus", "p": "3s", "pr": "it"}, "pre": "Hurry up!", "ty": "aqs"}, {"v": "leave", "r": "now.", "f": "i", "s": {"t": "the train", "p": "3s", "pr": "it"}, "pre": "Hurry up!", "ty": "aqs"}, {"v": "use", "r": "the computer at the moment.", "f": "t"}, {"v": "win", "r": "the match 3–1.", "f": "t", "s": {"t": "our team", "p": "3s", "pr": "it"}}], "cmp": [{"t": "ps", "v": "play", "r": "tennis every Saturday.", "why": "habit", "sig": "every Saturday"}, {"t": "ps", "v": "get up", "r": "at seven every morning.", "why": "habit", "sig": "every morning"}, {"t": "ps", "v": "walk", "r": "to school every day.", "why": "habit", "sig": "every day"}, {"t": "ps", "v": "have", "r": "breakfast at seven.", "why": "habit", "sig": "usually", "mid": "usually", "ty": "aq"}, {"t": "ps", "v": "go", "r": "to bed at nine.", "why": "habit", "sig": "always", "mid": "always", "ty": "aq"}, {"t": "ps", "v": "watch", "r": "cartoons on Sundays.", "why": "habit", "sig": "often", "mid": "often", "ty": "aq"}, {"t": "ps", "v": "eat", "r": "fish.", "why": "habit", "sig": "never", "mid": "never", "ty": "a"}, {"t": "ps", "v": "help", "r": "Dad in the kitchen.", "why": "habit", "sig": "sometimes", "mid": "sometimes", "ty": "a"}, {"t": "ps", "v": "visit", "r": "Grandma once a week.", "why": "habit", "sig": "once a week"}, {"t": "ps", "v": "take", "r": "the bus to school on Mondays.", "why": "habit", "sig": "on Mondays"}, {"t": "ps", "v": "do", "r": "homework after school every day.", "why": "habit", "sig": "every day"}, {"t": "ps", "v": "open", "r": "at eight o'clock every morning.", "why": "habit", "sig": "every morning", "s": {"t": "the shop", "p": "3s", "pr": "it"}}, {"t": "ps", "v": "snow", "r": "a lot here in winter.", "why": "habit", "sig": "in winter", "s": {"t": "it", "p": "3s", "pr": "it"}}, {"t": "ps", "v": "practise", "r": "the piano every evening.", "why": "habit", "sig": "every evening"}, {"t": "ps", "v": "go", "r": "swimming?", "why": "habit", "sig": "How often", "wh": "How often", "rq": "swimming?", "ty": "q"}, {"t": "ps", "v": "get up", "r": "", "why": "habit", "sig": "usually", "mid": "usually", "wh": "What time", "rq": "?", "ty": "q"}, {"t": "ps", "v": "rise", "r": "in the east.", "why": "fact", "s": {"t": "the sun", "p": "3s", "pr": "it"}, "ty": "aq"}, {"t": "ps", "v": "work", "r": "in a bank.", "why": "perm", "s": {"t": "my dad", "p": "3s", "pr": "he"}}, {"t": "ps", "v": "live", "r": "in Vaduz.", "why": "perm", "s": {"t": "my cousins", "p": "3p", "pr": "they"}}, {"t": "ps", "v": "live", "r": "", "why": "perm", "wh": "Where", "rq": "?", "ty": "q"}, {"t": "ps", "v": "speak", "r": "three languages.", "why": "perm"}, {"t": "ps", "v": "like", "r": "this song very much.", "why": "state"}, {"t": "ps", "v": "want", "r": "a new bike now.", "why": "state", "sig": "now"}, {"t": "ps", "v": "need", "r": "help with the homework right now.", "why": "state", "sig": "right now"}, {"t": "ps", "v": "know", "r": "the answer.", "why": "state"}, {"t": "ps", "v": "understand", "r": "the question now.", "why": "state", "sig": "now"}, {"t": "ps", "v": "belong", "r": "to Mia.", "why": "state", "s": {"t": "this bag", "p": "3s", "pr": "it"}, "ty": "anq"}, {"t": "ps", "v": "love", "r": "Christmas.", "why": "state"}, {"t": "ps", "v": "remember", "r": "her name.", "why": "state"}, {"t": "ps", "v": "have", "r": "a new phone.", "why": "have", "s": {"t": "Mia", "p": "3s", "pr": "she"}}, {"t": "pc", "v": "ride", "r": "a horse.", "why": "look", "sig": "Look!", "s": {"t": "Tom", "p": "3s", "pr": "he"}, "pre": "Look!", "ty": "aq"}, {"t": "pc", "v": "cry", "r": ".", "why": "look", "sig": "Listen!", "s": {"t": "the baby", "p": "3s", "pr": "it"}, "pre": "Listen!", "ty": "aq"}, {"t": "pc", "v": "sleep", "r": "on the sofa.", "why": "look", "sig": "Shh!", "s": {"t": "Grandpa", "p": "3s", "pr": "he"}, "pre": "Shh!", "ty": "aq"}, {"t": "pc", "v": "climb", "r": "the tree.", "why": "look", "sig": "Look!", "s": {"t": "the cat", "p": "3s", "pr": "it"}, "pre": "Look!", "ty": "aq"}, {"t": "pc", "v": "play", "r": "computer games at the moment.", "why": "now", "sig": "at the moment"}, {"t": "pc", "v": "watch", "r": "a film right now.", "why": "now", "sig": "right now"}, {"t": "pc", "v": "rain", "r": "at the moment.", "why": "now", "sig": "at the moment", "s": {"t": "it", "p": "3s", "pr": "it"}}, {"t": "pc", "v": "wait", "r": "for the bus now.", "why": "now", "sig": "now"}, {"t": "pc", "v": "talk", "r": "to Mum on the phone at the moment.", "why": "now", "sig": "at the moment"}, {"t": "pc", "v": "leave", "r": ".", "why": "look", "sig": "Hurry up!", "s": {"t": "the train", "p": "3s", "pr": "it"}, "pre": "Hurry up!", "ty": "aq"}, {"t": "pc", "v": "do", "r": "at the moment?", "why": "now", "sig": "at the moment", "wh": "What", "ty": "q"}, {"t": "pc", "v": "laugh", "r": "?", "why": "now", "sig": "Why", "wh": "Why", "ty": "q"}, {"t": "pc", "v": "talk", "r": "to right now?", "why": "now", "sig": "right now", "s": {"t": "Tom", "p": "3s", "pr": "he"}, "wh": "Who", "ty": "q"}, {"t": "pc", "v": "do", "r": "my homework.", "why": "now", "sig": "Be quiet!", "s": {"t": "I", "p": "1s"}, "pre": "Be quiet!", "ty": "a"}, {"t": "pc", "v": "have", "r": "a shower.", "why": "haveing", "sig": "Where's Tom?", "s": {"t": "he", "p": "3s", "pr": "he"}, "pre": "Where's Tom? –", "ty": "a"}, {"t": "pc", "v": "have", "r": "lunch at the moment.", "why": "haveing", "sig": "at the moment"}, {"t": "pc", "v": "wear", "r": "a jacket today because it's cold.", "why": "temp", "sig": "today"}, {"t": "pc", "v": "stay", "r": "with our cousins this week.", "why": "temp", "sig": "this week", "s": {"t": "we", "p": "1p"}}, {"t": "pc", "v": "learn", "r": "to swim this summer.", "why": "temp", "sig": "this summer"}, {"t": "pc", "v": "sit", "r": "next to Leo today.", "why": "temp", "sig": "today"}, {"t": "pc", "v": "take", "r": "the train this week because the car is broken.", "why": "temp", "sig": "this week"}], "why": {"habit": "{sig} → a <b>habit</b> (it happens again and again) → <b>present simple</b>", "fact": "This is a <b>fact</b> – it is always true → <b>present simple</b>", "perm": "This is <b>always</b> so (not only now) → <b>present simple</b>", "state": "{v} is a <b>state verb</b> → no -ing, even with now → <b>present simple</b>", "have": "<b>have</b> = own something (a phone, a dog …) → <b>present simple</b>", "haveing": "<b>have</b> a shower / lunch = an action → <b>present continuous</b> is OK", "look": "{sig} → it is happening <b>now</b> → <b>present continuous</b>", "now": "{sig} → it is happening <b>now</b> → <b>present continuous</b>", "temp": "{sig} → only for a <b>short time</b>, not always → <b>present continuous</b>"}, "steps": {"pc": "<li>Choose what you want to practise.</li><li>Read the sentence. <b>Choose the right verb</b> from the box.</li><li><b>Type</b> the verb in the present continuous: <b>am / is / are + -ing</b>.</li><li>Negative sentences: use the <b>short form</b> (I'm not / isn't / aren't).</li><li>10 tasks per round. At the end, you try your mistakes again.</li>", "cmp": "<li>Choose what you want to practise.</li><li>Read the sentence. Look for <b>signal words</b> like <b>every day</b> or <b>now</b>.</li><li>Present simple or present continuous? <b>Type</b> the right form of the verb in (brackets).</li><li>Negative sentences: use the <b>short form</b> (don't / doesn't / isn't / aren't).</li><li>10 tasks per round. At the end, you try your mistakes again.</li>"}, "instr": {"pc": {"aff": "Choose the right verb. Write <b>am / is / are + -ing</b>.", "neg": "Choose the right verb. Make the sentence <b>negative</b> (short form: <b>'m not / isn't / aren't</b>).", "q": "Choose the right verb and complete the <b>question</b>.", "short": "Write the <b>short answer</b> (no -ing!)."}, "cmp": {"aff": "Present simple or present continuous? Write the correct form of the verb.", "neg": "Present simple or present continuous? Make the sentence <b>negative</b> (short form!).", "q": "Present simple or present continuous? Complete the <b>question</b>."}}, "shortHint": "is not → <b>isn't</b> · are not → <b>aren't</b> · I am not → <b>I'm not</b> · does not → <b>doesn't</b> · do not → <b>don't</b>"};
+const ROUND = 10, BANK = 6;
+const THING = ['buy','take','carry','make','use','put','wear','clean','wash','eat','drink','read','write','watch','paint','build','plan','try','learn','cook','have','do','sing','play','win'];
+const INTR = ['swim','run','sit','sleep','wait','play','dance','sing','lie','travel','come','leave','talk','chat','laugh','cry','smile','stop','fly','shop','listen','look','study','get','rain','snow'];
+const AMBI = ['read','eat','cook','paint','write','wash','drink','watch','clean','help','tidy','learn','win','build','do','have','ride'];
+const $ = id => document.getElementById(id);
+const rnd = n => Math.floor(Math.random() * n);
+const pick = a => a[rnd(a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const norm = s => (s || '').toLowerCase().replace(/[’‘´`ʼ′]/g, "'").replace(/\s+/g, ' ').trim().replace(/[.?!,]+$/, '');
+const TYPES = { aff: { label: '+ Positive', cls: 't-aff' }, neg: { label: '– Negative', cls: 't-neg' }, q: { label: '? Question', cls: 't-q' }, short: { label: '✓ Short answer', cls: 't-short' } };
+const LETTER = { a: 'aff', n: 'neg', q: 'q', s: 'short' };
+
+/* ---------- verb forms ---------- */
+const DOUBLE = ['get','sit','swim','stop','put','run','plan','shop','chat','travel','win','begin','cut','shut','hit','jog','clap','forget'];
+function ingOne(b) {
+  if (b === 'be') return 'being';
+  if (/ie$/.test(b)) return b.slice(0, -2) + 'ying';
+  if (DOUBLE.includes(b)) return b + b.slice(-1) + 'ing';
+  if (/[^aeiouy]e$/.test(b) || b === 'have') return b.slice(0, -1) + 'ing';
+  return b + 'ing';
+}
+function ing(v) { const w = v.split(' '); w[0] = ingOne(w[0]); return w.join(' '); }
+function ingAlts(v) { const a = [ing(v)]; if (v.startsWith('travel')) a.push(v.replace('travel', 'traveling')); return a; }
+function s3(v) {
+  const w = v.split(' '), b = w[0];
+  let s;
+  if (b === 'have') s = 'has';
+  else if (/[^aeiou]y$/.test(b)) s = b.slice(0, -1) + 'ies';
+  else if (/(s|sh|ch|x|z|o)$/.test(b)) s = b + 'es';
+  else s = b + 's';
+  w[0] = s; return w.join(' ');
+}
+const beOf = p => p === '1s' ? 'am' : p === '3s' ? 'is' : 'are';
+const beC = p => p === '1s' ? "'m" : p === '3s' ? "'s" : "'re";
+const beNeg = p => p === '1s' ? ["'m not", 'am not'] : p === '3s' ? ["isn't", "'s not"] : ["aren't", "'re not"];
+const beLong = p => p === '1s' ? [] : [beOf(p) + ' not'];
+
+/* gaps for one tense / type / subject */
+function gapsFor(tense, type, v, subj) {
+  const p = subj.p, third = p === '3s';
+  if (tense === 'pc') {
+    const ings = ingAlts(v);
+    if (type === 'aff') return [{ ans: ings.flatMap(x => [beOf(p) + ' ' + x, beC(p) + ' ' + x]) }];
+    if (type === 'neg') return [{ ans: ings.flatMap(x => beNeg(p).map(n => n + ' ' + x)), long: ings.flatMap(x => beLong(p).map(n => n + ' ' + x)) }];
+    if (type === 'q') return [{ ans: [beOf(p)], aux: true }, { ans: ings }];
+    // short answer
+    const pr = shortPron(subj), yes = subj.yes;
+    if (yes) return [{ ans: [pr.t + ' ' + beOf(pr.p)], short: true }];
+    const ns = beNeg(pr.p);
+    return [{ ans: pr.p === '1s' ? ["i'm not"] : ns.map(n => n.startsWith("'") ? pr.t + n : pr.t + ' ' + n), long: [pr.t + ' ' + beOf(pr.p) + ' not'], short: true }];
+  }
+  if (type === 'aff') return [{ ans: [third ? s3(v) : v] }];
+  if (type === 'neg') return [{ ans: [(third ? "doesn't " : "don't ") + v], long: [(third ? 'does not ' : 'do not ') + v] }];
+  return [{ ans: [third ? 'does' : 'do'], aux: true }, { ans: [v] }];
+}
+/* pronoun for the short answer (Are you …? – Yes, I am.) */
+function shortPron(subj) {
+  if (subj.p === '2') return { t: 'i', p: '1s', show: 'I' };
+  const pr = subj.pr || subj.t.toLowerCase();
+  return { t: pr.toLowerCase(), p: subj.p, show: pr === 'i' ? 'I' : pr };
+}
+
+/* ---------- storage ---------- */
+let best = 0;
+const bestKey = () => D.key + '-' + settings.mode + '-best';
+function loadBest() { try { best = +localStorage.getItem(bestKey()) || 0; } catch (e) { best = 0; } }
+function saveBest() { try { localStorage.setItem(bestKey(), best); } catch (e) {} }
+
+
+/* ---------- settings ---------- */
+const settings = { mode: 'pc', types: { pc: new Set(['aff', 'neg', 'q', 'short']), cmp: new Set(['aff', 'neg', 'q']) } };
+function renderSettings() {
+  document.querySelectorAll('#modes .mode').forEach(b => b.setAttribute('aria-pressed', b.dataset.mode === settings.mode));
+  const ts = settings.types[settings.mode];
+  document.querySelectorAll('#typeToggles .toggle').forEach(b => {
+    const t = b.dataset.type;
+    b.hidden = settings.mode === 'cmp' && t === 'short';
+    b.setAttribute('aria-pressed', ts.has(t));
+  });
+  $('steps').innerHTML = D.steps[settings.mode];
+  loadBest(); updateStats();
+}
+document.querySelectorAll('#modes .mode').forEach(b => b.onclick = () => { settings.mode = b.dataset.mode; renderSettings(); });
+document.querySelectorAll('#typeToggles .toggle').forEach(btn => {
+  btn.onclick = () => {
+    const t = btn.dataset.type, ts = settings.types[settings.mode];
+    if (ts.has(t)) { if (ts.size === 1) return; ts.delete(t); } else ts.add(t);
+    btn.setAttribute('aria-pressed', ts.has(t));
+  };
+});
+
+/* ---------- state ---------- */
+let S = {};
+function show(view) { ['vStart', 'vTask', 'vResult', 'vTheory'].forEach(v => $(v).hidden = v !== view); }
+
+/* ---------- theory ---------- */
+let tPage = 0, tBack = 'vStart';
+function tShow(n) {
+  tPage = Math.max(0, Math.min(2, n));
+  document.querySelectorAll('.tpage').forEach((el, i) => el.hidden = i !== tPage);
+  document.querySelectorAll('#tabs .tab').forEach((el, i) => el.setAttribute('aria-selected', i === tPage));
+  $('btnTPrev').disabled = tPage === 0;
+  $('btnTNext').hidden = tPage === 2;
+  $('btnTNext').className = 'btn ' + (tBack === 'vTask' ? 'ghost' : 'primary');
+  $('btnTGo').hidden = tPage !== 2 && tBack !== 'vTask';
+  $('btnTGo').textContent = tBack === 'vTask' ? 'Back to the game ▶' : 'Start practising ▶';
+  $('vTheory').scrollTop = 0;
+}
+function openTheory(page) {
+  const cur = ['vStart', 'vTask', 'vResult'].find(v => !$(v).hidden);
+  if (cur) tBack = cur;
+  show('vTheory'); tShow(page || 0);
+}
+$('btnTheoryTop').onclick = () => openTheory(0);
+$('btnTheoryStart').onclick = () => openTheory(0);
+document.querySelectorAll('#tabs .tab').forEach((b, i) => b.onclick = () => tShow(i));
+$('btnTPrev').onclick = () => tShow(tPage - 1);
+$('btnTNext').onclick = () => tShow(tPage + 1);
+$('btnTGo').onclick = () => show(tBack);
+function updateStats() {
+  $('sScore').textContent = (S.correct || 0) + '/' + (S.answered || 0);
+  $('sStreak').textContent = S.streak || 0;
+  $('sBest').textContent = best;
+  const total = S.queue ? S.queue.length : 1;
+  $('bar').style.width = (S.queue ? (S.phase === 'main' ? (S.idx / total) * 100 : 100) : 0) + '%';
+}
+
+/* ---------- build tasks ---------- */
+const tyOf = it => (it.ty || (settings.mode === 'pc' ? 'anqs' : 'anq')).split('').map(c => LETTER[c]);
+function chooseSubject(item, type) {
+  let s;
+  if (item.s) s = Object.assign({}, item.s);
+  else {
+    let list = D.subjects;
+    if (type === 'q' || type === 'short') list = list.filter(x => x.t !== 'I');
+    if (type === 'short') list = list.filter(x => x.t !== 'we');
+    const third = Math.random() < 0.5;
+    const f = list.filter(x => (x.p === '3s') === third);
+    s = Object.assign({}, pick(f.length ? f : list));
+  }
+  if (type === 'short') s.yes = Math.random() < 0.5;
+  return s;
+}
+function blocked(item) {
+  const b = new Set([item.v, ...(item.alt || [])]);
+  if (item.f && item.f.includes('t')) THING.forEach(v => b.add(v));
+  if (item.f && item.f.includes('i')) INTR.concat(AMBI).forEach(v => b.add(v));
+  return b;
+}
+function makeBank(item) {
+  const bl = blocked(item);
+  const verbs = [...new Set(D.pc.map(it => it.v))].filter(v => !bl.has(v));
+  return shuffle([item.v, ...shuffle(verbs).slice(0, BANK - 1)]);
+}
+function makeTask(item, type, subj, bank) {
+  subj = subj || chooseSubject(item, type);
+  const tense = settings.mode === 'pc' ? 'pc' : item.t;
+  const t = { item, type, subj, tense, mode: settings.mode };
+  t.gaps = gapsFor(tense, type, item.v, subj);
+  t.other = settings.mode === 'cmp' ? gapsFor(tense === 'pc' ? 'ps' : 'pc', type, item.v, subj) : null;
+  if (settings.mode === 'pc' && type !== 'short' && bank !== false) t.bank = bank || makeBank(item);
+  return t;
+}
+function buildRound() {
+  const types = [...settings.types[settings.mode]];
+  let src = settings.mode === 'pc' ? D.pc : D.cmp;
+  src = src.filter(it => tyOf(it).some(x => types.includes(x)));
+  let items = [];
+  if (settings.mode === 'pc') {
+    const seen = new Set();
+    for (const it of shuffle(src)) { if (!seen.has(it.v)) { seen.add(it.v); items.push(it); } if (items.length === ROUND) break; }
+  } else {
+    // about half present simple, half present continuous
+    const pc = shuffle(src.filter(i => i.t === 'pc')), ps = shuffle(src.filter(i => i.t === 'ps'));
+    const nPc = Math.min(pc.length, ROUND - Math.min(ps.length, rnd(3) + 4));
+    items = shuffle(pc.slice(0, nPc).concat(ps.slice(0, ROUND - nPc)));
+  }
+  // give each item a type it allows, and mix the types
+  let typeList = [];
+  while (typeList.length < ROUND * 3) typeList = typeList.concat(shuffle(types));
+  const queue = items.map(it => {
+    const ok = tyOf(it).filter(x => types.includes(x));
+    const i = typeList.findIndex(x => ok.includes(x));
+    const ty = i > -1 ? typeList.splice(i, 1)[0] : pick(ok);
+    return makeTask(it, ty);
+  });
+  S = { queue, idx: 0, phase: 'main', correct: 0, answered: 0, streak: 0, mistakes: [] };
+}
+
+/* ---------- sentence ---------- */
+function parts(t) {
+  const it = t.item, s = t.subj.t, pre = it.pre ? [it.pre] : [];
+  const mid = it.mid ? [it.mid] : [];
+  const vh = t.mode === 'cmp' ? [{ vh: t.type === 'neg' ? 'not ' + it.v : it.v }] : [];
+  if (t.type === 'short') {
+    const be = cap(beOf(t.subj.p));
+    const q = `${be} ${s} ${ing(it.v)} ${it.r.replace(/[.!]$/, '')}?`.replace(/\s+\?/, '?');
+    return pre.concat([{ q }, '–', t.subj.yes ? 'Yes,' : 'No,', { g: 0 }, '.']);
+  }
+  if (t.type === 'q') {
+    const rq = (it.rq || it.r).replace(/[.!]$/, '?');
+    const wh = it.wh ? [it.wh] : [];
+    return pre.concat(wh, [{ g: 0, cap: !it.wh }, s], mid, [{ g: 1 }], vh, rq ? [rq] : []);
+  }
+  return pre.concat([pre.length && !/[.!?–-]$/.test(it.pre) ? s : cap(s)], mid, [{ g: 0 }], vh, [it.r]);
+}
+function sigMark(str, t) {
+  const sig = t.item.sig;
+  if (!sig || t.mode !== 'cmp') return str;
+  const i = str.toLowerCase().indexOf(sig.toLowerCase());
+  return i < 0 ? str : str.slice(0, i) + `<span class="sig">${str.slice(i, i + sig.length)}</span>` + str.slice(i + sig.length);
+}
+function joinParts(arr) { return arr.join(' ').replace(/\s+([.?!,])/g, '$1').replace(/ '(m|s|re) /g, "'$1 "); }
+function renderSentence(t) {
+  $('sentence').innerHTML = joinParts(parts(t).map(p => {
+    if (typeof p === 'string') return `<span>${p}</span>`;
+    if (p.vh) return `<span class="vh">(${p.vh})</span>`;
+    if (p.q) return `<span class="q">${p.q}</span>`;
+    const g = t.gaps[p.g];
+    return `<input class="gap" data-g="${p.g}" size="${g.aux ? 5 : g.short ? 11 : 15}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="answer ${p.g + 1}">`;
+  }));
+}
+function fullSentence(t, markIt) {
+  const s = joinParts(parts(t).map(p => {
+    if (typeof p === 'string') return markIt ? sigMark(p, t) : p;
+    if (p.vh) return '';
+    if (p.q) return p.q;
+    let a = t.gaps[p.g].ans[0];
+    if (t.gaps[p.g].short) a = a.replace(/^i\b/, 'I');
+    if (p.cap) a = cap(a);
+    return markIt ? `<mark>${a}</mark>` : a;
+  }).filter(x => x !== ''));
+  return s;
+}
+function renderBank(t, done) {
+  const box = $('bankBox');
+  if (!t.bank) { box.hidden = true; return; }
+  box.hidden = false;
+  $('bank').innerHTML = t.bank.map(v => `<span class="verb${done ? (v === t.item.v ? ' right' : ' dim') : ''}">${v}</span>`).join('');
+}
+
+/* ---------- tips ---------- */
+function ingTip(v) {
+  const b = v.split(' ')[0], g = ing(b);
+  if (/ie$/.test(b)) return `verb ends in "ie" → <b>-ying</b>: ${b} → <b>${g}</b>`;
+  if (/y$/.test(b)) return `verb ends in "y" → the <b>y stays</b>, just add -ing: ${b} → <b>${g}</b>`;
+  if (DOUBLE.includes(b)) return `short verb (consonant + vowel + consonant) → double the last letter: ${b} → <b>${g}</b>`;
+  if (g.length === b.length + 2) return `verb ends in "e" → drop the e: ${b} → <b>${g}</b>`;
+  return `just add <b>-ing</b>: ${b} → <b>${g}</b>`;
+}
+function whoBe(p) { return p === '1s' ? 'I → <b>am</b>' : p === '3s' ? 'he / she / it → <b>is</b>' : 'you / we / they → <b>are</b>'; }
+function pcTip(t) {
+  const p = t.subj.p, v = t.item.v;
+  if (t.type === 'short') {
+    const pr = shortPron(t.subj);
+    return `Short answers have <b>no -ing</b>: Yes, ${pr.show} ${beOf(pr.p)}. / No, ${pr.p === '1s' ? "I'm not" : pr.show + ' ' + beNeg(pr.p)[0]}.`;
+  }
+  if (t.type === 'aff') return `${whoBe(p)} + verb-ing · ${ingTip(v)}`;
+  if (t.type === 'neg') return p === '1s' ? `I → <b>I'm not</b> + verb-ing` : p === '3s' ? `he / she / it → <b>isn't</b> + verb-ing` : `you / we / they → <b>aren't</b> + verb-ing`;
+  return `<b>${cap(beOf(p))}</b> + ${p === '3s' ? 'he / she / it' : 'you / we / they'} + verb-ing?`;
+}
+function psTip(t) {
+  const p = t.subj.p, third = p === '3s', v = t.item.v;
+  if (t.type === 'aff') return third ? `he / she / it → add <b>-s</b>: ${v} → <b>${s3(v)}</b>` : `I / you / we / they → <b>no -s</b>: ${v}`;
+  if (t.type === 'neg') return third ? `he / she / it → <b>doesn't</b> + verb (no -s!)` : `I / you / we / they → <b>don't</b> + verb`;
+  return third ? `<b>Does</b> + he / she / it + verb (no -s!)` : `<b>Do</b> + I / you / we / they + verb`;
+}
+function whyText(t) {
+  const r = D.why[t.item.why];
+  return r ? r.replace('{sig}', t.item.sig ? `<span class="sig">${t.item.sig}</span>` : '').replace('{v}', `<b>${t.item.v}</b>`) : '';
+}
+
+/* ---------- mistake notes ---------- */
+function wrongVerb(t, vals) {
+  if (!t.bank) return null;
+  for (const b of t.bank) {
+    if (b === t.item.v) continue;
+    const g = gapsFor('pc', t.type, b, t.subj);
+    if (g.length === t.gaps.length && g.every((x, i) => x.ans.includes(vals[i]))) return b;
+  }
+  return null;
+}
+const match = (gaps, vals) => gaps.length === vals.length && gaps.every((g, i) => g.ans.includes(vals[i]) || (g.long || []).includes(vals[i]));
+function pcNote(t, vals) {
+  const p = t.subj.p, v = t.item.v, gi = ing(v), be = beOf(p);
+  const all = vals.join(' ');
+  if (/\bamn't\b/.test(all)) return `There is no "amn't". Say <b>I'm not</b>.`;
+  if (t.type === 'short') {
+    if (/ing\b/.test(all)) return `Short answers have <b>no -ing</b>. Just: Yes, he is. / No, he isn't.`;
+    return '';
+  }
+  if (match(gapsFor('ps', t.type, v, t.subj), vals)) return `This is the <b>present simple</b>. Here we need <b>am / is / are + -ing</b>.`;
+  const w = t.type === 'q' ? [vals[0], vals[1]] : vals[0].split(' ');
+  const verbWord = t.type === 'q' ? vals[1] : w[w.length - 1];
+  const beWord = t.type === 'q' ? vals[0] : w.slice(0, -1).join(' ');
+  if (t.type === 'aff' && w.length === 1 && verbWord.endsWith('ing')) return `Don't forget <b>${be}</b>!`;
+  const beWrong = { am: ['is', 'are'], is: ['am', 'are'], are: ['am', 'is'] }[be];
+  if (beWrong.some(x => beWord === x || beWord.startsWith(x + ' ') || beWord.startsWith(x + "n't"))) return `${whoBe(p)}.`;
+  if (beWord && !verbWord.endsWith('ing')) return `Don't forget the <b>-ing</b>!`;
+  if (verbWord.endsWith('ing') && verbWord !== gi.split(' ')[0] && verbWord !== gi) return `Check the spelling: ${ingTip(v)}`;
+  return '';
+}
+function psNote(t, vals) {
+  const p = t.subj.p, third = p === '3s', v = t.item.v, f = s3(v);
+  if (t.type === 'aff') {
+    if (third && vals[0] === v) return "he / she / it → don't forget the <b>-s</b>!";
+    if (!third && vals[0] === f) return 'I / you / we / they → <b>no -s</b>!';
+  } else if (t.type === 'neg') {
+    if (third && vals[0].startsWith("don't")) return "he / she / it → <b>doesn't</b>, not don't.";
+    if (!third && vals[0].startsWith("doesn't")) return "I / you / we / they → <b>don't</b>, not doesn't.";
+    if (vals[0].endsWith(' ' + f) && f !== v) return "After doesn't, the verb has <b>no -s</b>!";
+  } else {
+    if (third && vals[0] === 'do') return 'he / she / it → <b>Does</b>, not Do.';
+    if (!third && vals[0] === 'does') return 'I / you / we / they → <b>Do</b>, not Does.';
+    if (vals[1] === f && f !== v) return 'After Does, the verb has <b>no -s</b>!';
+  }
+  return '';
+}
+function mistakeNote(t, vals) {
+  const wv = wrongVerb(t, vals);
+  if (wv) return `Good form – but <b>${wv}</b> does not fit in this sentence. Choose another verb!`;
+  if (t.mode === 'cmp') {
+    if (t.other && match(t.other, vals)) {
+      if (t.tense === 'pc') return `This is the <b>present simple</b>. But here we need the <b>present continuous</b>.`;
+      if (t.item.why === 'state') return `<b>${t.item.v}</b> is a state verb – <b>no -ing</b>!`;
+      return `This is the <b>present continuous</b>. But here we need the <b>present simple</b>.`;
+    }
+    return t.tense === 'pc' ? pcNote(t, vals) : psNote(t, vals);
+  }
+  return pcNote(t, vals);
+}
+
+/* ---------- task flow ---------- */
+function showTask() {
+  const t = S.queue[S.idx];
+  S.task = t; S.checked = false;
+  show('vTask');
+  $('badge').textContent = TYPES[t.type].label;
+  $('badge').className = 'badge ' + TYPES[t.type].cls;
+  $('reviewInfo').hidden = S.phase !== 'review';
+  $('count').textContent = (S.phase === 'review' ? 'Mistake ' : 'Task ') + (S.idx + 1) + ' / ' + S.queue.length;
+  $('instr').innerHTML = D.instr[t.mode][t.type];
+  renderBank(t, false);
+  renderSentence(t);
+  $('fb').hidden = true; $('fb').innerHTML = '';
+  $('btnCheck').hidden = false; $('btnShow').hidden = false; $('btnNext').hidden = true;
+  updateStats();
+  const first = document.querySelector('#sentence .gap');
+  if (first) setTimeout(() => first.focus(), 30);
+}
+function setFb(cls, html) { const fb = $('fb'); fb.className = 'fb ' + cls; fb.innerHTML = html; fb.hidden = false; }
+
+function check(giveUp) {
+  if (S.checked) return;
+  const t = S.task;
+  const inputs = [...document.querySelectorAll('#sentence .gap')];
+  const vals = inputs.map(i => norm(i.value));
+  if (!giveUp) {
+    const empty = inputs.find(i => !norm(i.value));
+    if (empty) { empty.classList.remove('shake'); void empty.offsetWidth; empty.classList.add('shake'); empty.focus(); return; }
+    for (let i = 0; i < t.gaps.length; i++) {
+      const g = t.gaps[i], v = vals[i];
+      if (g.ans.includes(v)) continue;
+      if (g.long && g.long.includes(v)) {
+        setFb('almost', `<div class="head">Almost! Use the short form.</div><div>${D.shortHint}</div>`);
+        inputs[i].focus(); inputs[i].select(); return;
+      }
+      if (g.ans.some(a => a.includes("'") && a.replace(/'/g, '') === v.replace(/'/g, ''))) {
+        setFb('almost', `<div class="head">Almost! Don't forget the apostrophe ( ' ).</div><div>Example: isn<b>'</b>t, aren<b>'</b>t, I<b>'</b>m not, doesn<b>'</b>t</div>`);
+        inputs[i].focus(); return;
+      }
+    }
+  }
+  const okList = t.gaps.map((g, i) => !giveUp && g.ans.includes(vals[i]));
+  const ok = okList.every(Boolean);
+  inputs.forEach((inp, i) => { inp.disabled = true; inp.classList.add(okList[i] ? 'ok' : 'bad'); });
+  S.checked = true; S.answered++;
+  if (ok) { S.correct++; S.streak++; if (S.streak > best) { best = S.streak; saveBest(); } }
+  else { S.streak = 0; if (S.phase === 'main') S.mistakes.push(t); }
+  renderBank(t, true);
+  let html = `<div class="head">${ok ? pick(['✓ Correct!', '✓ Well done!', '✓ Great!', "✓ Yes, that's right!"]) : (giveUp ? 'Here is the answer:' : '✗ Not quite.')}</div>`;
+  if (!ok && !giveUp) html += `<div>Your answer: <s>${inputs.map(i => i.value.trim()).join(' … ')}</s></div>`;
+  html += `<div class="full">${fullSentence(t, true)}</div>`;
+  if (!ok && !giveUp) { const n = mistakeNote(t, vals); if (n) html += `<div class="note">${n}</div>`; }
+  if (t.mode === 'cmp') { const w = whyText(t); if (w) html += `<div class="why">${w}</div>`; }
+  html += `<div class="tip">${t.tense === 'pc' ? pcTip(t) : psTip(t)}</div><div class="btns">`;
+  if ('speechSynthesis' in window) html += `<button class="listen" id="btnListen">🔊 Listen</button>`;
+  if (!ok) html += `<button class="glink" id="btnGrammarFb">📖 Look at the theory</button>`;
+  html += `</div>`;
+  setFb(ok ? 'ok' : 'bad', html);
+  const bl = $('btnListen'); if (bl) bl.onclick = () => speak(fullSentence(t, false));
+  // wrong tense or state verb → signal words page, otherwise → how to make it
+  const tenseMix = t.mode === 'cmp' && !giveUp && t.other && match(t.other, vals);
+  const bg = $('btnGrammarFb'); if (bg) bg.onclick = () => openTheory(t.tense === 'pc' && !tenseMix ? 1 : 2);
+  $('btnCheck').hidden = true; $('btnShow').hidden = true; $('btnNext').hidden = false;
+  updateStats();
+  setTimeout(() => $('btnNext').focus(), 30);
+}
+
+function next() {
+  S.idx++;
+  if (S.idx >= S.queue.length) {
+    if (S.phase === 'main' && S.mistakes.length) {
+      S.mainCorrect = S.correct; S.phase = 'review';
+      S.queue = shuffle(S.mistakes).map(t => makeTask(t.item, t.type, t.subj));
+      S.idx = 0;
+    } else return finish();
+  }
+  showTask();
+}
+function finish() {
+  const sc = S.phase === 'main' ? S.correct : S.mainCorrect;
+  show('vResult');
+  $('bar').style.width = '100%';
+  $('rScore').textContent = sc + ' / ' + ROUND;
+  const stars = sc === ROUND ? 3 : sc >= 7 ? 2 : sc >= 4 ? 1 : 0;
+  $('rStars').textContent = '★'.repeat(stars) + '☆'.repeat(3 - stars);
+  $('rMsg').textContent = sc === ROUND ? 'Perfect! 🏆' : sc >= 8 ? 'Great job! 🎉' : sc >= 5 ? 'Good work – keep practising! 💪' : 'Keep going – practice makes perfect! 🚀';
+  $('rInfo').textContent = S.phase === 'review' ? 'You also practised your mistakes again. Well done!' : (sc === ROUND ? 'No mistakes at all!' : '');
+  setTimeout(() => $('btnAgain').focus(), 30);
+}
+
+/* ---------- speech ---------- */
+let voice = null;
+function loadVoice() { const vs = speechSynthesis.getVoices(); voice = vs.find(v => v.lang === 'en-GB') || vs.find(v => v.lang && v.lang.startsWith('en')) || null; }
+if ('speechSynthesis' in window) { loadVoice(); speechSynthesis.onvoiceschanged = loadVoice; }
+function speak(text) {
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text.replace(/<[^>]+>/g, '')); u.lang = 'en-GB'; u.rate = 0.92; if (voice) u.voice = voice; speechSynthesis.speak(u); } catch (e) {}
+}
+
+/* ---------- events ---------- */
+function start() { buildRound(); showTask(); }
+$('btnStart').onclick = start;
+$('btnAgain').onclick = start;
+$('btnSettings').onclick = () => { show('vStart'); S = {}; updateStats(); };
+$('btnCheck').onclick = () => check(false);
+$('btnShow').onclick = () => check(true);
+$('btnNext').onclick = next;
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || $('vTask').hidden) return;
+  e.preventDefault();
+  if (S.checked) { next(); return; }
+  const inputs = [...document.querySelectorAll('#sentence .gap')];
+  const i = inputs.indexOf(document.activeElement);
+  if (i > -1 && i < inputs.length - 1 && !norm(inputs[i + 1].value)) { inputs[i + 1].focus(); return; }
+  check(false);
+});
+renderSettings();
+</script>
+</body>
+</html>
