@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Winter Town Arcade – LuckeLearningLab</title>
+<meta name="claude:search" content="A vocabulary arcade for English learners about places in a town, jobs, opposite adjectives and collocations. Players choose solo or a two-player duel at one computer, play four mini games to collect stars and unlock a final city tour story. Dark winter night design with falling snow and glowing string lights.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#060a14;--bg2:#0b1222;--panel:rgba(255,255,255,.045);--line:rgba(255,255,255,.11);--ink:#eef3ff;--mute:#9aa7c7;--gold:#ffd166;--ice:#7ee0ff;--rose:#ff6b8b;--ok:#5ef2a0;--no:#ff5d6c;--p0:#7ee0ff;--p1:#ffd166}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(1200px 600px at 70% -10%,#13213f 0%,transparent 60%),var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;margin:0}
+button,input{font:inherit;color:inherit}
+.btn{min-height:44px;padding:10px 20px;border-radius:12px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:600}
+.btn:hover{border-color:rgba(255,255,255,.3)}
+.btn.primary{background:var(--gold);color:#1a1200;border-color:var(--gold);box-shadow:0 0 22px rgba(255,209,102,.35)}
+:focus-visible{outline:3px solid var(--ice);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<style>
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main,header{position:relative;z-index:1}
+.lights{position:relative;height:38px;overflow:hidden}
+.bulb{position:absolute;border-radius:50%;background:#ffd166;box-shadow:0 0 8px 2px rgba(255,209,102,.75);animation:tw var(--d) ease-in-out infinite}
+.bulb.sp{border-radius:0;background:#ffe08a;box-shadow:none;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
+@keyframes tw{0%,100%{opacity:1;scale:1}50%{opacity:.2;scale:.55}}
+.top{display:flex;align-items:center;gap:14px;justify-content:space-between;padding:12px 0 6px;flex-wrap:wrap}
+.brand{font:600 14px Inter;color:var(--mute);letter-spacing:.02em}
+.brand b{color:var(--ink);font-family:Sora,Inter,sans-serif;font-weight:700}
+.iconbtn{min-height:40px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:14px;color:var(--mute)}
+</style>
+<header>
+  <div class="lights" id="lights"></div>
+  <div class="wrap top">
+    <div class="brand"><b>LuckeLearningLab</b> · Winter Town Arcade</div>
+  </div>
+</header>
+
+<main>
+<!-- HUB -->
+<style>
+#hub .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:center;padding:18px 0 26px}
+@media(max-width:820px){#hub .hero{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(36px,6vw,58px);font-weight:800;letter-spacing:-.02em}
+.hero h1 span{color:#ffd166;text-shadow:0 0 8px rgba(255,214,110,.85),0 0 24px rgba(255,190,60,.6),0 0 56px rgba(255,170,40,.35);animation:glow 3.2s ease-in-out infinite}
+@keyframes glow{50%{text-shadow:0 0 5px rgba(255,214,110,.6),0 0 14px rgba(255,190,60,.35),0 0 30px rgba(255,170,40,.18)}}
+.hero p.lead{color:var(--mute);font-size:17px;max-width:52ch;margin:14px 0 22px}
+.mode{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.mode h2{font-size:15px;font-family:Inter;font-weight:600;color:var(--mute);margin-bottom:10px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{flex:1 1 140px;min-height:52px;border-radius:12px;border:1px solid var(--line);background:transparent;cursor:pointer;text-align:left;padding:10px 14px}
+.seg button b{display:block;font-family:Sora,Inter,sans-serif}
+.seg button small{color:var(--mute)}
+.seg button[aria-pressed=true]{border-color:var(--ice);background:rgba(126,224,255,.08);box-shadow:0 0 18px rgba(126,224,255,.18)}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.names label{font-size:13px;color:var(--mute);display:grid;gap:4px}
+.names input{font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:#0a1020;padding:8px 12px}
+.names label:first-child input{border-color:rgba(126,224,255,.5)}
+.names label:last-child input{border-color:rgba(255,209,102,.5)}
+.square{position:relative;border-radius:22px;border:1px solid var(--line);background:linear-gradient(#0b1428,#070c18);padding:14px;text-align:center}
+.square svg{width:100%;height:auto;display:block;max-height:340px}
+.square .cap{font-size:14px;color:var(--mute);margin-top:6px}
+.square .cap b{color:var(--gold)}
+.ball{animation:sparkle var(--d) ease-in-out infinite}
+@keyframes sparkle{0%,100%{filter:brightness(1) drop-shadow(0 0 2px rgba(255,60,80,.5))}50%{filter:brightness(1.45) drop-shadow(0 0 7px rgba(255,70,90,.95))}}
+.glint{fill:#fff;animation:blink var(--d) ease-in-out infinite}
+.dots{fill:none;stroke:#ffd166;stroke-width:4;stroke-linecap:round;stroke-dasharray:.1 9;filter:drop-shadow(0 0 3px #ffd166);animation:blink 2.4s ease-in-out infinite}
+#treeStar{fill:#ffd166;filter:drop-shadow(0 0 6px #ffd166) drop-shadow(0 0 16px rgba(255,190,60,.8));transform-origin:150px 37px;animation:pulse 3.2s ease-in-out infinite}
+#halo{animation:pulse 3.2s ease-in-out infinite;transform-origin:150px 37px}
+@keyframes pulse{50%{scale:1.08;opacity:.85}}
+@keyframes blink{50%{opacity:.25}}
+.pstars{display:flex;justify-content:center;gap:6px;margin-top:8px}
+.pstars .star{width:26px;height:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;padding-bottom:16px}
+.card{position:relative;text-align:left;border-radius:18px;border:1px solid var(--line);background:var(--panel);padding:20px;cursor:pointer;display:flex;flex-direction:column;gap:8px;min-height:176px;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--c)}
+.card .no{font:700 13px Sora,Inter,sans-serif;color:var(--c)}
+.card h3{font-size:22px}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.card .meta{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute)}
+.star{width:22px;height:22px;fill:#26304a}
+.star.on{fill:var(--gold);filter:drop-shadow(0 0 6px var(--gold))}
+.finale.half{grid-column:auto/span 1}
+@media(min-width:700px){#cards{grid-template-columns:repeat(6,minmax(0,1fr))}#cards .card{grid-column:span 2}#cards .card:nth-child(4),#cards .card:nth-child(5){grid-column:span 3}#cards .finale.half{grid-column:span 3}}
+.finale{grid-column:1/-1;min-height:140px;background:linear-gradient(100deg,rgba(255,209,102,.1),rgba(126,224,255,.06));border-color:rgba(255,209,102,.35)}
+.finale.locked{cursor:not-allowed;opacity:.62;background:var(--panel);border-color:var(--line)}
+.finale.locked:hover{transform:none}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--mute);font-size:13px;padding:10px 0 40px}
+.foot button{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;min-height:44px}
+</style>
+<section id="hub" class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Light up <span>Winter Town</span></h1>
+      <p class="lead">Places, jobs, opposites and word partners. Play the five games and win a star in each. Five stars unlock the City Tour – two winter days in the city.</p>
+      <div class="mode">
+        <h2>How do you want to play?</h2>
+        <div class="seg">
+          <button id="mSolo" aria-pressed="true"><b>Solo</b><small>Play on your own</small></button>
+          <button id="mDuel" aria-pressed="false"><b>Duel</b><small>Two players, one computer</small></button>
+        </div>
+        <div class="names" id="names" hidden>
+          <label>Player 1<input id="n0" maxlength="14" placeholder="Name"></label>
+          <label>Player 2<input id="n1" maxlength="14" placeholder="Name"></label>
+        </div>
+      </div>
+    </div>
+    <div class="square">
+      <svg viewBox="0 0 300 300" aria-label="Christmas tree on the town square">
+        <defs>
+          <radialGradient id="ballg" cx=".35" cy=".32" r=".75"><stop offset="0" stop-color="#ff9aa2"/><stop offset=".4" stop-color="#e8142f"/><stop offset="1" stop-color="#6e0613"/></radialGradient>
+          <linearGradient id="fir" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1f7149"/><stop offset="1" stop-color="#0b3322"/></linearGradient>
+          <radialGradient id="halog"><stop offset="0" stop-color="#ffd166" stop-opacity=".6"/><stop offset="1" stop-color="#ffd166" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect x="0" y="262" width="300" height="38" fill="#0e1830"/>
+        <ellipse cx="150" cy="264" rx="125" ry="10" fill="#e6efff" opacity=".2"/>
+        <rect x="138" y="240" width="24" height="26" rx="2" fill="#4a3226"/>
+        <polygon points="150,44 224,142 76,142" fill="url(#fir)"/>
+        <polygon points="150,84 244,202 56,202" fill="url(#fir)"/>
+        <polygon points="150,128 262,250 38,250" fill="url(#fir)"/>
+        <path d="M76,142 Q113,136 150,142 T224,142" fill="none" stroke="#e6efff" stroke-width="4" opacity=".55" stroke-linecap="round"/>
+        <path d="M56,202 Q103,195 150,202 T244,202" fill="none" stroke="#e6efff" stroke-width="4" opacity=".55" stroke-linecap="round"/>
+        <path d="M38,250 Q94,243 150,250 T262,250" fill="none" stroke="#e6efff" stroke-width="4" opacity=".55" stroke-linecap="round"/>
+        <path class="dots" d="M108,98 Q150,122 196,96"/>
+        <path class="dots" d="M84,150 Q150,186 218,148" style="animation-delay:-.8s"/>
+        <path class="dots" d="M64,206 Q150,246 238,204" style="animation-delay:-1.6s"/>
+        <circle class="ball" cx="128" cy="108" r="7" fill="url(#ballg)" style="--d:2.27s;animation-delay:-0.31s"/><circle class="ball" cx="172" cy="118" r="7" fill="url(#ballg)" style="--d:2.59s;animation-delay:-0.46s"/><circle class="ball" cx="150" cy="82" r="7" fill="url(#ballg)" style="--d:1.93s;animation-delay:-1.20s"/><circle class="ball" cx="108" cy="165" r="8" fill="url(#ballg)" style="--d:3.64s;animation-delay:-2.40s"/><circle class="ball" cx="152" cy="172" r="8" fill="url(#ballg)" style="--d:3.33s;animation-delay:-0.67s"/><circle class="ball" cx="196" cy="156" r="8" fill="url(#ballg)" style="--d:2.87s;animation-delay:-0.83s"/><circle class="ball" cx="96" cy="210" r="8" fill="url(#ballg)" style="--d:2.15s;animation-delay:-0.32s"/><circle class="ball" cx="128" cy="218" r="8" fill="url(#ballg)" style="--d:2.23s;animation-delay:-2.78s"/><circle class="ball" cx="172" cy="218" r="8" fill="url(#ballg)" style="--d:3.46s;animation-delay:-2.42s"/><circle class="ball" cx="206" cy="208" r="8" fill="url(#ballg)" style="--d:3.40s;animation-delay:-0.58s"/><circle class="ball" cx="150" cy="205" r="8" fill="url(#ballg)" style="--d:2.42s;animation-delay:-1.88s"/><circle class="glint" cx="125.5" cy="105.5" r="1.6" style="--d:2.96s;animation-delay:-2.56s"/><circle class="glint" cx="169.5" cy="115.5" r="1.6" style="--d:3.26s;animation-delay:-0.26s"/><circle class="glint" cx="147.5" cy="79.5" r="1.6" style="--d:2.71s;animation-delay:-2.02s"/><circle class="glint" cx="105.5" cy="162.5" r="1.6" style="--d:2.51s;animation-delay:-0.53s"/><circle class="glint" cx="149.5" cy="169.5" r="1.6" style="--d:2.45s;animation-delay:-0.27s"/><circle class="glint" cx="193.5" cy="153.5" r="1.6" style="--d:3.37s;animation-delay:-2.60s"/><circle class="glint" cx="93.5" cy="207.5" r="1.6" style="--d:2.60s;animation-delay:-0.90s"/><circle class="glint" cx="125.5" cy="215.5" r="1.6" style="--d:3.32s;animation-delay:-1.72s"/><circle class="glint" cx="169.5" cy="215.5" r="1.6" style="--d:3.26s;animation-delay:-2.54s"/><circle class="glint" cx="203.5" cy="205.5" r="1.6" style="--d:2.52s;animation-delay:-1.24s"/><circle class="glint" cx="147.5" cy="202.5" r="1.6" style="--d:2.70s;animation-delay:-1.29s"/>
+        <g><rect x="68" y="240" width="40" height="24" rx="2" fill="#b3122a"/><rect x="92.8" y="240" width="15.2" height="24" rx="2" fill="#5c0612" opacity=".55"/><rect x="66" y="234" width="44" height="8" rx="2" fill="#b3122a"/><rect x="66" y="234" width="44" height="8" rx="2" fill="#000" opacity=".15"/><rect x="85.0" y="234" width="6" height="30" fill="#ffd166"/><rect x="68" y="250.8" width="40" height="4" fill="#ffd166" opacity=".9"/><path d="M88.0,234 C74.0,222 72.0,238 88.0,234 Z" fill="none" stroke="#ffd166" stroke-width="3"/><path d="M88.0,234 C102.0,222 104.0,238 88.0,234 Z" fill="none" stroke="#ffd166" stroke-width="3"/><circle cx="88.0" cy="234" r="3" fill="#ffd166"/></g><g><rect x="212" y="236" width="38" height="28" rx="2" fill="#14476b"/><rect x="235.56" y="236" width="14.44" height="28" rx="2" fill="#08243a" opacity=".55"/><rect x="210" y="230" width="42" height="8" rx="2" fill="#14476b"/><rect x="210" y="230" width="42" height="8" rx="2" fill="#000" opacity=".15"/><rect x="228.0" y="230" width="6" height="34" fill="#ffd166"/><rect x="212" y="248.6" width="38" height="4" fill="#ffd166" opacity=".9"/><path d="M231.0,230 C217.0,218 215.0,234 231.0,230 Z" fill="none" stroke="#ffd166" stroke-width="3"/><path d="M231.0,230 C245.0,218 247.0,234 231.0,230 Z" fill="none" stroke="#ffd166" stroke-width="3"/><circle cx="231.0" cy="230" r="3" fill="#ffd166"/></g><g><rect x="114" y="250" width="28" height="14" rx="2" fill="#e9c46a"/><rect x="131.36" y="250" width="10.64" height="14" rx="2" fill="#a07a20" opacity=".55"/><rect x="112" y="244" width="32" height="8" rx="2" fill="#e9c46a"/><rect x="112" y="244" width="32" height="8" rx="2" fill="#000" opacity=".15"/><rect x="125.0" y="244" width="6" height="20" fill="#c8102e"/><rect x="114" y="256.3" width="28" height="4" fill="#c8102e" opacity=".9"/><path d="M128.0,244 C114.0,232 112.0,248 128.0,244 Z" fill="none" stroke="#c8102e" stroke-width="3"/><path d="M128.0,244 C142.0,232 144.0,248 128.0,244 Z" fill="none" stroke="#c8102e" stroke-width="3"/><circle cx="128.0" cy="244" r="3" fill="#c8102e"/></g><g><rect x="166" y="246" width="34" height="18" rx="2" fill="#eef3ff"/><rect x="187.07999999999998" y="246" width="12.92" height="18" rx="2" fill="#9aa7c7" opacity=".55"/><rect x="164" y="240" width="38" height="8" rx="2" fill="#eef3ff"/><rect x="164" y="240" width="38" height="8" rx="2" fill="#000" opacity=".15"/><rect x="180.0" y="240" width="6" height="24" fill="#c8102e"/><rect x="166" y="254.1" width="34" height="4" fill="#c8102e" opacity=".9"/><path d="M183.0,240 C169.0,228 167.0,244 183.0,240 Z" fill="none" stroke="#c8102e" stroke-width="3"/><path d="M183.0,240 C197.0,228 199.0,244 183.0,240 Z" fill="none" stroke="#c8102e" stroke-width="3"/><circle cx="183.0" cy="240" r="3" fill="#c8102e"/></g>
+        <circle id="halo" cx="150" cy="37" r="42" fill="url(#halog)"/>
+        <polygon id="treeStar" points="150,12 157.5,30 177,31 162,43 167,62 150,51 133,62 138,43 123,31 142.5,30"/>
+      </svg>
+      <div class="cap" id="cap"></div>
+    </div>
+  </div>
+  <div class="grid" id="cards"></div>
+  <div class="foot">
+    <span>Your stars are saved in this browser only.</span>
+    <button id="reset">Reset stars</button>
+  </div>
+</section>
+
+<!-- GAME -->
+<style>
+#game{padding-bottom:50px}
+.ghead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;padding:8px 0 14px}
+.ghead h2{font-size:clamp(24px,4vw,34px)}
+.ghead .sub{color:var(--mute);font-size:14px;margin-top:4px}
+.sb{display:flex;gap:10px}
+.pl{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:8px 14px;background:var(--panel);transition:all .2s}
+.pl .nm{font-size:14px;color:var(--mute);max-width:12ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl .sc{font:800 24px Sora,Inter,sans-serif}
+.pl.p0 .sc{color:var(--p0)}.pl.p1 .sc{color:var(--p1)}
+.pl.act.p0{border-color:var(--p0);box-shadow:0 0 18px rgba(126,224,255,.3)}
+.pl.act.p1{border-color:var(--p1);box-shadow:0 0 18px rgba(255,209,102,.3)}
+.stage{border-radius:20px;border:1px solid var(--line);background:linear-gradient(#0a1326,#070b16);overflow:hidden;margin-bottom:16px}
+.stage:empty{display:none}
+.bar{height:6px;background:#141c30;border-radius:6px;overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ice),var(--gold));transition:width .4s}
+.qa{border-radius:20px;border:1px solid var(--line);background:var(--panel);padding:clamp(18px,3vw,30px)}
+.turn{font-size:14px;color:var(--mute);margin-bottom:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pchip{font-weight:600;padding:2px 10px;border-radius:999px;border:1px solid}
+.pchip.p0{color:var(--p0);border-color:var(--p0)}.pchip.p1{color:var(--p1);border-color:var(--p1)}
+.steal{color:var(--rose);font-weight:600}
+.cue{font-size:14px;color:var(--ice);font-weight:600;margin-bottom:6px}
+.def,.story{font-size:clamp(19px,2.6vw,24px);line-height:1.4;max-width:46ch}
+.big{font:800 clamp(30px,5vw,44px) Sora,Inter,sans-serif;margin:4px 0}
+.gap{display:inline-block;min-width:4.5em;border-bottom:3px solid var(--gold);text-align:center;color:var(--gold);font-weight:600}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+@media(max-width:520px){.opts{grid-template-columns:1fr}}
+.opt{min-height:56px;border-radius:14px;border:1px solid var(--line);background:#0b1222;cursor:pointer;text-align:left;padding:10px 14px;display:flex;align-items:center;gap:12px;font-size:17px;font-weight:500;transition:border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--ice)}
+.opt .k{font:700 12px Sora,Inter,sans-serif;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:2px 7px}
+.opt.ok{border-color:var(--ok);background:rgba(94,242,160,.12)}
+.opt.no{border-color:var(--no);background:rgba(255,93,108,.1);opacity:.75}
+.opt.show{border-color:var(--ok);border-style:dashed}
+.opt:disabled{cursor:default}
+.typeform{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.typeform input{flex:1 1 240px;font-size:20px;min-height:54px;border-radius:12px;border:1px solid var(--line);background:#0a1020;padding:8px 16px}
+.hintrow{margin-top:12px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.hint{white-space:pre;color:var(--mute);font:600 18px Sora,Inter,sans-serif;letter-spacing:.18em}
+.fb{min-height:28px;margin-top:16px;font-weight:600}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}.fb.warn{color:var(--rose)}
+.nextrow{display:flex;justify-content:flex-end;margin-top:6px}
+</style>
+<section id="game" class="wrap" hidden>
+  <div class="ghead">
+    <div>
+      <button class="iconbtn" id="back">← Back to town</button>
+    </div>
+    <div class="sb" id="sb"></div>
+  </div>
+  <div style="margin-bottom:14px"><h2 id="gt"></h2><div class="sub" id="gs"></div></div>
+  <div class="bar"><i id="prog"></i></div>
+  <div class="stage" id="stage"></div>
+  <div class="qa" id="qa"></div>
+</section>
+
+<!-- game-specific styles -->
+<style>
+.sky{display:block;width:100%;height:auto}
+.bld .body{fill:#0f1729;stroke:#25314f;stroke-width:1.5}
+.bld .win{fill:#18213a;transition:fill .5s}
+.bld .lab{fill:var(--c);font:600 17px Inter;opacity:0;transition:opacity .5s}
+.bld.lit .win{fill:var(--c)}
+.bld.lit .body{stroke:var(--c);filter:drop-shadow(0 0 8px var(--c))}
+.bld.lit .lab{opacity:1}
+#b-canal .water{fill:#0c1a30;transition:fill .6s}
+#b-canal.lit .water{fill:var(--c);opacity:.55;filter:drop-shadow(0 0 10px var(--c))}
+.lane{position:relative;height:250px;border-radius:14px;background:linear-gradient(#0a1428,#0d1a33);overflow:hidden;margin:6px 0 4px;border:1px solid var(--line)}
+.lane::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;background:linear-gradient(transparent,rgba(223,233,255,.25));border-top:2px solid rgba(223,233,255,.35)}
+.fall{position:absolute;left:50%;top:8px;translate:-50% 0;padding:10px 20px;border-radius:999px;background:#eaf2ff;color:#0a1020;font:600 19px Inter;box-shadow:0 0 24px rgba(234,242,255,.45);white-space:nowrap}
+.fall b{color:#c0143c}
+.fall.melt{opacity:0;transition:opacity .5s,scale .5s;scale:1.3}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;margin-top:18px}
+.col{display:grid;gap:10px;align-content:start}
+.cb{min-height:52px;border-radius:12px;border:1px solid var(--line);background:#0b1222;cursor:pointer;font-size:17px;font-weight:500;padding:8px 14px;text-align:center}
+.cb:hover:not(:disabled){border-color:var(--ice)}
+.cb.sel{border-color:var(--rose);background:rgba(255,107,139,.12);box-shadow:0 0 14px rgba(255,107,139,.3)}
+.cb.done{cursor:default;border-color:var(--c);color:var(--c);background:rgba(255,255,255,.03)}
+.cb.shake{animation:sh .35s}
+@keyframes sh{25%{translate:-6px}75%{translate:6px}}
+.route{display:flex;gap:8px;padding:16px;overflow-x:auto}
+.stop{flex:0 0 auto;display:grid;justify-items:center;gap:6px;font-size:12px;color:var(--mute);width:76px;text-align:center}
+.stop i{width:18px;height:18px;border-radius:50%;border:2px solid #2a3554;background:#0b1222}
+.stop.cur i{border-color:var(--gold);box-shadow:0 0 12px var(--gold)}
+.stop.done i{background:var(--c);border-color:var(--c);box-shadow:0 0 10px var(--c)}
+.stop.miss i{background:#2a3554}
+.res h3{font-size:clamp(30px,5vw,44px);margin-bottom:8px}
+.res p{color:var(--mute);font-size:17px;margin:6px 0}
+.res .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.res .gold{color:var(--gold)}
+.res .cheer{color:#ffd166;font:600 clamp(18px,2.4vw,22px) Sora,Inter,sans-serif;text-shadow:0 0 14px rgba(255,209,102,.45);margin:14px 0 4px;max-width:44ch}
+</style>
+</main>
+
+<script>
+{
+/* ---------- data (own wording) ---------- */
+const PLACES=[
+ {id:'cafe',g:'Let\u2019s meet at the little ___ on the corner for a hot chocolate.',w:'café',acc:['cafe'],def:'A small place where you can drink coffee or tea and have a snack.'},
+ {id:'theatre',g:'We\u2019ve got tickets for a play at the ___ tonight.',w:'theatre',us:['theater'],de:'Theater',def:'You go to this building to watch actors perform a play on a stage.'},
+ {id:'hospital',g:'After the accident, an ambulance took him to the ___.',w:'hospital',de:'Krankenhaus / Spital',def:'Doctors and nurses look after people who are ill or hurt here.'},
+ {id:'library',g:'I need a book for my project, so I\u2019m going to the ___.',w:'library',de:'Bibliothek / Bücherei',def:'You can borrow books here, and usually it costs nothing.'},
+ {id:'aquarium',g:'At the ___ we watched sharks swimming behind thick glass.',w:'aquarium',def:'Here you can watch fish, sharks and other sea animals behind glass.'},
+ {id:'gallery',g:'There are over 200 paintings in the new ___ in the city centre.',w:'art gallery',de:'Kunstgalerie',def:'A building where people go to look at paintings and other art.'},
+ {id:'restaurant',g:'For Mum\u2019s birthday we\u2019re having dinner at an Italian ___.',w:'restaurant',def:'You sit at a table, order a meal and pay for it. A waiter brings the food.'},
+ {id:'shop',g:'This ___ sells clothes, but it\u2019s closed on Sundays.',w:'shop',de:'Geschäft / Laden',def:'You go here to buy things like clothes, books or food.'},
+ {id:'carpark',g:'The ___ was full, so Dad had to leave the car in the next street.',w:'car park',acc:['carpark'],de:'Parkplatz / Parkhaus',def:'Drivers leave their cars here for a few hours.'},
+ {id:'classroom',g:'Our ___ is on the second floor, next to the music room.',w:'classroom',de:'Klassenzimmer',def:'The room at school where you have your lessons.'},
+ {id:'visitor',g:'You can get free maps of the national park at the ___.',w:'visitor centre',us:['visitor center'],de:'Besucherzentrum',def:'Tourists go here to get maps and information about the area.'},
+ {id:'canal',g:'In Venice, people travel along the ___ by boat.',w:'canal',de:'Kanal',def:'A long waterway made by people, not by nature. Boats use it – Venice has lots of them.'}
+];
+const SKY=[['cafe',15,85,130],['theatre',108,110,210],['hospital',226,105,250],['library',339,95,185],['aquarium',442,115,150],['gallery',565,95,225],['restaurant',668,90,160],['shop',766,75,115],['carpark',849,95,95],['classroom',952,105,175],['visitor',1065,120,135]];
+const WHERE=['on a plane','in a restaurant','in a hospital','on a boat','in a shop','in a classroom','in an art gallery','in a library','in a theatre'];
+const WORK=[
+ {h:'Where does a <b>pilot</b> work?',a:'on a plane',pool:WHERE},
+ {h:'Where does a <b>waiter</b> work?',a:'in a restaurant',pool:WHERE},
+ {h:'Where does a <b>doctor</b> work?',a:'in a hospital',pool:WHERE},
+ {h:'Where does a <b>sailor</b> work?',a:'on a boat',pool:WHERE},
+ {h:'Where does a <b>sales assistant</b> work?',a:'in a shop',pool:WHERE},
+ {h:'Where does a <b>teacher</b> work?',a:'in a classroom',pool:WHERE},
+ {h:'Who shows tourists around a city and tells them about its history?',a:'a tour guide',o:['a tour guide','a sailor','an accountant','a waiter']},
+ {h:'Who checks how much money a company gets and spends?',a:'an accountant',o:['an accountant','a scientist','a designer','a pilot']},
+ {h:'Who does experiments to find out how the world works?',a:'a scientist',o:['a scientist','a sales assistant','a tour guide','a designer']},
+ {h:'Who creates new clothes, websites or products?',a:'a designer',o:['a designer','a doctor','an accountant','a sailor']},
+ {h:'Who brings you the bill at the end of a meal?',a:'a waiter',o:['a waiter','a teacher','a pilot','a scientist']},
+ {h:'What do you call a person you work with?',a:'a colleague',o:['a colleague','a client','a tourist','a visitor']},
+ {h:'This person pays an accountant or a lawyer for their help. Who is it?',a:'a client',o:['a client','a colleague','a sailor','a teacher']},
+ {h:'Who works on a ship and travels across the sea?',a:'a sailor',o:['a sailor','a pilot','a tour guide','a sales assistant']}
+];
+const OPP=[
+ ['a <b>beautiful</b> lake','beautiful','ugly'],['an <b>ugly</b> office building','ugly','beautiful'],
+ ['a <b>cheap</b> bus ticket','cheap','expensive'],['an <b>expensive</b> hotel','expensive','cheap'],
+ ['a <b>big</b> shopping centre','big','small'],['a <b>small</b> village','small','big'],
+ ['a <b>noisy</b> street','noisy','quiet'],['a <b>quiet</b> park','quiet','noisy'],
+ ['<b>dirty</b> trainers','dirty','clean'],['a <b>polluted</b> river','polluted','clean'],
+ ['a <b>popular</b> singer','popular','unpopular'],['a <b>healthy</b> breakfast','healthy','unhealthy'],
+ ['<b>Maybe</b> we’ll go.','maybe','definitely'],['<b>Unfortunately</b>, it’s raining.','unfortunately','fortunately'],
+ ['I’m <b>sure</b>.','sure','unsure'],['<b>online</b> shopping','online','offline']
+];
+const COL=[
+ [['traffic','jam'],['lunch','break'],['cycle','path'],['for','free'],['once','a week']],
+ [['city','centre'],['take','medicine'],['make','sure'],['find','out'],['electric','car']],
+ [['public','transport'],['on the','way'],['do','business'],['look','for'],['local','café']],
+ [['official','language'],['pick','up'],['rock','festival'],['tourist','information'],['car','park']],
+ [['take','a tram'],['sea','life'],['art','gallery'],['sustainable','city'],['go','online']],
+ [['traffic','lights'],['have','lunch'],['fashion','designer'],['sales','assistant'],['tour','guide']]
+];
+const VERB=[
+ {s:'The library is nice and quiet, so you can ___ a book in peace.',a:'read',o:['stay','park','meet']},
+ {s:'Our hotel is great \u2013 we\u2019re going to ___ there for three nights.',a:'stay',o:['relax','learn','read']},
+ {s:'You can\u2019t ___ your car here \u2013 it\u2019s right in front of the gates.',a:'park',o:['stay','meet','see']},
+ {s:'Let\u2019s ___ at the café at four and have a hot chocolate together.',a:'meet',o:['park','learn','read']},
+ {s:'After a long day at work, Mum likes to ___ on the sofa with some music.',a:'relax',o:['park','learn','meet']},
+ {s:'At the city museum we ___ a lot about the history of the town.',a:'learn',o:['relax','stay','park']},
+ {s:'___ the board, please \u2013 I\u2019m going to write the new words there.',a:'Look at',o:['Find out','Pick up','Live on']},
+ {s:'We\u2019re going to ___ a film at the cinema tonight.',a:'see',o:['read','stay','park']},
+ {s:'The town\u2019s Christmas song is 300 years old, but it still ___ \u2013 everyone sings it at the market.',a:'lives on',o:['picks up','finds out','looks at']},
+ {s:'Can you ___ the rubbish and put it in the bin, please?',a:'pick up',o:['find out','live on','look at']},
+ {s:'I want to ___ what time the museum opens on Sunday.',a:'find out',o:['pick up','look at','live on']},
+ {s:'Please ___ your empty bottles \u2013 put them in the blue bin.',a:'recycle',o:['relax','stay','park']}
+];
+const TOUR2=[
+ {t:'08:30',p:'Hotel',s:'The museum is only ten minutes ___, so we walk there.',a:'away',o:['across','anywhere','maybe']},
+ {t:'08:45',p:'River',s:'We walk ___ the old bridge to the other side of the river.',a:'across',o:['away','anywhere','online']},
+ {t:'09:15',p:'Tram stop',s:'With our day ticket we can travel ___ in the city.',a:'anywhere',o:['across','away','once']},
+ {t:'09:45',p:'Museum',s:'In the ___ museum we do experiments with light and electricity.',a:'science',o:['culture','business','community']},
+ {t:'10:15',p:'Museum',s:'The guide shows ___ on a big screen to explain how robots work.',a:'slides',o:['books','cars','bears']},
+ {t:'11:00',p:'Zoo',s:'Look! A polar ___ is swimming in the cold water.',a:'bear',o:['car','boat','slide']},
+ {t:'12:00',p:'Park',s:'The park is very clean \u2013 nobody leaves ___ on the ground.',a:'rubbish',o:['traffic','distance','culture']},
+ {t:'12:30',p:'Square',s:'The ___ from the park to the market is only 300 metres.',a:'distance',o:['season','culture','community']},
+ {t:'13:00',p:'Market',s:'The people who live here are a friendly ___ \u2013 they organise the market together.',a:'community',o:['culture','distance','season']},
+ {t:'13:30',p:'Market',s:'The music starts and ___ begins to sing and dance.',a:'everyone',o:['anywhere','maybe','once']},
+ {t:'14:30',p:'Dance show',s:'At the show we learn about the music and ___ of the region.',a:'culture',o:['rubbish','traffic','science']},
+ {t:'15:30',p:'Bookshop',s:'I buy a ___ about the history of the city for the journey home.',a:'book',o:['car','slide','path']},
+ {t:'16:30',p:'Old town',s:'Winter is my favourite ___ \u2013 I love the lights and the snow.',a:'season',o:['distance','culture','community']},
+ {t:'17:00',p:'Old town',s:'Brr! It ___ it\u2019s going to snow again.',a:'looks like',o:['looks at','finds out','lives on']},
+ {t:'18:30',p:'Car park',s:'Uncle Tom drives us to the station in his electric ___.',a:'car',o:['tram','plane','boat']},
+ {t:'19:30',p:'Train',s:'On the train I write down word partners like \u201ctraffic jam\u201d. Each pair is a ___.',a:'collocation',o:['community','culture','distance']}
+];
+const TOUR=[
+ {t:'09:00',p:'Airport',s:'Our ___ lands at the airport at nine o’clock.',a:'plane',o:['boat','tram','canal']},
+ {t:'09:40',p:'Info desk',s:'First we go to the ___ and get a free map of the city.',a:'visitor centre',o:['car park','hospital','classroom']},
+ {t:'10:00',p:'Station',s:'We haven’t got a car, so we use public ___.',a:'transport',o:['traffic','business','culture']},
+ {t:'10:15',p:'Tram stop',s:'The ___ runs on rails and takes us to the city centre.',a:'tram',o:['boat','plane','path']},
+ {t:'11:00',p:'Market',s:'The Christmas market is really ___ – there are people everywhere!',a:'crowded',o:['quiet','cheap','clean']},
+ {t:'11:45',p:'Museum',s:'On Sundays the museum is ___ – you don’t have to pay.',a:'free',o:['expensive','popular','crowded']},
+ {t:'12:30',p:'Café',s:'At ___ we have soup in a small café by the canal.',a:'lunchtime',o:['season','distance','traffic']},
+ {t:'12:40',p:'Café',s:'The ___ brings us our food and two hot chocolates.',a:'waiter',o:['pilot','sailor','accountant']},
+ {t:'14:00',p:'Aquarium',s:'In the afternoon we visit the ___ and watch sharks and other sea life.',a:'aquarium',o:['library','theatre','art gallery']},
+ {t:'16:30',p:'Old town',s:'It starts to snow. ___, we haven’t got warm jackets!',a:'Unfortunately',o:['Maybe','Once','Everyone']},
+ {t:'19:30',p:'Theatre',s:'In the evening we ___ a play at the theatre.',a:'see',o:['read','park','recycle']},
+ {t:'22:00',p:'Hotel',s:'What a great day! I’m ___ we’ll come back next winter.',a:'sure',o:['maybe','local','unfortunately']}
+];
+const GAMES=[
+ {id:'build',no:'Game 1',t:'Build Your Town',d:'Read the description and type the place. No German, no choices \u2013 and British spelling only!',c:'#7ee0ff',n:'12 questions'},
+ {id:'work',no:'Game 2',t:'Who Works Where?',d:'Jobs and the places where people work. Answer fast for a bonus point.',c:'#ffd166',n:'14 questions'},
+ {id:'snow',no:'Game 3',t:'Opposites Snowball',d:'A snowball falls from the sky. Find the opposite before it hits the ground.',c:'#ff6b8b',n:'16 snowballs'},
+ {id:'col',no:'Game 4',t:'Collocation Connect',d:'Words that like to go together. Connect the pairs without mistakes.',c:'#5ef2a0',n:'6 rounds'},
+ {id:'verb',no:'Game 5',t:'City Verbs',d:'Read, stay, park, relax \u2026 Pick the right verb for each situation. Fast answers get a bonus.',c:'#ff9f5a',n:'12 questions'}
+];
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const mix=(ans,pool)=>shuf([ans,...shuf(pool.filter(x=>x!==ans)).slice(0,3)]);
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’']/g,"'").trim().replace(/^(a|an|the)\s+/,'').replace(/\s+/g,' ');
+const hintOf=w=>w.split(' ').map((p,j)=>p.split('').map((c,i)=>i===0&&j===0?c:'_').join(' ')).join('   ');
+const S={mode:'solo',names:['Player 1','Player 2'],scores:[0,0],right:[0,0],key:null,stars:{},run:0};
+try{S.stars=JSON.parse(localStorage.getItem('llab-wintertown-stars')||'{}')||{}}catch(e){S.stars={}}
+const save=()=>{try{localStorage.setItem('llab-wintertown-stars',JSON.stringify(S.stars))}catch(e){}};
+const teacher=/teacher/.test(location.search+location.hash);
+const nStars=()=>GAMES.filter(g=>S.stars[g.id]).length;
+const duel=()=>S.mode==='duel';
+document.addEventListener('keydown',e=>{if(S.key&&!(e.target.tagName==='INPUT'&&e.key!=='Enter'))S.key(e)});
+
+const sfx=()=>{};
+/* ---------- lights + snow ---------- */
+$('#lights').innerHTML=Array.from({length:46},(_,i)=>{const sp=i%3===0,sz=sp?10+Math.random()*6:3+Math.random()*3;return `<span class="bulb${sp?' sp':''}" style="left:${(i+Math.random()*.8)/46*100}%;top:${4+Math.random()*(34-sz-6)}px;width:${sz}px;height:${sz}px;--d:${(1.6+Math.random()*2.4).toFixed(2)}s;animation-delay:-${(Math.random()*3).toFixed(2)}s"></span>`}).join('');
+const cv=$('#snow'),cx=cv.getContext('2d');let fl=[];
+function sizeSnow(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;fl=Array.from({length:Math.round(innerWidth/9)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:(Math.random()*1.8+.6)*devicePixelRatio,v:(Math.random()*.5+.25)*devicePixelRatio,d:Math.random()*6}))}
+sizeSnow();addEventListener('resize',sizeSnow);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function snow(){cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle='rgba(235,243,255,.55)';for(const f of fl){if(!still){f.y+=f.v;f.d+=.01;f.x+=Math.sin(f.d)*.3;if(f.y>cv.height){f.y=-5;f.x=Math.random()*cv.width}}cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill()}if(!still)requestAnimationFrame(snow)})();
+
+/* ---------- hub ---------- */
+const starSvg=on=>`<svg class="star${on?' on':''}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.5 7.1.7-5.3 4.8 1.5 7L12 17.4 5.8 21l1.5-7L2 9.2l7.1-.7z"/></svg>`;
+function renderHub(){
+ const n=nStars(),N=GAMES.length,open=n===N||teacher,tours=[['tour','Day 1','Arrival, market, café, aquarium and theatre: 12 stops.','12 stops'],['tour2','Day 2','Bridge, museum, zoo, market and the trip home: 16 stops.','16 stops']];
+ $('#cards').innerHTML=GAMES.map(g=>`<button class="card" data-g="${g.id}" style="--c:${g.c}"><span class="no">${g.no}</span><h3>${g.t}</h3><p>${g.d}</p><span class="meta"><span>${g.n}</span>${starSvg(S.stars[g.id])}</span></button>`).join('')+
+ tours.map(([id,day,txt,n2])=>`<button class="card finale half${open?'':' locked'}" data-g="${id}" style="--c:#ffd166" ${open?'':'aria-disabled="true"'}><span class="no">Finale</span><h3>City Tour \u2013 ${day}</h3><p>${open?txt:`Locked \u2013 collect all ${N} stars first. You have ${n} of ${N}.`}</p><span class="meta"><span>${n2}</span>${S.stars[id]?starSvg(1):''}</span></button>`).join('');
+ $('#cap').innerHTML=`<div class="pstars">${GAMES.map(g=>starSvg(S.stars[g.id])).join('')}</div>`+(n===N?(S.stars.tour&&S.stars.tour2?'<b>Winter Town is shining.</b> You finished both tour days!':`<b>All ${N} stars!</b> The City Tour is open.`):`<b>${n} of ${N}</b> stars collected`);
+}
+$('#cards').onclick=e=>{const b=e.target.closest('.card');if(!b)return;if(b.classList.contains('locked')){b.classList.remove('shake');void b.offsetWidth;return}startGame(b.dataset.g)};
+function setMode(m){S.mode=m;$('#mSolo').setAttribute('aria-pressed',m==='solo');$('#mDuel').setAttribute('aria-pressed',m==='duel');$('#names').hidden=m!=='duel'}
+$('#mSolo').onclick=()=>setMode('solo');$('#mDuel').onclick=()=>{setMode('duel');$('#n0').focus()};
+$('#reset').onclick=()=>{if($('#reset').dataset.sure){S.stars={};save();renderHub();$('#reset').textContent='Reset stars';delete $('#reset').dataset.sure}else{$('#reset').dataset.sure=1;$('#reset').textContent='Click again to delete all stars'}};
+function goHub(){S.run++;S.key=null;$('#game').hidden=true;$('#hub').hidden=false;renderHub();scrollTo(0,0)}
+$('#back').onclick=goHub;
+
+/* ---------- scoreboard ---------- */
+function updateSB(active){
+ const ps=duel()?[0,1]:[0];
+ $('#sb').innerHTML=ps.map(p=>`<div class="pl p${p}${duel()&&p===active?' act':''}"><span class="nm">${esc(S.names[p])}</span><span class="sc">${S.scores[p]}</span></div>`).join('');
+}
+const prog=(i,n)=>$('#prog').style.width=(i/n*100)+'%';
+const turnLine=(label,p,steal)=>duel()?`<span>${label}</span><span class="pchip p${p}">${esc(S.names[p])}</span>${steal?'<span class="steal">Steal chance! Get the point.</span>':'<span>your turn</span>'}`:`<span>${label}</span>`;
+
+/* ---------- question engine (multiple choice / typing, with steal in duel) ---------- */
+function ask(q,o){return new Promise(res=>{
+ let cur=o.player,stolen=false,done=false,hinted=false;const t0=performance.now(),qa=$('#qa');
+ qa.innerHTML=`<div class="turn" id="turn"></div><div>${q.html}</div>`+
+  (q.kind==='mc'?`<div class="opts">${q.options.map((x,i)=>`<button class="opt" data-i="${i}"><span class="k">${i+1}</span><span>${x}</span></button>`).join('')}</div>`
+  :`<form class="typeform" id="tf"><input id="ti" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type the English word"><button class="btn primary">Check</button></form>${q.hint?`<div class="hintrow"><button type="button" class="iconbtn" id="hb">Show first letter (−1 point)</button><div class="hint" id="hn" hidden>${q.hint}</div></div>`:''}`)+
+  `<div class="fb" id="fb"></div><div class="nextrow"><button class="btn primary" id="nx" hidden>Next →</button></div>`;
+ const fb=(t,c)=>{const f=$('#fb');f.className='fb '+c;f.innerHTML=t};
+ const setTurn=st=>{$('#turn').innerHTML=turnLine(o.label,cur,st);updateSB(cur)};
+ setTurn(false);
+ const btns=[...qa.querySelectorAll('.opt')],inp=$('#ti');
+ function end(by,pts){done=true;btns.forEach(b=>b.disabled=true);if(inp)inp.disabled=true;o.onEnd&&o.onEnd(by);updateSB(cur);const nx=$('#nx');nx.hidden=false;nx.focus();const go=()=>{S.key=null;res({by,pts})};nx.onclick=go;S.key=e=>{if(e.key==='Enter'){e.preventDefault();go()}}}
+ function judge(ok,btn){
+  if(done)return;
+  if(ok){let pts=1;if(q.hint&&!stolen)pts=hinted?1:2;if(!stolen&&o.fast&&performance.now()-t0<5000)pts=2;S.scores[cur]+=pts;S.right[cur]++;if(btn)btn.classList.add('ok');fb(pts>1?(o.fast?'Correct – and fast! +2':'Correct – without help! +2'):'Correct! +1','ok');sfx(1);end(cur,pts);return}
+  sfx(0);if(btn){btn.classList.add('no');btn.disabled=true}
+  if(duel()&&!stolen){stolen=true;cur=1-cur;setTurn(true);fb(`Not quite${inp?` (“${esc(inp.value)}”)`:''}. ${esc(S.names[cur])}, can you steal the point?`,'warn');if(inp){inp.value='';inp.focus()}return}
+  btns.forEach(b=>{if(q.options[+b.dataset.i]===q.answer)b.classList.add('show')});
+  fb(`${inp?`You wrote “${esc(inp.value)}”. `:''}The answer is <b>${q.answer}</b>.`,'no');end(-1,0);
+ }
+ if(q.kind==='mc'){btns.forEach(b=>b.onclick=()=>judge(q.options[+b.dataset.i]===q.answer,b));S.key=e=>{const n=+e.key;if(n>=1&&n<=btns.length)btns[n-1].click()}}
+ else{const hb=$('#hb');if(hb)hb.onclick=()=>{hinted=true;$('#hn').hidden=false;hb.hidden=true;inp.focus()};
+  $('#tf').onsubmit=e=>{e.preventDefault();if(done||!inp.value.trim())return;
+  if((q.us||[]).some(a=>norm(a)===norm(inp.value))){fb('Almost! Please use the British spelling (-re, not -er). Try again.','warn');inp.focus();return}judge([q.answer,...(q.acc||[])].some(a=>norm(a)===norm(inp.value)),null)};inp.focus()}
+})}
+
+/* ---------- game shell ---------- */
+async function startGame(id){
+ const run=++S.run;
+ S.names=[$('#n0').value.trim()||'Player 1',$('#n1').value.trim()||'Player 2'];
+ S.scores=[0,0];S.right=[0,0];S.key=null;
+ $('#hub').hidden=true;$('#game').hidden=false;$('#stage').innerHTML='';scrollTo(0,0);
+ const g=GAMES.find(x=>x.id===id);
+ $('#gt').textContent=g?g.t:(id==='tour2'?'City Tour \u2013 Day 2':'City Tour \u2013 Day 1');
+ $('#gs').textContent={build:'Read the description and type the place in British English. No help = +2, with the first letter = +1.',work:'Jobs and workplaces. Answer within 5 seconds for +2.',snow:'Find the opposite before the snowball lands. Quick answers get +2.',col:'Click a word on the left, then its partner on the right. Only first tries score.',tour:'Day 1 of your winter trip. Fill the gap at every stop.',tour2:'Day 2 of your winter trip. Fill the gap at every stop.',verb:'Choose the right verb. Answer within 5 seconds for +2.'}[id]+(duel()?(id==='snow'||id==='col'?' Duel: you take turns – every round counts.':' Duel: wrong answer = the other player can steal.'):'');
+ updateSB(0);prog(0,1);
+ const total=await ({build:runBuild,work:runWork,snow:runSnow,col:runCol,verb:runVerb,tour:r=>runTour(r,TOUR),tour2:r=>runTour(r,TOUR2)}[id])(run);
+ if(total==null||run!==S.run)return;
+ prog(1,1);finish(id,total);
+}
+const alive=run=>run===S.run;
+
+async function runBuild(run){
+ const W=1200;
+ $('#stage').innerHTML=`<svg class="sky" viewBox="0 0 ${W} 330" role="img" aria-label="City skyline">
+  <rect x="0" y="280" width="${W}" height="50" fill="#0a1222"/>
+  ${SKY.map(([id,x,w,h])=>{const top=280-h,cols=Math.max(2,Math.floor((w-14)/20)),rows=Math.max(2,Math.floor((h-22)/26)),pad=(w-cols*20+10)/2;let win='';for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)win+=`<rect class="win" x="${x+pad+c*20}" y="${top+14+r*26}" width="10" height="14" rx="1.5"/>`;const p=PLACES.find(z=>z.id===id);return `<g class="bld" id="b-${id}"><rect class="body" x="${x}" y="${top}" width="${w}" height="${h}" rx="3"/>${win}<text class="lab" x="${x+w/2}" y="${top-9}" text-anchor="middle">${p.w}</text></g>`}).join('')}
+  <g class="bld" id="b-canal"><rect class="water" x="0" y="292" width="${W}" height="26"/><text class="lab" x="${W/2}" y="311" text-anchor="middle">canal</text></g>
+ </svg>`;
+ const list=shuf(PLACES);
+ for(let i=0;i<list.length;i++){
+  if(!alive(run))return null;
+  const p=list[i],player=duel()?i%2:0;prog(i,list.length);
+  const html=`<div class="cue">Which place is it?</div><div class="def">${p.def}</div>`;
+  const q={kind:'type',html,answer:p.w,acc:p.acc,us:p.us,hint:hintOf(p.w)};
+  await ask(q,{player,label:`Building ${i+1} of ${list.length}`,onEnd:by=>{if(by>=0){const el=$('#b-'+p.id);el.style.setProperty('--c',duel()?(by?'#ffd166':'#7ee0ff'):'#ffd166');el.classList.add('lit')}}});
+ }
+ return list.length;
+}
+
+async function runWork(run){
+ const list=shuf(WORK);
+ for(let i=0;i<list.length;i++){
+  if(!alive(run))return null;
+  const w=list[i];prog(i,list.length);
+  await ask({kind:'mc',html:`<div class="cue">Jobs & places</div><div class="def">${w.h}</div>`,answer:w.a,options:w.o?shuf(w.o):mix(w.a,w.pool)},{player:duel()?i%2:0,label:`Question ${i+1} of ${list.length}`,fast:true});
+ }
+ return list.length;
+}
+
+function snowRound(it,label,player){return new Promise(res=>{
+ const [phr,word,ans]=it,pool=[...new Set(OPP.map(x=>x[2]))].filter(x=>x!==word);
+ const options=mix(ans,pool),qa=$('#qa');
+ qa.innerHTML=`<div class="turn">${turnLine(label,player,false)}</div><div class="cue">What is the opposite of “${word}”?</div><div class="lane" id="lane"><div class="fall" id="fall">${phr}</div></div>
+ <div class="opts">${options.map((x,i)=>`<button class="opt" data-i="${i}"><span class="k">${i+1}</span><span>${x}</span></button>`).join('')}</div><div class="fb" id="fb"></div><div class="nextrow"><button class="btn primary" id="nx" hidden>Next →</button></div>`;
+ updateSB(player);
+ const lane=$('#lane'),f=$('#fall'),btns=[...qa.querySelectorAll('.opt')],DUR=8000;let t0=null,raf,done=false;
+ function stop(ok,btn,msg){done=true;cancelAnimationFrame(raf);btns.forEach(b=>{b.disabled=true;if(options[+b.dataset.i]===ans&&!ok)b.classList.add('show')});
+  const fbx=$('#fb');let pts=0;
+  if(ok){const dt=performance.now()-t0;pts=dt<3500?2:1;S.scores[player]+=pts;S.right[player]++;btn.classList.add('ok');f.classList.add('melt');fbx.className='fb ok';fbx.textContent=pts>1?'Correct – and quick! +2':'Correct! +1';sfx(1)}
+  else{if(btn)btn.classList.add('no');fbx.className='fb no';fbx.innerHTML=`${msg} The opposite of “${word}” is <b>${ans}</b>.`;sfx(0)}
+  updateSB(player);const nx=$('#nx');nx.hidden=false;nx.focus();const go=()=>{S.key=null;res(pts)};nx.onclick=go;S.key=e=>{if(e.key==='Enter'){e.preventDefault();go()}}}
+ function loop(t){if(done)return;if(t0===null)t0=t;const p=(t-t0)/DUR;if(p>=1){f.style.transform=`translateY(${lane.clientHeight-70}px)`;return stop(false,null,'Splash – too slow!')}f.style.transform=`translateY(${p*(lane.clientHeight-70)}px)`;raf=requestAnimationFrame(loop)}
+ raf=requestAnimationFrame(loop);
+ btns.forEach(b=>b.onclick=()=>{if(!done)stop(options[+b.dataset.i]===ans,b,'Not quite.')});
+ S.key=e=>{const n=+e.key;if(n>=1&&n<=4)btns[n-1].click()};
+})}
+async function runSnow(run){
+ const list=shuf(OPP);
+ for(let i=0;i<list.length;i++){if(!alive(run))return null;prog(i,list.length);await snowRound(list[i],`Snowball ${i+1} of ${list.length}`,duel()?i%2:0)}
+ return list.length;
+}
+
+function colRound(pairs,label,player){return new Promise(res=>{
+ const L=shuf(pairs.map((p,k)=>({w:p[0],k}))),R=shuf(pairs.map((p,k)=>({w:p[1],k}))),qa=$('#qa'),c=duel()?(player?'#ffd166':'#7ee0ff'):'#5ef2a0';
+ qa.innerHTML=`<div class="turn">${turnLine(label,player,false)}</div><div class="cue">Connect the five word partners</div>
+ <div class="cols"><div class="col">${L.map(x=>`<button class="cb" data-s="L" data-k="${x.k}">${x.w}</button>`).join('')}</div><div class="col">${R.map(x=>`<button class="cb" data-s="R" data-k="${x.k}">${x.w}</button>`).join('')}</div></div>
+ <div class="fb" id="fb"></div><div class="nextrow"><button class="btn primary" id="nx" hidden>Next →</button></div>`;
+ updateSB(player);
+ let sel=null,matched=0;const miss=new Set();
+ qa.querySelectorAll('.cb').forEach(b=>b.onclick=()=>{
+  if(b.classList.contains('done'))return;
+  if(!sel||sel.dataset.s===b.dataset.s){if(sel)sel.classList.remove('sel');sel=sel===b?null:b;if(sel)sel.classList.add('sel');return}
+  const a=sel;sel=null;a.classList.remove('sel');
+  if(a.dataset.k===b.dataset.k){[a,b].forEach(x=>{x.classList.add('done');x.style.setProperty('--c',c)});matched++;sfx(1);
+   if(matched===5){const pts=5-miss.size;S.scores[player]+=pts;S.right[player]+=pts;updateSB(player);const f=$('#fb');f.className='fb ok';f.textContent=`Round complete: ${pts} of 5 pairs right on the first try. +${pts}`;const nx=$('#nx');nx.hidden=false;nx.focus();const go=()=>{S.key=null;res(pts)};nx.onclick=go;S.key=e=>{if(e.key==='Enter'){e.preventDefault();go()}}}}
+  else{miss.add(a.dataset.s==='L'?a.dataset.k:b.dataset.k);sfx(0);[a,b].forEach(x=>{x.classList.remove('shake');void x.offsetWidth;x.classList.add('shake')});const f=$('#fb');f.className='fb no';f.textContent='These two don’t go together. Try again.'}
+ });
+})}
+async function runCol(run){
+ const rounds=shuf(COL);
+ for(let i=0;i<rounds.length;i++){if(!alive(run))return null;prog(i,rounds.length);await colRound(rounds[i],`Round ${i+1} of ${rounds.length}`,duel()?i%2:0)}
+ return rounds.length*5;
+}
+
+async function runVerb(run){
+ const list=shuf(VERB);
+ for(let i=0;i<list.length;i++){
+  if(!alive(run))return null;
+  const v=list[i];prog(i,list.length);
+  await ask({kind:'mc',html:`<div class="cue">Choose the right verb</div><div class="story">${v.s.replace('___','<span class="gap" id="gap">?</span>')}</div>`,answer:v.a,options:shuf([v.a,...v.o])},{player:duel()?i%2:0,label:`Question ${i+1} of ${list.length}`,fast:true,onEnd:()=>{$('#gap').textContent=v.a}});
+ }
+ return list.length;
+}
+async function runTour(run,TOUR){
+ $('#stage').innerHTML=`<div class="route" id="route">${TOUR.map((s,i)=>`<div class="stop" id="st${i}"><i></i><span>${s.t}<br>${s.p}</span></div>`).join('')}</div>`;
+ for(let i=0;i<TOUR.length;i++){
+  if(!alive(run))return null;
+  const s=TOUR[i],st=$('#st'+i);prog(i,TOUR.length);st.classList.add('cur');st.scrollIntoView({block:'nearest',inline:'center',behavior:still?'auto':'smooth'});
+  await ask({kind:'mc',html:`<div class="cue">${s.t} · ${s.p}</div><div class="story">${s.s.replace('___','<span class="gap" id="gap">?</span>')}</div>`,answer:s.a,options:shuf([s.a,...s.o])},
+   {player:duel()?i%2:0,label:`Stop ${i+1} of ${TOUR.length}`,onEnd:by=>{$('#gap').textContent=s.a;st.classList.remove('cur');st.classList.add(by>=0?'done':'miss');st.style.setProperty('--c',by===1?'#ffd166':by===0&&duel()?'#7ee0ff':'#ffd166')}});
+ }
+ return TOUR.length;
+}
+
+/* ---------- results ---------- */
+const CHEER={top:['That was impressive. Words like these will stay with you.','Strong performance – you clearly know your way around this town.','You made that look easy. Ready for the next challenge?'],
+ mid:['Good work – a few more rounds and these words are yours for good.','You\u2019re getting there. Every round makes the words stick a little more.','Nice effort! Play once more and watch your score go up.'],
+ low:['Every expert started exactly here. One more round and you\u2019ll see the difference.','Don\u2019t give up – the words you missed today are the ones you\u2019ll remember tomorrow.','Learning takes practice, not luck. Try again – you\u2019ve got this.'],
+ duel:['Great duel! You two pushed each other – that\u2019s how you get better.','Well played, both of you. Rematch?','Two players, lots of words, one winner today – and both of you learned something.']};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function finish(id,total){
+ const before=nStars();S.stars[id]=1;save();const after=nStars();
+ const unlock=!/^tour/.test(id)&&before<GAMES.length&&after===GAMES.length;
+ let h;
+ if(duel()){const[a,b]=S.scores;h=a===b?`<h3>It’s a draw!</h3><p>${esc(S.names[0])} and ${esc(S.names[1])}: ${a} points each.</p>`:`<h3><span class="gold">${esc(S.names[a>b?0:1])}</span> wins!</h3><p>${esc(S.names[0])}: ${a} points (${S.right[0]} right) · ${esc(S.names[1])}: ${b} points (${S.right[1]} right)</p>`}
+ else{const r=S.right[0]/total;h=`<h3>${S.scores[0]} points</h3><p>${S.right[0]} of ${total} right.</p>`}
+ const cheer=duel()?pick(CHEER.duel):pick(S.right[0]/total>=.85?CHEER.top:S.right[0]/total>=.55?CHEER.mid:CHEER.low);
+ $('#qa').innerHTML=`<div class="res">${h}<p class="cheer">${cheer}</p><p>${starSvg(1)} ${/^tour/.test(id)?`You finished Day ${id==='tour2'?2:1} of the City Tour!`:'Star collected!'}</p>${unlock?'<p class="gold"><b>All five stars – the City Tour is now open!</b></p>':''}<div class="row"><button class="btn" id="again">Play again</button><button class="btn primary" id="home">Back to town</button></div></div>`;
+ sfx(1);$('#again').onclick=()=>startGame(id);$('#home').onclick=goHub;$('#home').focus();
+}
+
+renderHub();
+}
+</script>
+</body>
+</html>
