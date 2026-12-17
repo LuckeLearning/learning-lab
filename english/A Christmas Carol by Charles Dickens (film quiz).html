@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>A Christmas Carol – LuckeLearningLab</title>
+<style>
+:root{--bg:#0b1020;--card:#141c34;--line:#2c385e;--txt:#eef1fa;--dim:#aab4d2;--gold:#ffcf5c;--ok:#5fe0a0;--bad:#ff8d8d}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--txt);font:18px/1.5 "Segoe UI",system-ui,sans-serif}
+header{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--line)}
+header b{color:var(--gold)}#score{color:var(--dim);white-space:nowrap}
+main{max-width:1060px;margin:0 auto;padding:20px}
+h1{font:700 clamp(32px,6vw,54px)/1.1 Georgia,serif;margin:20px 0 12px;color:var(--gold)}
+h2{font:700 26px/1.25 Georgia,serif;margin:0 0 4px}
+button,.btn{font-family:inherit;font-size:18px;font-weight:600;line-height:1.2;border:0;border-radius:10px;padding:13px 22px;background:var(--gold);color:#1a1400;cursor:pointer;display:inline-block}
+button.sec{background:transparent;color:var(--txt);border:1px solid var(--line)}
+button:focus-visible,.btn:focus-within{outline:3px solid #8fb4ff;outline-offset:2px}
+input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+#stage{position:relative;background:#000;border-radius:12px;overflow:hidden;aspect-ratio:16/9}
+#stage:fullscreen{border-radius:0;aspect-ratio:auto;width:100vw;height:100vh}
+#player,#player iframe,#player video{position:absolute;inset:0;width:100%;height:100%;border:0}
+#quiz{position:absolute;inset:0;background:var(--bg);overflow:auto;padding:clamp(14px,3vw,34px)}
+#quiz>div{max-width:780px;margin:0 auto}
+@media(max-width:760px){#stage.asking{aspect-ratio:auto;min-height:70vh}#stage.asking #quiz{position:relative;min-height:70vh}}
+.meta{color:var(--dim);font-size:15px;margin:0 0 12px}
+.ask{font-size:21px;font-weight:600;margin:0 0 14px}
+.opts{display:grid;gap:9px}
+.opts button{background:var(--card);color:var(--txt);border:2px solid var(--line);text-align:left;font-weight:500;padding:11px 16px;line-height:1.35}
+.opts button:not(:disabled):hover{border-color:var(--gold)}.opts button:disabled{cursor:default;color:var(--dim)}
+.opts .ok{border-color:var(--ok)!important;color:var(--txt)!important;background:#12352c}
+.opts .no{border-color:var(--bad)!important;color:var(--txt)!important;background:#3a1c28}
+.fb{margin:14px 0}.fb b.g{color:var(--ok)}.fb b.r{color:var(--bad)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:14px}
+#dots{display:flex;gap:6px;flex:1;min-width:200px}#dots i{flex:1;height:8px;border-radius:4px;background:var(--line)}#dots i.d{background:var(--gold)}
+table{width:100%;border-collapse:collapse;margin:10px 0 28px}td,th{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--dim);font-size:15px}
+.big{font:700 60px/1 Georgia,serif;color:var(--gold);margin:8px 0}
+.miss{border-bottom:1px solid var(--line);padding:10px 0}.miss p{margin:2px 0}
+#name{font:inherit;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--txt);width:min(320px,100%)}
+#err{color:var(--bad)}
+@media print{body{background:#fff;color:#000;font-size:12pt}header,.np{display:none!important}h1,.big{color:#000}td,th,.miss{border-color:#999}th,.meta{color:#333}#name{color:#000;background:#fff;border:0}}
+</style>
+</head>
+<body>
+<header><b>LuckeLearningLab</b><span id="score"></span></header>
+<main>
+<section id="start">
+ <h1>A Christmas Carol</h1>
+ <p>Watch the story of Ebenezer Scrooge. The video stops <span id="nS"></span> times and asks you <span id="nQ"></span> questions about the story and its words.</p>
+ <p>Your first answer counts. If you are not sure, you can watch the last part again before you answer.</p>
+ <div class="row"><button id="go" hidden>Start the video</button>
+ <label class="btn" id="pick" hidden>Choose the video file<input type="file" id="file" accept="video/*"></label></div>
+ <p id="err" role="alert"></p>
+</section>
+<section id="watch" hidden>
+ <div id="stage"><div id="player"></div><div id="quiz" hidden><div id="qbox" aria-live="polite"></div></div></div>
+ <div class="row"><div id="dots" aria-hidden="true"></div><button class="sec" id="fs">Full screen</button></div>
+</section>
+<section id="end" hidden></section>
+</main>
+<script>
+/* ====== SETTINGS ======
+   1. Paste the YouTube link between the quotation marks.
+      If it is empty, the page asks for a video file instead.
+   2. If all stops come too early or too late on YouTube, change OFFSET
+      (seconds; e.g. 3 = three seconds later, -3 = three seconds earlier). */
+const YOUTUBE = "";
+const OFFSET = 0;
+
+const STOPS = [
+ {t:109.5, title:"Fred visits his uncle", q:[
+  {l:"A2",k:"Story",q:"Why does Fred come to Scrooge's office?",a:["He invites Scrooge to Christmas dinner.","He wants to borrow some money.","He is looking for a new job.","He brings Scrooge a Christmas present."],e:"Fred invites his uncle to dinner, but Scrooge would rather spend Christmas alone."},
+  {l:"B1",k:"Vocabulary",q:"Fred asks Scrooge why he is so miserable. What does \"miserable\" mean?",a:["very unhappy","very busy","very poor","very old"],e:"Someone who is miserable is very unhappy. Be careful: Scrooge is rich and miserable at the same time!",w:["miserable","very unhappy","unglücklich, elend"]},
+ ]},
+ {t:149.4, title:"Two gentlemen ask for help", q:[
+  {l:"B1",k:"Life in 1843",q:"Scrooge talks about \"workhouses\". What was a workhouse?",a:["A place where very poor people had to live and work hard","A factory where workers earned good money","A school where children could learn a job","An office that helped people to find work"],e:"Workhouses were real. Poor people got food and a bed there, but life was hard and families were often separated. Many people were afraid of them.",w:["workhouse","a place where very poor people lived and worked","Armenhaus, Arbeitshaus"]},
+  {l:"B1",k:"Story",q:"What reason does Scrooge give for not helping the poor?",a:["He already pays taxes for prisons and workhouses.","He has lost a lot of money this year.","He has already helped another family.","He thinks the two men are thieves."],e:"Scrooge thinks that paying taxes is enough. Taxes are the money that everybody has to pay to the state.",w:["taxes","money you have to pay to the state","Steuern"]},
+ ]},
+ {t:262.3, title:"A ghost in chains", q:[
+  {l:"A2",k:"Story",q:"Who was Jacob Marley when he was alive?",a:["Scrooge's business partner","Scrooge's older brother","Scrooge's teacher","Scrooge's neighbour"],e:"Marley and Scrooge had a business together. Marley died seven years ago."},
+  {l:"B1",k:"Vocabulary",q:"Marley says that he \"forged\" his chains in life. What does \"forge\" mean here?",a:["to make something out of metal","to break something into pieces","to find something by accident","to steal something from a person"],e:"You forge metal when you heat it and shape it with a hammer. Marley made his chains himself!",w:["to forge","to make something from hot metal","schmieden"]},
+  {l:"B1",k:"Think",q:"What do Marley's chains stand for?",a:["all the selfish things he did in his life","the years he had to spend in prison","the money that other people stole from him","the hard work he did for poor families"],e:"Every selfish act added a piece to the chain. Selfish people think only of themselves.",w:["selfish","thinking only of yourself","egoistisch, selbstsüchtig"]},
+ ]},
+ {t:348.3, title:"The lonely schoolboy", q:[
+  {l:"B1",k:"Story",q:"Why is young Scrooge sad at school?",a:["He cannot go home for Christmas.","He has bad marks in all his subjects.","The other boys have stolen his books.","His teacher is angry with him."],e:"He wishes that his family would let him come home. Scrooge had almost forgotten how lonely he was.",w:["lonely","sad because you are alone","einsam"]},
+  {l:"B1",k:"Think",q:"Scrooge's sister died, but she left behind a son. Who is this son?",a:["Fred","Bob Cratchit","Tiny Tim","Jacob Marley"],e:"Fred is the son of Scrooge's sister, so he is Scrooge's nephew. He is the only family that Scrooge has left.",w:["nephew","the son of your brother or sister","Neffe"]},
+ ]},
+ {t:438.8, title:"A good boss and a lost love", q:[
+  {l:"B1",k:"Story",q:"Why did young Scrooge like his old boss so much?",a:["He made his workers feel important.","He paid the highest wages in London.","He gave his workers expensive presents.","He let his workers stay at home in winter."],e:"The party cost him only a little money. It was his kindness that made people happy. In the book, his name is Mr Fezziwig."},
+  {l:"B1",k:"Story",q:"Why doesn't the young woman want to marry Scrooge any more?",a:["He loves money more than her.","He does not earn enough money.","He has fallen in love with another woman.","He wants to leave London without her."],e:"She says that she cannot marry a man whose heart belongs to money. In the book, her name is Belle."},
+  {l:"B1",k:"Think",q:"The spirit says that Scrooge cannot change the past. What can he still change?",a:["what is going to happen","what he did as a child","what his boss thought of him","what happened to his sister"],e:"The past is over, but the future is still open. This is the most important idea in the story!"},
+ ]},
+ {t:569.0, title:"Christmas at the Cratchits'", q:[
+  {l:"B1",k:"Vocabulary",q:"The spirit sees an empty chair and a \"crutch\". What is a crutch?",a:["a stick that helps you to walk","a small bed for a child","a warm coat for the winter","a toy made of wood"],e:"Tiny Tim needs a crutch because he has a problem with his legs.",w:["crutch","a stick that helps you to walk","Krücke"]},
+  {l:"B1",k:"Think",q:"What does the empty chair tell us about the future?",a:["Tiny Tim may die if nothing changes.","Tiny Tim may move to another family.","Bob may have to work at Christmas.","Scrooge may come to dinner next year."],e:"The spirit says that the child may not survive. To survive means to stay alive.",w:["to survive","to stay alive","überleben"]},
+  {l:"B1",k:"Think",q:"Scrooge says, \"I didn't know.\" The spirit answers, \"You didn't care to know.\" What does the spirit mean?",a:["Scrooge could have asked, but he wasn't interested.","Scrooge asked Bob, but Bob told him a lie.","Scrooge knew everything, but he forgot it.","Scrooge was too young to understand it."],e:"Scrooge sees Bob every day at work, but he has never asked about his family."},
+ ]},
+ {t:667.9, title:"Fred's party and two children", q:[
+  {l:"B1",k:"Vocabulary",q:"Scrooge calls Christmas \"humbug\". What does he mean?",a:["It is nonsense.","It is too noisy.","It is too cold.","It is a secret."],e:"\"Humbug!\" is Scrooge's most famous word. Even today, English speakers call a person who hates Christmas a \"Scrooge\".",w:["humbug","nonsense","Unsinn, Humbug"]},
+  {l:"B1",k:"Story",q:"How does Fred feel about his uncle?",a:["He still hopes that Scrooge will come one day.","He is angry and never wants to see him again.","He is afraid of him and of his money.","He is happy that Scrooge stayed at home."],e:"Fred laughs about his uncle, but he also wishes him a merry Christmas. He doesn't give up on him."},
+  {l:"B1",k:"Vocabulary",q:"The two poor children are called \"Ignorance\" and \"Want\". What does the noun \"want\" mean here?",a:["not having the things you need","having too many wishes","loving your family very much","being angry with rich people"],e:"Here, \"want\" is an old word for being very poor. \"Ignorance\" means not knowing enough, for example because you cannot go to school.",w:["want (noun)","not having what you need","Not, Mangel"]},
+ ]},
+ {t:765.7, title:"A dark future", q:[
+  {l:"A2",k:"Vocabulary",q:"The men in the street talk about a \"funeral\". What is a funeral?",a:["a ceremony for a person who has died","a party for a person who gets married","a dinner for people who work together","a meeting for people who sell houses"],e:"At a funeral, people say goodbye to a person who has died.",w:["funeral","a ceremony for a dead person","Beerdigung"]},
+  {l:"B1",k:"Story",q:"What do the people in the dark room do with the dead man's things?",a:["They want to make money with them.","They want to give them to his family.","They want to burn them in the fire.","They want to bring them to the police."],e:"The man was always alone, so nobody stops them. Even at the end, he had nobody to look after him.",w:["to look after","to take care of somebody","sich kümmern um"]},
+  {l:"B1",k:"Think",q:"Why are Bob and his wife crying?",a:["Tiny Tim has died.","Bob has lost his job.","They have to leave their house.","Their money has been stolen."],e:"The people in the street don't care about the dead man, but the Cratchits miss Tiny Tim very much."},
+ ]},
+ {t:822.2, title:"The name on the stone", q:[
+  {l:"A2",k:"Story",q:"Whose name is on the gravestone?",a:["Ebenezer Scrooge","Jacob Marley","Bob Cratchit","Tiny Tim"],e:"Now Scrooge understands it: he is the dead man that nobody misses.",w:["gravestone","a stone with a dead person's name on it","Grabstein"]},
+  {l:"B1",k:"Vocabulary",q:"Scrooge says, \"I have wasted my life.\" What does he mean?",a:["He has not used his life well.","He has had a very short life.","He has worked too little in his life.","He has saved a lot of time in his life."],e:"You can waste time, money, food or water. It means that you use it badly or for nothing.",w:["to waste","to use something badly or for nothing","verschwenden"]},
+ ]},
+ {t:922.5, title:"Christmas morning", q:[
+  {l:"A2",k:"Story",q:"What does Scrooge ask the boy to buy?",a:["a very big turkey","a Christmas tree","a new top hat","a bag of sweets"],e:"The turkey is in the butcher's window. A butcher is a person who sells meat.",w:["butcher","a person who sells meat","Metzger"]},
+  {l:"B1",k:"Vocabulary",q:"The gentlemen say that Scrooge is extremely \"generous\". What has he just done?",a:["He has given them a lot of money.","He has told them a funny story.","He has asked them for directions.","He has invited them to a restaurant."],e:"A generous person likes to give. It is the opposite of \"mean\" or \"stingy\". Scrooge also says sorry for yesterday.",w:["generous","happy to give a lot to others","grosszügig"]},
+ ]},
+ {t:988.5, title:"At Bob's door", q:[
+  {l:"B1",k:"Think",q:"Scrooge tells Bob to say nothing and just cook the turkey before it freezes. Why?",a:["He does not want a big thank-you.","He is angry that Bob is so slow.","He wants to take the turkey back.","He thinks that Bob is a bad cook."],e:"Scrooge is not used to being kind, so he hides his feelings behind a joke.",w:["to freeze","to become ice","gefrieren"]},
+  {l:"B1",k:"Vocabulary",q:"Scrooge says, \"We have a great deal to discuss.\" What does \"a great deal\" mean here?",a:["a lot","a cheap offer","a big problem","a good friend"],e:"Be careful: \"a great deal\" can also be a very good offer in a shop. Here it means \"a lot\".",w:["a great deal","a lot","sehr viel"]},
+ ]},
+ {t:1066.0, title:"Late for work", q:[
+  {l:"B1",k:"Story",q:"Scrooge tells Fred that he has been a terrible fool. What does he mean?",a:["He has behaved badly for many years.","He has bought the wrong presents.","He has come on the wrong day.","He has lost his way in the snow."],e:"Fred answers kindly that we all have our moments. Scrooge jokes that his \"moment\" lasted a rather long time!",w:["fool","a person who does stupid things","Dummkopf, Narr"]},
+  {l:"B1",k:"Story",q:"What does Scrooge do when Bob comes late to work?",a:["He pretends to be angry, but it is a joke.","He sends him home without any money.","He makes him work until midnight.","He does not notice that Bob is late."],e:"To pretend means to act as if something were true. Poor Bob is really frightened for a moment!",w:["to pretend","to act as if something were true","so tun, als ob"]},
+  {l:"B1",k:"Vocabulary",q:"Scrooge wants to \"raise Bob's salary\". What does this mean for Bob?",a:["He will earn more money.","He will have more holidays.","He will get a bigger office.","He will start work earlier."],e:"Your salary is the money you get for your work. If somebody raises it, you get more.",w:["to raise a salary","to pay somebody more for their work","den Lohn erhöhen"]},
+ ]},
+ {t:1114.5, title:"The end of the story", q:[
+  {l:"A2",k:"Story",q:"In which order do the ghosts visit Scrooge?",a:["Marley – Past – Present – Future","Marley – Present – Past – Future","Past – Marley – Present – Future","Past – Present – Future – Marley"],e:"First comes Marley. Then the Ghosts of Christmas Past, Christmas Present and Christmas Yet to Come."},
+  {l:"B1",k:"Think",q:"Which sentence describes the message of the story best?",a:["It is never too late to become a better person.","Rich people are always unhappy at Christmas.","You should never spend money on presents.","Ghosts can solve all your problems for you."],e:"Scrooge was cold and selfish for many years, but he still found a way to change. Charles Dickens published the story in 1843."},
+ ]},
+];
+
+
+const $=id=>document.getElementById(id), esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const total=STOPS.reduce((n,s)=>n+s.q.length,0);
+const at=i=>Math.max(0,STOPS[i].t+OFFSET);
+let V=null, cur=0, qi=0, asking=false, points=0, answered=0, missed=[], timer=null, finished=false;
+$("nS").textContent=STOPS.length;$("nQ").textContent=total;
+STOPS.forEach(()=>$("dots").append(document.createElement("i")));
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function show(id){["start","watch","end"].forEach(x=>$(x).hidden=x!==id)}
+function upd(){$("score").textContent=answered?points+" of "+answered+" correct":"";[...$("dots").children].forEach((d,i)=>d.className=i<cur?"d":"")}
+
+const m=YOUTUBE.trim().match(/(?:v=|youtu\.be\/|embed\/|shorts\/|live\/|^)([\w-]{11})(?:[?&#\/]|$)/);
+if(m){$("go").hidden=false;$("go").onclick=()=>{$("go").disabled=true;startYT(m[1])}}
+else{$("pick").hidden=false;if(YOUTUBE.trim())$("err").textContent="The YouTube link is not correct. Please check it, or choose a video file.";
+ $("file").onchange=e=>{const f=e.target.files[0];if(f)startFile(f)}}
+
+function startFile(f){
+ const v=document.createElement("video");v.controls=true;v.playsInline=true;v.setAttribute("controlslist","nofullscreen");v.disablePictureInPicture=true;
+ v.src=URL.createObjectURL(f);$("player").append(v);
+ V={time:()=>v.currentTime,play:()=>v.play().catch(()=>{}),pause:()=>v.pause(),seek:t=>{v.currentTime=t}};
+ v.onerror=()=>{v.remove();clearInterval(timer);show("start");$("err").textContent="This file does not play in your browser. Please try another file or another browser."};
+ v.onended=ended;begin();V.play();
+}
+function startYT(id){
+ const fail=t=>{$("err").textContent=t;$("go").disabled=false};
+ window.onYouTubeIframeAPIReady=()=>{
+  const d=document.createElement("div");$("player").replaceChildren(d);show("watch");
+  const p=new YT.Player(d,{host:"https://www.youtube-nocookie.com",videoId:id,width:"100%",height:"100%",playerVars:{rel:0,fs:0,playsinline:1,origin:location.origin},events:{
+   onReady:()=>{V={time:()=>p.getCurrentTime()||0,play:()=>p.playVideo(),pause:()=>p.pauseVideo(),seek:t=>p.seekTo(t,true)};begin();V.play()},
+   onStateChange:e=>{if(e.data===0)ended();if(e.data===1&&asking)p.pauseVideo()},
+   onError:()=>{clearInterval(timer);show("start");fail("YouTube cannot play this video here. Please tell your teacher.")}}});
+ };
+ if(window.YT&&YT.Player)return window.onYouTubeIframeAPIReady();
+ const s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";s.onerror=()=>fail("YouTube does not load. Please check your internet connection.");document.head.append(s);
+}
+function begin(){show("watch");upd();clearInterval(timer);timer=setInterval(tick,150)}
+function tick(){
+ if(asking||finished||!V||cur>=STOPS.length)return;
+ const t=V.time();
+ if(t>=at(cur)){ if(t>at(cur)+2)V.seek(at(cur)); ask() }
+}
+function ended(){if(asking||finished)return;if(cur<STOPS.length)ask();else results()}
+function ask(){asking=true;V.pause();$("quiz").hidden=false;$("stage").classList.add("asking");render()}
+function close(){$("quiz").hidden=true;$("stage").classList.remove("asking")}
+function replay(){close();asking=false;V.seek(cur?at(cur-1):0);V.play()}
+function render(){
+ const s=STOPS[cur],q=s.q[qi],box=$("qbox");
+ box.innerHTML=`<h2>${esc(s.title)}</h2><p class="meta">Stop ${cur+1} of ${STOPS.length}, question ${qi+1} of ${s.q.length} · ${q.k}</p><p class="ask">${esc(q.q)}</p><div class="opts"></div><div class="fb"></div><div class="row"></div>`;
+ const o=box.querySelector(".opts"),row=box.querySelector(".row");
+ shuffle(q.a).forEach(a=>{const b=document.createElement("button");b.textContent=a;b.onclick=()=>pick(b,a);o.append(b)});
+ const r=document.createElement("button");r.className="sec";r.textContent="Watch this part again";r.onclick=replay;row.append(r);
+ $("quiz").scrollTop=0;
+}
+function pick(b,a){
+ const q=STOPS[cur].q[qi],good=a===q.a[0],box=$("qbox");
+ box.querySelectorAll(".opts button").forEach(x=>{x.disabled=true;if(x.textContent===q.a[0])x.className="ok"});
+ if(!good)b.className="no";
+ answered++;if(good)points++;else missed.push({q,a});upd();
+ box.querySelector(".fb").innerHTML=`<b class="${good?"g":"r"}">${good?"Correct!":"Not quite."}</b> ${esc(q.e)}`+(q.w?`<br><b>${esc(q.w[0])}</b> = ${esc(q.w[2])}`:"");
+ const row=box.querySelector(".row"),n=document.createElement("button"),last=qi===STOPS[cur].q.length-1;
+ n.textContent=!last?"Next question":cur===STOPS.length-1?"See my result":"Continue the video";n.onclick=next;row.replaceChildren(n);n.focus({preventScroll:true});n.scrollIntoView({block:"nearest"});
+}
+function next(){
+ if(++qi<STOPS[cur].q.length)return render();
+ qi=0;cur++;upd();close();asking=false;
+ if(cur>=STOPS.length)results();else V.play();
+}
+function results(){
+ if(finished)return;finished=true;clearInterval(timer);V.pause();if(document.fullscreenElement)document.exitFullscreen();
+ const words=STOPS.flatMap(s=>s.q).filter(q=>q.w).map(q=>q.w),p=points/total;
+ $("end").innerHTML=`<h1>A Christmas Carol</h1><p><label for="name">Your name </label><input id="name" autocomplete="off"></p><p class="big">${points} / ${total}</p>
+ <p>${p>=.85?"Excellent! You understood the story and its words very well.":p>=.6?"Well done! Have a look at the answers below to learn even more.":"Good start! Read the answers below and then try again."}</p>
+ <div class="row np"><button id="pr">Print or save as PDF</button><button class="sec" id="ag">Start again</button></div>
+ ${missed.length?`<h2 style="margin-top:28px">Look at these again</h2>`+missed.map(x=>`<div class="miss"><p><b>${esc(x.q.q)}</b></p><p>Your answer: ${esc(x.a)}</p><p>Correct answer: ${esc(x.q.a[0])}</p></div>`).join(""):""}
+ <h2 style="margin-top:28px">Words from the story</h2><table><thead><tr><th>Word</th><th>Meaning</th><th>German</th></tr></thead><tbody>${words.map(w=>`<tr><td><b>${esc(w[0])}</b></td><td>${esc(w[1])}</td><td>${esc(w[2])}</td></tr>`).join("")}</tbody></table>`;
+ $("pr").onclick=()=>print();$("ag").onclick=()=>location.reload();show("end");scrollTo(0,0);
+}
+$("fs").onclick=()=>{const s=$("stage");if(s.requestFullscreen)s.requestFullscreen().catch(()=>{})};
+if(!$("stage").requestFullscreen)$("fs").hidden=true;
+</script>
+</body>
+</html>
